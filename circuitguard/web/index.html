@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CircuitGuard-EDA · 本地审图工作台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <svg width="34" height="38" viewBox="0 0 36 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M18 2 33 8v12q-1 10-15 18Q4 30 3 20V8Z"/><path d="M11 16v6l7 6 7-6V12M18 27V15"/><circle cx="11" cy="14" r="2"/><circle cx="18" cy="13" r="2"/><circle cx="25" cy="10" r="2"/></svg>
+      <span>CircuitGuard<span class="accent">.</span><small>EDA</small></span>
+    </div>
+    <span class="nav active">审图工作台</span>
+    <button class="nav" id="rules">规则库 <small id="ruleCount"></small></button>
+    <span class="local"><i></i> 本机运行</span>
+    <button class="btn" id="openImport"><span data-icon="upload"></span>导入工程</button>
+    <div class="export">
+      <button class="btn primary" id="openExport" aria-expanded="false"><span data-icon="download"></span>导出结果<span data-icon="down"></span></button>
+      <div id="menu" hidden>
+        <button data-format="md">Markdown 审图报告</button>
+        <button data-format="html">HTML 审图报告</button>
+        <button data-format="csv">候选优化 BOM CSV</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="project">
+    <div><div class="eyebrow" id="meta"></div><h1 id="title"></h1></div>
+    <nav id="examples" aria-label="切换示例工程"></nav>
+  </div>
+  <section id="stats" aria-label="审查概览"></section>
+  <div class="desk">
+    <section class="panel issues">
+      <div class="panelHead"><h2>审查清单 <small id="total"></small></h2><button id="clear">全部显示</button></div>
+      <div id="filters"></div>
+      <div id="findings" aria-label="审查结果"></div>
+    </section>
+    <div class="right">
+      <section class="panel map" id="map">
+        <div class="panelHead">
+          <h2><span data-icon="chip"></span> 器件定位</h2>
+          <span class="hint" id="plotMode"></span>
+          <div class="controls">
+            <button aria-label="缩小" id="minus" data-icon="minus"></button>
+            <button aria-label="适应画布" id="fit" data-icon="fit"></button>
+            <button aria-label="放大" id="plus" data-icon="plus"></button>
+          </div>
+        </div>
+        <div class="canvas"><svg id="board" role="img" aria-label="器件与网络连接示意图" viewBox="0 0 800 300"></svg></div>
+        <div id="legend"></div>
+      </section>
+      <section class="panel detail" id="detail" aria-live="polite"></section>
+    </div>
+  </div>
+  <footer><span>本地静态审查 · 未提供的引脚与额定值无法判定</span><span>离线库别仅供参考，换料费用以实际订单为准</span></footer>
+</main>
+<dialog id="importDialog">
+  <div class="panelHead"><h2>导入本地工程</h2><button data-close data-icon="close" aria-label="关闭"></button></div>
+  <form id="importForm">
+    <p>可组合网表、物料和坐标。文件只在本机内存处理，合计限 4 MiB。</p>
+    <label>EasyEDA Pro 网表<input type="file" accept=".enet,.json" name="enet"></label>
+    <label>简化原理图 / 额定值<input type="file" accept=".json" name="board"></label>
+    <label>引脚网络表<input type="file" accept=".csv" name="netlist_csv"></label>
+    <label>贴片 BOM<input type="file" accept=".csv" name="bom_csv"></label>
+    <label>坐标 CPL<input type="file" accept=".csv" name="cpl_csv"></label>
+    <label>换料费（元 / 款）<input type="number" min="0" step=".01" name="fee" value="20" required></label>
+    <p>仅导入 BOM 时只检查物料信息。完整电气审查需提供命名引脚、网络和额定值。</p>
+    <output id="error" role="alert"></output>
+    <button class="btn primary">开始审查</button>
+  </form>
+</dialog>
+<dialog id="rulesDialog">
+  <div class="panelHead"><h2>规则库</h2><button data-close data-icon="close" aria-label="关闭"></button></div>
+  <div id="registry"></div>
+</dialog>
+<div id="toast" hidden role="status"></div>
+</body></html>
