@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CircuitGuard-EDA board or metadata overlay",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "$ref": "#/$defs/text"
+    },
+    "rails": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": -100000000.0,
+        "maximum": 100000000.0
+      }
+    },
+    "fee": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100000000.0,
+      "multipleOf": 0.01
+    },
+    "components": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^[^\\u0000-\\u001f]*$"
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/text"
+        },
+        "footprint": {
+          "$ref": "#/$defs/text"
+        },
+        "lcsc": {
+          "$ref": "#/$defs/text"
+        },
+        "library": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "$ref": "#/$defs/text"
+        },
+        "pad": {
+          "$ref": "#/$defs/text"
+        },
+        "expected_pad": {
+          "$ref": "#/$defs/text"
+        },
+        "dnp": {
+          "type": "boolean"
+        },
+        "protected": {
+          "type": "boolean"
+        },
+        "internal_rd": {
+          "type": "boolean"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "internal_pullups": {
+          "type": "boolean"
+        },
+        "rated_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "max_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "dropout": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "io_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "load_pf": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "stray_pf": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "pad_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "pin_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "nominal_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "current_a": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "thermal_limit_w": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,39}$"
+        },
+        "role": {
+          "enum": [
+            "sink",
+            "source",
+            "drp",
+            "pd_sink",
+            ""
+          ]
+        },
+        "pins": {
+          "type": "object",
+          "propertyNames": {
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "position": {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -100000000.0,
+              "maximum": 100000000.0
+            },
+            "y": {
+              "type": "number",
+              "minimum": -100000000.0,
+              "maximum": 100000000.0
+            },
+            "rotation": {
+              "type": "number",
+              "minimum": -100000000.0,
+              "maximum": 100000000.0
+            },
+            "side": {
+              "enum": [
+                "Top",
+                "Bottom"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
