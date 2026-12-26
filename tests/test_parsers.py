@@ -37,3 +37,27 @@ class Imports(unittest.TestCase):
                      {"components": [{"ref": "C1", "pins": []}]}, {"components": []}):
             with self.subTest(data=data), self.assertRaises(ValueError):
                 normalize(data)
+
+    def test_import_kit(self):
+        import json
+        from pathlib import Path
+        from circuitguard.rules import audit
+        root = Path(__file__).resolve().parents[1] / "examples" / "import"
+        data = {"bom_csv": (root/"bom.csv").read_bytes(), "cpl_csv": (root/"cpl.csv").read_bytes()}
+        for fmt, payload in [("enet",json.loads((root/"power.enet").read_bytes())),
+                             ("netlist_csv",(root/"nets.csv").read_bytes())]:
+            original = {**data,fmt:payload}
+            self.assertEqual([f["code"] for f in audit(original)["findings"]], ["USB01"])
+            original["board"] = json.loads((root/"fix.json").read_bytes())
+            self.assertEqual([f["code"] for f in audit(original)["findings"]], ["DFM06"])
+            original["cpl_csv"] = (root/"cpl-fixed.csv").read_bytes()
+            self.assertEqual(audit(original)["findings"], [])
+
+    def test_conflicting_pin(self):
+        with self.assertRaises(ValueError):
+            normalize({"components":[{"ref":"U1","pins":{"Vdd":"3V3","VDD":"5V"}}]})
+
+    def test_reject_bad_input(self):
+        for p in ({"ref":"J1", "role":"soucre"}, {"ref":"U1","value":"\ud834"}):
+            with self.assertRaises(ValueError):
+                normalize({"components":[p]})

@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "gge1": {
+      "props": {"Designator":"J1","Value":"TYPE-C 16PIN","FootprintName":"USB-C-16","Supplier Part":"C2765186"},
+      "pinInfoMap": {
+        "A5":{"name":"CC1","number":"A5","net":"CC_A"},
+        "B5":{"name":"CC2","number":"B5","net":"CC_B"},
+        "A4":{"name":"VBUS","number":"A4","net":"VBUS"},
+        "A1":{"name":"GND","number":"A1","net":"GND"}
+      }
+    },
+    "gge2": {
+      "props": {"Designator":"R1","Value":"5.1k","FootprintName":"R0603","Supplier Part":"C23186","JLCPCB Part Class":"Basic Part"},
+      "pinInfoMap": {"1":{"name":"1","net":"CC_A"},"2":{"name":"2","net":"GND"}}
+    }
+  },
+  "designRule": {}, "netClass": {}, "differentialPair": {}, "equalLengthNetGroup": {}
+}

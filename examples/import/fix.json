@@ -1,0 +1,7 @@
+{
+  "title": "双向插入测试 · 增加第二颗 Rd",
+  "rails": {"VBUS": 5},
+  "components": [
+    {"ref":"R2","value":"5.1k","footprint":"R0603","lcsc":"C23186","pins":{"1":"CC_B","2":"GND"}}
+  ]
+}

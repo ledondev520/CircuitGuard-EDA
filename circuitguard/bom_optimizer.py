@@ -12,6 +12,7 @@ CATALOG = {
     "C25076": ("100", "0402", "basic", "1% 62.5mW 50V", ""),
     "C25804": ("10k", "0603", "basic", "1% 100mW 75V", ""),
     "C23162": ("4.7k", "0603", "basic", "1% 100mW 75V", ""),
+    "C23186": ("5.1k", "0603", "basic", "1% 100mW 75V", ""),
     "C23138": ("330", "0603", "basic", "1% 100mW 75V", ""),
     "C22962": ("220", "0603", "basic", "1% 100mW 75V", ""),
     "C1525": ("100nF", "0402", "basic", "10% X7R 16V", ""),
@@ -86,7 +87,9 @@ def optimize(board):
     after = len({mapping.get(code, code) for code in groups})
     merge = [[p["ref"] for p in group] for group in same.values()
              if len({p["lcsc"] for p in group}) > 1]
-    return {"before": before, "after": after, "reduction_pct": round(100*(before-after)/before, 2) if before else 0,
+    inventory = {sku: {"value": value, "footprint": fp, "library": library, "spec": spec}
+                 for sku, (value, fp, library, spec, _) in CATALOG.items() if sku in groups}
+    return {"catalog_matches": inventory, "before": before, "after": after, "reduction_pct": round(100*(before-after)/before, 2) if before else 0,
             "fee": board["fee"], "saved": float(Decimal(str(board["fee"])) * len(swaps)),
             "swaps": swaps, "merge": merge}
 

@@ -127,3 +127,19 @@ class Boards(unittest.TestCase):
         self.assertEqual(len(RULES),29)
         self.assertEqual({s for _,_,items in CASES.values() for s in items.split()} |
                          set("USB02 USB03 PWR01 BUS03 DFM06 DFM07 DFM08".split()), set(RULES))
+
+    def test_no_wiring_no_erc(self):
+        b = {"bom_csv":"Designator,Comment,Footprint,LCSC Part #\nJ1,USB-C,TYPE-C,C2765186"}
+        self.assertEqual(codes(b),set())
+        self.assertEqual(audit(b)["wired"],0)
+
+    def test_unknown_rail_voltage(self):
+        b=example("03-rp2040")
+        part(b,"R1")["pins"]["2"]="VCC"
+        part(b,"R2")["pins"]={"1":"I2C0_SCL","2":"VDD"}
+        self.assertFalse(codes(b) & {"BUS01","BUS02"})
+
+    def test_cpl_overrides_example(self):
+        result=audit({"board":example("01-esp32"),
+                      "cpl_csv":"位号,中心X,中心Y,层,角度\nU1,1,2,顶层,90"})
+        self.assertEqual(sum(f["code"]=="DFM06" for f in result["findings"]),9)

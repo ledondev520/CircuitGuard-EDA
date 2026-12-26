@@ -1,0 +1,5 @@
+网络名称,网络节点
+CC_A,"J1.CC1,R1.1"
+CC_B,J1.CC2
+GND,"J1.GND,R1.2"
+VBUS,J1.VBUS

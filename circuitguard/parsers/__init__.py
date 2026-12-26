@@ -13,7 +13,8 @@ KINDS = {"R": "resistor", "C": "capacitor", "Y": "crystal", "X": "crystal", "D":
 
 def infer(ref, value):
     s = value.upper()
-    for pattern, kind in [(r"USB[-_ ]?(TYPE[-_ ]?)?C|TYPE[-_ ]?C", "usbc"),
+    for pattern, kind in [(r"CH224[KQ]|HUSB238|STUSB4500", "pd"),
+                          (r"USB[-_ ]?(TYPE[-_ ]?)?C|TYPE[-_ ]?C", "usbc"),
                           (r"STM32|ESP32|RP2040|ATMEGA|GD32", "mcu"),
                           (r"AMS1117|AP2112|ME6211|LDO", "ldo")]:
         if re.search(pattern, s):
@@ -22,7 +23,8 @@ def infer(ref, value):
 
 
 def string(value, limit=160):
-    if not isinstance(value, str) or len(value) > limit or any(ord(x) < 32 for x in value):
+    if (not isinstance(value, str) or len(value) > limit or
+            any(ord(x) < 32 or 0xD800 <= ord(x) <= 0xDFFF for x in value)):
         raise ValueError("字段需为单行短文本")
     return value.strip()
 
@@ -80,7 +82,12 @@ def normalize(source):
         parts.setdefault(ref, {}).update(p)
         if not isinstance(p.get("pins", {}), dict):
             raise ValueError("pins 需要引脚映射")
-        parts[ref]["pins"] = {**pins, **p.get("pins", {})}
+        for pin, net in p.get("pins", {}).items():
+            label = string(pin, 64).upper()
+            if label in pins and pins[label] != net:
+                raise ValueError(f"{ref}.{label} 网络冲突")
+            pins[label] = net
+        parts[ref]["pins"] = pins
     if "netlist_csv" in src:
         for name, pin, net in exports.net_csv(src["netlist_csv"]):
             ref = reference(name)
@@ -89,9 +96,10 @@ def normalize(source):
             if pin in pins and pins[pin] != net:
                 raise ValueError(f"{ref}.{pin} 网络冲突")
             pins[pin] = net
-    orphans = []
+    orphans, mounted = [], set()
     if "cpl_csv" in src:
         for ref, position in exports.cpl(src["cpl_csv"]):
+            mounted.add(ref)
             if reference(ref) in parts:
                 parts[ref]["position"] = position
             else:
@@ -100,9 +108,14 @@ def normalize(source):
         raise ValueError("工程需含 1 到 5000 个元件，请导入 BOM 或网表")
     for ref, p in parts.items():
         p["ref"] = ref
+        if "cpl_csv" in src:
+            p["in_cpl"] = ref in mounted
         for k in ("value", "footprint", "lcsc", "library", "role", "kind", "pad", "expected_pad"):
             p[k] = string(p.get(k, ""))
         p["lcsc"] = p["lcsc"].upper()
+        p["role"] = p["role"].lower()
+        if p["role"] not in ("", "sink", "pd_sink", "source", "drp"):
+            raise ValueError(f"{ref} 未知供电角色")
         p["kind"] = p["kind"].lower() or infer(ref, p["value"])
         p["pins"] = {string(k, 64).upper(): string(v) for k, v in p.get("pins", {}).items()}
         if "" in p["pins"]:

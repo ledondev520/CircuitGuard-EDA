@@ -86,7 +86,8 @@ def audit(source):
 
     def links(net, kind, ground=True):
         return [(p, other) for p, other in peers[net] if p["kind"] == kind and
-                (volts(other) == 0 if ground else (volts(other) or 0) > 0)]
+                (volts(other) == 0 if ground else (volts(other) or 0) > 0 or
+                 (volts(other) is None and other.upper() in {"VCC", "VDD", "VIO", "VDDIO"}))]
 
     def bypass(p, net):
         caps = [c for c, _ in links(net, "capacitor") if units(c["value"]) == 1e-7]
@@ -126,18 +127,18 @@ def audit(source):
             v = {volts(n) for n in pins.values()}
             if 0 in v and any(x for x in v):
                 emit("PWR01", [ref], "零欧电阻跨接电源与地", " / ".join(pins.values()))
-        if kind == "dc_input" and not p.get("protected"):
+        if kind == "dc_input" and pins and not p.get("protected"):
             net = pins.get("+", pins.get("VIN", ""))
             if not any(q["kind"] == "diode" and q["pins"].get("A") == net and
                        q["pins"].get("K") == other and volts(other) != 0 for q, other in peers[net]):
                 emit("PWR02", [ref], "未标明防反接，未识别到正向串联二极管", net)
-        if kind == "usbc" and p["role"] not in ("source", "drp"):
+        if kind == "usbc" and pins and p["role"] not in ("source", "drp"):
             channels = [pins.get("CC1", pins.get("A5", "")), pins.get("CC2", pins.get("B5", ""))]
             if channels[0] and channels[0] == channels[1]:
                 emit("USB02", [ref], "CC1 = CC2", channels[0])
             for i, net in enumerate(channels, 1):
                 pin = f"CC{i}"
-                controller = any(by_ref[r]["kind"] == "pd" and net in
+                controller = bool(net) and any(by_ref[r]["kind"] == "pd" and net in
                                  [by_ref[r]["pins"].get(k) for k in ("CC1", "CC2")] for r in nodes[net])
                 if controller or p.get("internal_rd"):
                     continue
@@ -177,7 +178,7 @@ def audit(source):
                     emit("CAP03" if p["rated_v"] < delta else "CAP02", [ref],
                          f"工作 {delta:g} V，额定 {p['rated_v']} V，建议 ≥ {1.5*delta:g} V", a,
                          {"ref": ref, "minimum_voltage_V": 1.5 * delta})
-        if kind == "crystal" and "load_pf" in p:
+        if kind == "crystal" and pins and "load_pf" in p:
             loads = []
             for net in dict.fromkeys(pins.values()):
                 if net and volts(net) != 0:
@@ -205,6 +206,8 @@ def audit(source):
         if values and None not in values and not 1000 <= equivalent(values) <= 10000:
             emit("BUS03", refs + [p["ref"] for p, _ in pulls], f"等效 {equivalent(values):.1f} Ω", net)
         for pull, rail in pulls:
+            if volts(rail) is None:
+                continue
             bad = [p for p in devices if p.get("io_max", float("inf")) < volts(rail)]
             if bad:
                 emit("BUS02", [p["ref"] for p in bad] + [pull["ref"]],
@@ -218,7 +221,7 @@ def audit(source):
                                  0 if f["code"].startswith("USB") else 1, f["code"]))
     counts = Counter(f["level"] for f in findings)
     wired = sum(bool(p["pins"]) for p in active)
-    return {"board": board, "findings": findings, "cost": cost, "nets": len(nodes),
+    return {"board": board, "findings": findings, "cost": cost, "nets": sum(bool(v) for v in nodes.values()),
             "wired": wired, "counts": {k: counts[k] for k in ("error", "warning", "saving", "info")}}
 
 
@@ -235,7 +238,7 @@ def dfm(p, board, emit):
             "pin_count" in p and "pad_count" in p and p["pin_count"] != p["pad_count"]):
         emit("DFM04", refs, f"引脚 / 焊盘 {p.get('pin_count','?')} / {p.get('pad_count','?')} · "
              f"{p['expected_pad']} / {p['pad']}")
-    if board["has_cpl"] and not p.get("position"):
+    if board["has_cpl"] and not p["in_cpl"]:
         emit("DFM06", refs, "CPL 未列出此位号")
     if sku in CATALOG and fp and CATALOG[sku][1] in ("0603", "0402"):
         if not match_part(p, sku):

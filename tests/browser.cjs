@@ -72,7 +72,24 @@ fs.mkdirSync(out,{recursive:true});
       await page.waitForSelector("#importDialog",{state:"hidden"});
       assert((await page.locator("#stats").innerText()).includes("12.75"));
       await check("custom");
-      results.push({width,height,errors,external,overflows,version:browser.version()});
+      const kit=path.resolve(__dirname,"../examples/import");
+      async function importDesign(pairs) {
+        await page.locator("#openImport").click();
+        for(const [field,file] of Object.entries(pairs))
+          await page.locator("[name="+field+"]").setInputFiles(path.join(kit,file));
+        await page.locator("#importForm button").click();
+        await page.waitForSelector("#importDialog",{state:"hidden"});
+      }
+      await importDesign({enet:"power.enet",bom_csv:"bom.csv",cpl_csv:"cpl.csv"});
+      assert.equal(await page.locator("#total").innerText(),"1");
+      assert.equal(await page.locator(".finding em").innerText(),"USB01");
+      await importDesign({board:"fix.json"});
+      assert.equal(await page.locator(".finding em").innerText(),"DFM06");
+      await importDesign({cpl_csv:"cpl-fixed.csv"});
+      assert.equal(await page.locator("#total").innerText(),"0");
+      await check("repaired");
+      results.push({width,height,errors,external,overflows,version:browser.version(),
+        cases:titles.length,downloads:["md","csv","html"],importFlow:["USB01","DFM06","clear"]});
       await context.close();
     }
     console.log(JSON.stringify(results,null,2));
