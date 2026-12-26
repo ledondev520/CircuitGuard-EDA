@@ -1,0 +1,110 @@
+"""Conservative, all-occurrences-or-none feeder changes for one assembly order."""
+import csv
+import io
+import re
+from collections import defaultdict
+from decimal import Decimal
+
+# Snapshot, NOT a live ordering service. See docs/SOURCES.md.
+# value, package, class, engineering constraints, approved candidate for review
+CATALOG = {
+    "C25744": ("10k", "0402", "basic", "1% 62.5mW 50V", ""),
+    "C25076": ("100", "0402", "basic", "1% 62.5mW 50V", ""),
+    "C25804": ("10k", "0603", "basic", "1% 100mW 75V", ""),
+    "C23162": ("4.7k", "0603", "basic", "1% 100mW 75V", ""),
+    "C23138": ("330", "0603", "basic", "1% 100mW 75V", ""),
+    "C22962": ("220", "0603", "basic", "1% 100mW 75V", ""),
+    "C1525": ("100nF", "0402", "basic", "10% X7R 16V", ""),
+    "C15195": ("10nF", "0402", "basic", "10% X7R 50V", ""),
+    "C14663": ("100nF", "0603", "basic", "10% X7R 50V", ""),
+    "C6186": ("AMS1117-3.3", "SOT-223", "basic", "15V", ""),
+    "C8678": ("SS34", "SMA", "basic", "3A 40V", ""),
+    "C8545": ("2N7002", "SOT-23", "basic", "60V", ""),
+    "C84681": ("CH340C", "SOP-16", "extended", "USB UART", ""),
+    "C2977777": ("CH340N", "SOP-8", "extended", "USB UART", ""),
+    "C84620": ("1N5819", "DO-41", "extended", "THT 1A 40V", ""),
+    "C98220": ("10k", "0603", "extended", "1% 100mW 75V", "C25804"),
+    "C99782": ("4.7k", "0603", "extended", "1% 100mW 75V", "C23162"),
+    "C77055": ("100nF", "0603", "extended", "10% X7R 50V", "C14663"),
+}
+
+
+def units(s):
+    """Return ohms or farads, rejecting unparsed trailing conditions."""
+    s = s.strip().replace("Ω", "").replace("µ", "u").replace("μ", "u")
+    s = re.sub(r'(?i)ohms?$', '', s).rstrip("Ff")
+    match = re.fullmatch(r'(\d+)([RrKkMmunp])(\d+)', s)
+    if match:
+        s = f"{match[1]}.{match[3]}{match[2]}"
+    match = re.fullmatch(r'(\d*\.?\d+)([RrKkMmunp]?)', s)
+    if not match:
+        return None
+    scale = {"K": 3, "k": 3, "M": 6, "m": -3, "u": -6, "n": -9, "p": -12}
+    return float(Decimal(match[1]).scaleb(scale.get(match[2], 0)))
+
+
+def package(s):
+    return re.sub(r"^[RC](?=\d{4}$)", "", s.upper().replace("-", "").replace(" ", ""))
+
+
+def match_part(p, sku):
+    value, fp, _, spec, _ = CATALOG[sku]
+    kind = "capacitor" if value.endswith("F") else "resistor"
+    return (p["kind"] == kind and package(p["footprint"]) == fp
+            and units(p["value"]) == units(value)
+            and p.get("rated_v", 0) <= int(spec.split()[-1][:-1]))
+
+
+def optimize(board):
+    groups = defaultdict(list)
+    same = defaultdict(list)
+    for p in board["components"]:
+        if p.get("dnp"):
+            continue
+        sku = p["lcsc"]
+        if re.fullmatch(r'C\d+', sku):
+            groups[sku].append(p)
+            if p["kind"] in ("resistor", "capacitor") and p["footprint"] and units(p["value"]) is not None:
+                same[p["kind"], package(p["footprint"]), units(p["value"])].append(p)
+    swaps = []
+    for sku, parts in groups.items():
+        if sku not in CATALOG:
+            continue
+        _, _, _, spec, target = CATALOG[sku]
+        if not target or not all(
+                not p.get("locked") and match_part(p, sku)
+                and p["library"].lower() in ("", "extended", "extended part", "扩展库")
+                for p in parts):
+            continue
+        if not all(match_part(p, target) and p["library"].lower() in ("", "basic", "basic part", "基础库")
+                   for p in groups.get(target, [])):
+            continue
+        swaps.append({"from": sku, "to": target, "refs": [p["ref"] for p in parts],
+                      "spec": spec, "fee": board["fee"]})
+    mapping = {s["from"]: s["to"] for s in swaps}
+    before = len(groups)
+    after = len({mapping.get(code, code) for code in groups})
+    merge = [[p["ref"] for p in group] for group in same.values()
+             if len({p["lcsc"] for p in group}) > 1]
+    return {"before": before, "after": after, "reduction_pct": round(100*(before-after)/before, 2) if before else 0,
+            "fee": board["fee"], "saved": float(Decimal(str(board["fee"])) * len(swaps)),
+            "swaps": swaps, "merge": merge}
+
+
+def csv_bom(board, result):
+    """Produce a candidate list only. Neutralize spreadsheet formula prefixes."""
+    mapping = {s["from"]: s["to"] for s in result["swaps"]}
+    rows = defaultdict(list)
+    for p in board["components"]:
+        if p.get("dnp"):
+            continue
+        sku = mapping.get(p["lcsc"], p["lcsc"])
+        value = CATALOG[sku][0] if sku in mapping.values() else p["value"]
+        rows[value, p["footprint"], sku].append(p["ref"])
+    out = io.StringIO(newline="")
+    writer = csv.writer(out)
+    writer.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "Quantity"])
+    for (value, fp, sku), refs in rows.items():
+        cells = [value, ",".join(refs), fp, sku, str(len(refs))]
+        writer.writerow(["'" + x if x.startswith(("=", "+", "-", "@")) else x for x in cells])
+    return "\ufeff" + out.getvalue()
