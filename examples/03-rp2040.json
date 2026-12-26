@@ -1,0 +1,19 @@
+{
+  "title": "RP2040 传感器采集板",
+  "rails": {
+    "GND": 0,
+    "3V3": 3.3,
+    "5V": 5
+  },
+  "components": [
+    {"ref": "U1", "value": "RP2040", "footprint": "QFN-56", "lcsc": "C2040", "pins": {"IOVDD": "3V3", "VSS": "GND", "SDA": "I2C0_SDA", "SCL": "I2C0_SCL", "XIN": "XI", "XOUT": "XO"}, "position": {"x": 17, "y": 15}, "io_max": 3.6},
+    {"ref": "U2", "value": "BME280", "footprint": "LGA-8", "lcsc": "C92489", "pins": {"VDD": "3V3", "VDDIO": "3V3", "GND": "GND", "SDA": "I2C0_SDA", "SCL": "I2C0_SCL"}, "position": {"x": 41, "y": 15}, "io_max": 3.6},
+    {"ref": "R1", "value": "4K7", "footprint": "R0603", "lcsc": "C99782", "pins": {"1": "I2C0_SDA", "2": "5V"}, "position": {"x": 30, "y": 8}},
+    {"ref": "R2", "value": "4.7k", "footprint": "R0603", "lcsc": "C23162", "pins": {"1": "CSB", "2": "3V3"}, "position": {"x": 45, "y": 8}},
+    {"ref": "C1", "value": "100nF", "footprint": "C0603", "lcsc": "C14663", "pins": {"1": "3V3", "2": "GND"}, "position": {"x": 17, "y": 11}, "rated_v": 50},
+    {"ref": "C2", "value": "100nF", "footprint": "C0603", "lcsc": "C77055", "pins": {"1": "3V3", "2": "GND"}, "position": {"x": 39, "y": 20}, "rated_v": 50},
+    {"ref": "Y1", "value": "12MHz", "footprint": "3225", "lcsc": "", "pins": {"1": "XI", "2": "XO"}, "position": {"x": 8, "y": 15}, "kind": "crystal", "load_pf": 12, "stray_pf": 2},
+    {"ref": "C3", "value": "12pF", "footprint": "C0603", "lcsc": "", "pins": {"1": "XI", "2": "GND"}, "position": {"x": 7, "y": 8}},
+    {"ref": "C4", "value": "12pF", "footprint": "C0603", "lcsc": "", "pins": {"1": "XO", "2": "GND"}, "position": {"x": 7, "y": 22}}
+  ]
+}

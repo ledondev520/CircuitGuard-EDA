@@ -1,0 +1,17 @@
+{
+  "title": "Type-C PD 诱骗电源板",
+  "rails": {
+    "GND": 0,
+    "3V3": 3.3,
+    "VBUS": 20
+  },
+  "components": [
+    {"ref": "J1", "value": "TYPE-C 16PIN", "footprint": "USB-C-16", "lcsc": "C2765186", "pins": {"VBUS": "VBUS", "GND": "GND", "CC1": "CC_A", "CC2": "CC_B"}, "position": {"x": 5, "y": 15}, "kind": "usbc", "role": "pd_sink"},
+    {"ref": "U1", "value": "CH224K", "footprint": "ESSOP-10", "lcsc": "C970725", "pins": {"CC1": "CC_A", "CC2": "", "VBUS": "VBUS", "GND": "GND", "CFG1": "CFG"}, "position": {"x": 18, "y": 15}, "kind": "pd"},
+    {"ref": "U2", "value": "AMS1117-3.3", "footprint": "SOT-223", "lcsc": "C6186", "pins": {"IN": "VBUS", "OUT": "3V3", "GND": "GND"}, "position": {"x": 36, "y": 15}, "max_v": 15, "dropout": 1.1, "current_a": 0.4, "thermal_limit_w": 0.9},
+    {"ref": "C1", "value": "22uF", "footprint": "C1210", "lcsc": "", "pins": {"+": "VBUS", "-": "GND"}, "position": {"x": 13, "y": 6}, "rated_v": 16, "kind": "electrolytic"},
+    {"ref": "R1", "value": "10k", "footprint": "R0603", "lcsc": "C25804", "pins": {"1": "CFG", "2": "GND"}, "position": {"x": 18, "y": 23}},
+    {"ref": "C2", "value": "100nF", "footprint": "C0603", "lcsc": "C14663", "pins": {"1": "3V3", "2": "GND"}, "position": {"x": 40, "y": 10}, "rated_v": 50},
+    {"ref": "J2", "value": "OUT", "footprint": "TERM-2P", "lcsc": "", "pins": {"1": "VBUS", "2": "GND"}, "position": {"x": 48, "y": 15}}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "ESP32-S3 USB-C 物联网开发板",
+  "rails": {
+    "GND": 0,
+    "3V3": 3.3,
+    "VBUS": 5
+  },
+  "components": [
+    {"ref": "J1", "value": "TYPE-C 16PIN", "footprint": "USB-C-16", "lcsc": "C2765186", "pins": {"VBUS": "VBUS", "GND": "GND", "CC1": "CC1", "CC2": "CC2"}, "position": {"x": 5, "y": 15}, "kind": "usbc", "role": "sink"},
+    {"ref": "U2", "value": "AMS1117-3.3", "footprint": "SOT-223", "lcsc": "C6186", "pins": {"IN": "VBUS", "OUT": "3V3", "GND": "GND"}, "position": {"x": 17, "y": 12}, "max_v": 15, "dropout": 1.1, "current_a": 0.4, "thermal_limit_w": 0.9},
+    {"ref": "U1", "value": "ESP32-S3-WROOM-1-N8", "footprint": "SMD-41", "lcsc": "C2913198", "pins": {"3V3": "3V3", "GND": "GND", "EN": "EN", "TXD0": "TX", "RXD0": "RX"}, "position": {"x": 37, "y": 15}, "io_max": 3.6},
+    {"ref": "U3", "value": "CH340C", "footprint": "SOP-16", "lcsc": "C84681", "pins": {"VCC": "3V3", "GND": "GND", "RXD": "TX", "TXD": "RX"}, "position": {"x": 21, "y": 24}},
+    {"ref": "R1", "value": "5.1k", "footprint": "R0603", "lcsc": "C23186", "pins": {"1": "CC1", "2": "GND"}, "position": {"x": 10, "y": 8}},
+    {"ref": "R2", "value": "10k", "footprint": "R0603", "lcsc": "C98220", "pins": {"1": "EN", "2": "3V3"}, "position": {"x": 28, "y": 7}},
+    {"ref": "R3", "value": "10k", "footprint": "R0603", "lcsc": "C25804", "pins": {"1": "RX", "2": "3V3"}, "position": {"x": 34, "y": 26}},
+    {"ref": "C1", "value": "100nF", "footprint": "C0603", "lcsc": "C77055", "pins": {"1": "VBUS", "2": "GND"}, "position": {"x": 14, "y": 7}, "rated_v": 50},
+    {"ref": "C2", "value": "100nF", "footprint": "C0603", "lcsc": "C14663", "pins": {"1": "3V3", "2": "GND"}, "position": {"x": 21, "y": 12}, "rated_v": 50},
+    {"ref": "C3", "value": "10uF", "footprint": "C0805", "lcsc": "", "pins": {"+": "VBUS", "-": "GND"}, "position": {"x": 11, "y": 21}, "rated_v": 6.3, "kind": "polar"}
+  ]
+}

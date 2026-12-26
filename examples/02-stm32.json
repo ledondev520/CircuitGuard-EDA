@@ -1,0 +1,19 @@
+{
+  "title": "STM32 电机驱动板",
+  "rails": {
+    "GND": 0,
+    "3V3": 3.3,
+    "VIN": 4.1
+  },
+  "components": [
+    {"ref": "J1", "value": "DC IN", "footprint": "TERM-2P", "lcsc": "", "pins": {"+": "VIN", "-": "GND"}, "position": {"x": 5, "y": 15}, "kind": "dc_input"},
+    {"ref": "U2", "value": "AMS1117-3.3", "footprint": "SOT-223", "lcsc": "C6186", "pins": {"IN": "VIN", "OUT": "3V3", "GND": "GND"}, "position": {"x": 17, "y": 12}, "max_v": 15, "dropout": 1.1, "current_a": 0.4, "thermal_limit_w": 0.9},
+    {"ref": "U1", "value": "STM32F103C8T6", "footprint": "LQFP-48", "lcsc": "C8734", "pins": {"VDD": "3V3", "VSS": "GND", "BOOT0": "", "NRST": "RESET", "PA1": "PWM", "PA9": "TX", "PA10": "RX"}, "position": {"x": 30, "y": 15}, "io_max": 3.6},
+    {"ref": "U3", "value": "DRV8833PWPR", "footprint": "TSSOP-16-EP", "lcsc": "C50506", "pins": {"VM": "VIN", "GND": "GND", "AIN1": "PWM", "AOUT1": "MA", "AOUT2": "MB"}, "position": {"x": 45, "y": 15}, "pin_count": 17, "pad_count": 16},
+    {"ref": "J2", "value": "MOTOR", "footprint": "TERM-2P", "lcsc": "", "pins": {"1": "MA", "2": "MB"}, "position": {"x": 54, "y": 15}},
+    {"ref": "R1", "value": "10k", "footprint": "R0603", "lcsc": "C98220", "pins": {"1": "RESET", "2": "3V3"}, "position": {"x": 30, "y": 6}},
+    {"ref": "C1", "value": "100nF", "footprint": "C0603", "lcsc": "C14663", "pins": {"1": "VIN", "2": "GND"}, "position": {"x": 14, "y": 9}, "rated_v": 50},
+    {"ref": "C2", "value": "47uF", "footprint": "CASE-B", "lcsc": "", "pins": {"+": "GND", "-": "VIN"}, "position": {"x": 12, "y": 23}, "kind": "tantalum", "rated_v": 10},
+    {"ref": "R2", "value": "100", "footprint": "R0201", "lcsc": "", "pins": {"1": "PWM", "2": "GND"}, "position": {"x": 40, "y": 24}}
+  ]
+}

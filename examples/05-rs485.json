@@ -1,0 +1,24 @@
+{
+  "title": "工业 RS485 网关板",
+  "rails": {
+    "GND": 0,
+    "3V3": 3.3,
+    "VIN": 13,
+    "VRAW": 12.5
+  },
+  "components": [
+    {"ref": "J1", "value": "DC IN", "footprint": "TERM-2P", "lcsc": "", "pins": {"+": "VIN", "-": "GND"}, "position": {"x": 5, "y": 15}, "kind": "dc_input"},
+    {"ref": "D1", "value": "SS34", "footprint": "SMA", "lcsc": "C8678", "pins": {"A": "VIN", "K": "VRAW"}, "position": {"x": 11, "y": 15}},
+    {"ref": "U2", "value": "AMS1117-3.3", "footprint": "SOT-223", "lcsc": "C6186", "pins": {"IN": "VRAW", "OUT": "3V3", "GND": "GND"}, "position": {"x": 18, "y": 15}, "max_v": 15, "dropout": 1.1, "current_a": 0.4, "thermal_limit_w": 0.9},
+    {"ref": "U1", "value": "STM32F103C8T6", "footprint": "LQFP-48", "lcsc": "C8734", "pins": {"VDD": "3V3", "VSS": "GND", "BOOT0": "", "NRST": "RESET", "PA1": "PWM", "PA9": "TX", "PA10": "RX"}, "position": {"x": 30, "y": 15}, "io_max": 3.6},
+    {"ref": "U3", "value": "MAX3485ESA", "footprint": "SOP-8", "lcsc": "C7603385", "pins": {"VCC": "3V3", "GND": "GND", "DI": "TX", "RO": "RX", "A": "A", "B": "B", "DE": "DE"}, "position": {"x": 44, "y": 15}, "expected_pad": "SOIC-8-150", "pad": "SOIC-8-208"},
+    {"ref": "R1", "value": "10k", "footprint": "R0603", "lcsc": "C98220", "pins": {"1": "RESET", "2": "3V3"}, "position": {"x": 28, "y": 6}},
+    {"ref": "R2", "value": "10k", "footprint": "R0603", "lcsc": "C25804", "pins": {"1": "DE", "2": "GND"}, "position": {"x": 44, "y": 6}},
+    {"ref": "R3", "value": "4.7k", "footprint": "R0603", "lcsc": "C99782", "pins": {"1": "A", "2": "3V3"}, "position": {"x": 51, "y": 9}},
+    {"ref": "R4", "value": "4.7k", "footprint": "R0603", "lcsc": "C23162", "pins": {"1": "B", "2": "GND"}, "position": {"x": 51, "y": 23}},
+    {"ref": "C1", "value": "100nF", "footprint": "C0603", "lcsc": "C77055", "pins": {"1": "3V3", "2": "GND"}, "position": {"x": 27, "y": 18}, "rated_v": 50},
+    {"ref": "C2", "value": "100nF", "footprint": "C0603", "lcsc": "C14663", "pins": {"1": "3V3", "2": "GND"}, "position": {"x": 18, "y": 19}, "rated_v": 50},
+    {"ref": "C3", "value": "100nF", "footprint": "C0603", "lcsc": "C14663", "pins": {"1": "VRAW", "2": "GND"}, "position": {"x": 15, "y": 10}, "rated_v": 50},
+    {"ref": "J2", "value": "RS485", "footprint": "", "lcsc": "", "pins": {"1": "A", "2": "B"}, "position": {"x": 56, "y": 15}}
+  ]
+}
