@@ -5,6 +5,8 @@ import re
 from collections import defaultdict
 from decimal import Decimal
 
+from .catalog import material_rows, material_summary
+
 # Snapshot, NOT a live ordering service. See docs/SOURCES.md.
 # value, package, class, engineering constraints, approved candidate for review
 CATALOG = {
@@ -28,6 +30,16 @@ CATALOG = {
     "C99782": ("4.7k", "0603", "extended", "1% 100mW 75V", "C23162"),
     "C77055": ("100nF", "0603", "extended", "10% X7R 50V", "C14663"),
 }
+
+# Keep the original tuple interface for the optimizer while making the full
+# offline directory inspectable through the same public constant.  Candidate
+# keys are descriptive family keys because they intentionally do not carry an
+# unverified LCSC C number.  They have no ``target`` and therefore can never
+# enter an automatic swap.
+for _row in material_rows():
+    _key = _row["lcsc"] or _row["key"]
+    CATALOG.setdefault(_key, (_row["value"], _row["package"], _row["library"],
+                              _row["parameter_basis"], _row.get("target", "")))
 
 
 def units(s):
@@ -81,7 +93,15 @@ def optimize(board):
                    for p in groups.get(target, [])):
             continue
         swaps.append({"from": sku, "to": target, "refs": [p["ref"] for p in parts],
-                      "spec": spec, "fee": board["fee"]})
+                      "spec": spec, "fee": board["fee"],
+                      "engineering_check": {
+                          "status": "candidate_requires_engineering_review",
+                          "value_and_package": "pass: same normalized value and package",
+                          "electrical_margin": "pass: candidate snapshot rating is not below the source row",
+                          "manufacturing": "review: verify current basic-library status, pad and placement process",
+                          "safety_boundary": "do not apply to safety, precision, pulse, thermal or certified circuits without datasheet sign-off",
+                          "evidence": "verified_snapshot rows in docs/SOURCES.md, current listing and datasheet still take precedence",
+                      }})
     mapping = {s["from"]: s["to"] for s in swaps}
     before = len(groups)
     after = len({mapping.get(code, code) for code in groups})
@@ -91,7 +111,38 @@ def optimize(board):
                  for sku, (value, fp, library, spec, _) in CATALOG.items() if sku in groups}
     return {"catalog_matches": inventory, "before": before, "after": after, "reduction_pct": round(100*(before-after)/before, 2) if before else 0,
             "fee": board["fee"], "saved": float(Decimal(str(board["fee"])) * len(swaps)),
-            "swaps": swaps, "merge": merge}
+            "swaps": swaps, "merge": merge, "catalog": material_summary(),
+            "catalog_rows": len(material_rows())}
+
+
+def bom_comparison(board, result=None):
+    """Build a deterministic before/after BOM review with per-item evidence.
+
+    This is a comparison artifact only. It does not mutate the board and never
+    turns a manual-review candidate into a replacement.
+    """
+    result = result or optimize(board)
+    mapping = {swap["from"]: swap["to"] for swap in result["swaps"]}
+    checks = {swap["from"]: swap["engineering_check"] for swap in result["swaps"]}
+    items = []
+    for part in board["components"]:
+        if part.get("dnp"):
+            continue
+        before = part["lcsc"]
+        after = mapping.get(before, before)
+        item = {
+            "ref": part["ref"], "value": part["value"], "footprint": part["footprint"],
+            "before_lcsc": before, "after_lcsc": after,
+            "changed": before != after,
+            "engineering_check": checks.get(before, {
+                "status": "unchanged",
+                "reason": "未满足整组、库别、值、封装或额定值安全边界，保留原料并人工复核",
+            }),
+        }
+        items.append(item)
+    return {"summary": {"active_lines": len(items), "changed_lines": sum(i["changed"] for i in items),
+                         "source_skus": result["before"], "result_skus": result["after"],
+                         "estimated_fee_saving": result["saved"]}, "items": items}
 
 
 def csv_bom(board, result):

@@ -34,3 +34,15 @@ Other catalog records for identification only, no automatic IC or diode substitu
 - [RP2040](https://jlcpcb.com/partdetail/RaspberryPi-Raspberry_PiRP2040/C2040) · [BME280](https://jlcpcb.com/partdetail/C92489) · [CH224K](https://jlcpcb.com/partdetail/CH224K/C970725) · [MAX3485ESA](https://jlcpcb.com/partdetail/TECHPUBLIC-MAX3485ESA/C7603385)
 
 案例为原创简化电路，刻意放入故障。逻辑引脚和坐标用于演示，不提供制造图或认证测试。尤其 PD 案例用 20 V 场景做超压反例，不能据此给连接器或板件施加该电压。手册、负载与工艺优先于示例阈值。
+
+## PR1 目录边界
+
+`circuitguard/catalog.py` 维护 146 条结构化筛选记录。19 条 `verified_snapshot` 记录只复述本文件已有的离线链接与参数摘要，3 条阻容来源记录有 `target`，才允许进入自动换料成本计算。其余 127 条 `manual_review` 记录覆盖 0402/0603/0805 阻容、ESD/TVS、肖特基/快恢复二极管、AMS1117/ME6211/RT9013/AP2112、USB-C/I²C/CAN/RS485、N-MOS/P-MOS/BJT 等工程族。候选记录不填 C 编号、不填价格、不宣称库存，也不会被优化器自动替换。
+
+每条记录包含 `parameter_basis` 与 `safety_boundary`。这两项是人工复核清单，要求重新检查耐压、功率、封装、温度、有效电容、引脚兼容性、共模范围、ESD 等级和生产工艺。它们不能替代当前嘉立创商城条目、制造商数据手册、认证要求或上电测量。
+
+## PR1 案例资产
+
+- [`examples/06-can-bus/`](../examples/06-can-bus/) 是 24V 输入、隔离 5V/3.3V、CAN TVS 和终端节点的离线资产，含 `board.enet`、`bom.csv`、`cpl.csv`、`fault_check.json` 和 `expected_review.md`。
+- [`examples/07-buck-power/`](../examples/07-buck-power/) 是 24V→5V/3.3V 同步降压板的离线资产，含同样五类文件。
+- 两个案例的器件候选未核验的行保持空 LCSC 字段，故障检查把它们列为投产前必须回填的项。报告中的 ¥40/¥60 只按每个完全替换扩展料号 ¥20 的历史演算，不代表当前报价。
