@@ -16,6 +16,7 @@ def infer(ref, value):
     for pattern, kind in [(r"CH224[KQ]|HUSB238|STUSB4500", "pd"),
                           (r"USB[-_ ]?(TYPE[-_ ]?)?C|TYPE[-_ ]?C", "usbc"),
                           (r"STM32|ESP32|RP2040|ATMEGA|GD32", "mcu"),
+                          (r"MP2307|MP1584|LM2596|TPS5430|BUCK", "buck"),
                           (r"AMS1117|AP2112|ME6211|LDO", "ldo")]:
         if re.search(pattern, s):
             return kind

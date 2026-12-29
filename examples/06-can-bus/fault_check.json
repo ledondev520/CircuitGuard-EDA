@@ -1,0 +1,9 @@
+{
+  "case": "06-can-bus",
+  "checks": [
+    {"id":"DFM01","refs":["J1","U1","U2","U4","D1","R3","C3"],"reason":"工业候选料未填写已核验 LCSC C 编号，必须在下单前回填真实料号"},
+    {"id":"BOM01","refs":["R1"],"reason":"R1 可与基础库 C25804 对照，需复核精度、功率、耐压和库别"},
+    {"id":"BOM01","refs":["C1"],"reason":"C1 可与基础库 C14663 对照，需复核有效容量和偏压"},
+    {"id":"DFM04","refs":["U1"],"reason":"CAN 收发器焊盘和推荐 land pattern 需按手册确认"}
+  ]
+}

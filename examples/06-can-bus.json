@@ -1,0 +1,226 @@
+{
+  "title": "06 工业 CAN 总线隔离节点",
+  "rails": {
+    "GND": 0,
+    "ISO_GND": 0,
+    "3V3": 3.3,
+    "VBUS": 24,
+    "ISO_5V": 5
+  },
+  "components": [
+    {
+      "ref": "J1",
+      "value": "CAN-TERM-3P",
+      "footprint": "TerminalBlock-3P",
+      "lcsc": "",
+      "pins": {
+        "V+": "VBUS",
+        "GND": "GND",
+        "CANH": "CANH",
+        "CANL": "CANL"
+      },
+      "position": {
+        "x": 4,
+        "y": 16
+      },
+      "kind": "connector"
+    },
+    {
+      "ref": "U1",
+      "value": "SN65HVD230",
+      "footprint": "SOIC-8",
+      "lcsc": "",
+      "pins": {
+        "VCC": "3V3",
+        "GND": "GND",
+        "TXD": "TX_ISO",
+        "RXD": "RX_ISO",
+        "CANH": "CANH",
+        "CANL": "CANL"
+      },
+      "position": {
+        "x": 35,
+        "y": 15
+      },
+      "kind": "interface",
+      "io_max": 3.6,
+      "pad": "SOIC-8-150",
+      "expected_pad": "SOIC-8-150"
+    },
+    {
+      "ref": "U2",
+      "value": "ISO7721",
+      "footprint": "SOIC-8",
+      "lcsc": "",
+      "pins": {
+        "VCCA": "3V3",
+        "GND_A": "GND",
+        "VCCB": "ISO_5V",
+        "GND_B": "ISO_GND",
+        "A1": "TX",
+        "Y1": "TX_ISO",
+        "A2": "RX_ISO",
+        "Y2": "RX"
+      },
+      "position": {
+        "x": 19,
+        "y": 15
+      },
+      "kind": "isolator"
+    },
+    {
+      "ref": "U4",
+      "value": "MP2307DN",
+      "footprint": "SOIC-8",
+      "lcsc": "",
+      "pins": {
+        "IN": "VBUS",
+        "OUT": "ISO_5V",
+        "GND": "GND",
+        "FB": "ISO_FB",
+        "EN": "ISO_EN"
+      },
+      "position": {
+        "x": 16,
+        "y": 14
+      },
+      "kind": "buck",
+      "max_v": 28,
+      "dropout": 0.6,
+      "current_a": 0.25,
+      "thermal_limit_w": 1.0
+    },
+    {
+      "ref": "U3",
+      "value": "AMS1117-3.3",
+      "footprint": "SOT-223",
+      "lcsc": "C6186",
+      "pins": {
+        "IN": "ISO_5V",
+        "OUT": "3V3",
+        "GND": "GND"
+      },
+      "position": {
+        "x": 27,
+        "y": 4
+      },
+      "kind": "ldo",
+      "max_v": 15,
+      "dropout": 1.1,
+      "current_a": 0.12,
+      "thermal_limit_w": 0.7
+    },
+    {
+      "ref": "D1",
+      "value": "CAN TVS",
+      "footprint": "SOT-23-6",
+      "lcsc": "",
+      "pins": {
+        "A": "CANH",
+        "K": "CANL"
+      },
+      "position": {
+        "x": 51,
+        "y": 8
+      },
+      "kind": "tvs"
+    },
+    {
+      "ref": "R1",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C98220",
+      "pins": {
+        "1": "RX_ISO",
+        "2": "3V3"
+      },
+      "position": {
+        "x": 27,
+        "y": 24
+      },
+      "kind": "resistor",
+      "library": "extended"
+    },
+    {
+      "ref": "R2",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C25804",
+      "pins": {
+        "1": "TX_ISO",
+        "2": "3V3"
+      },
+      "position": {
+        "x": 32,
+        "y": 24
+      },
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "R3",
+      "value": "120R",
+      "footprint": "R0805",
+      "lcsc": "",
+      "pins": {
+        "1": "CANH",
+        "2": "CANL"
+      },
+      "position": {
+        "x": 45,
+        "y": 20
+      },
+      "kind": "resistor"
+    },
+    {
+      "ref": "C1",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C77055",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "position": {
+        "x": 25,
+        "y": 5
+      },
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 50
+    },
+    {
+      "ref": "C2",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "ISO_5V",
+        "2": "ISO_GND"
+      },
+      "position": {
+        "x": 22,
+        "y": 26
+      },
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C3",
+      "value": "10uF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "position": {
+        "x": 10,
+        "y": 6
+      },
+      "kind": "polar",
+      "rated_v": 50
+    }
+  ]
+}

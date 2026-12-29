@@ -1,0 +1,285 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "gge0": {
+      "props": {
+        "Designator": "J1",
+        "Value": "CAN-TERM-3P",
+        "Footprint": "TerminalBlock-3P",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "V+",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "CANH",
+          "net": "CANH"
+        },
+        "4": {
+          "name": "CANL",
+          "net": "CANL"
+        }
+      }
+    },
+    "gge1": {
+      "props": {
+        "Designator": "U1",
+        "Value": "SN65HVD230",
+        "Footprint": "SOIC-8",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VCC",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "TXD",
+          "net": "TX_ISO"
+        },
+        "4": {
+          "name": "RXD",
+          "net": "RX_ISO"
+        },
+        "5": {
+          "name": "CANH",
+          "net": "CANH"
+        },
+        "6": {
+          "name": "CANL",
+          "net": "CANL"
+        }
+      }
+    },
+    "gge2": {
+      "props": {
+        "Designator": "U2",
+        "Value": "ISO7721",
+        "Footprint": "SOIC-8",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VCCA",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "GND_A",
+          "net": "GND"
+        },
+        "3": {
+          "name": "VCCB",
+          "net": "ISO_5V"
+        },
+        "4": {
+          "name": "GND_B",
+          "net": "ISO_GND"
+        },
+        "5": {
+          "name": "A1",
+          "net": "TX"
+        },
+        "6": {
+          "name": "Y1",
+          "net": "TX_ISO"
+        },
+        "7": {
+          "name": "A2",
+          "net": "RX_ISO"
+        },
+        "8": {
+          "name": "Y2",
+          "net": "RX"
+        }
+      }
+    },
+    "gge3": {
+      "props": {
+        "Designator": "U4",
+        "Value": "MP2307DN",
+        "Footprint": "SOIC-8",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "IN",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "OUT",
+          "net": "ISO_5V"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "4": {
+          "name": "FB",
+          "net": "ISO_FB"
+        },
+        "5": {
+          "name": "EN",
+          "net": "ISO_EN"
+        }
+      }
+    },
+    "gge4": {
+      "props": {
+        "Designator": "U3",
+        "Value": "AMS1117-3.3",
+        "Footprint": "SOT-223",
+        "LCSC Part #": "C6186"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "IN",
+          "net": "ISO_5V"
+        },
+        "2": {
+          "name": "OUT",
+          "net": "3V3"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "gge5": {
+      "props": {
+        "Designator": "D1",
+        "Value": "CAN TVS",
+        "Footprint": "SOT-23-6",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "net": "CANH"
+        },
+        "2": {
+          "name": "K",
+          "net": "CANL"
+        }
+      }
+    },
+    "gge6": {
+      "props": {
+        "Designator": "R1",
+        "Value": "10k",
+        "Footprint": "R0603",
+        "LCSC Part #": "C98220"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "RX_ISO"
+        },
+        "2": {
+          "name": "2",
+          "net": "3V3"
+        }
+      }
+    },
+    "gge7": {
+      "props": {
+        "Designator": "R2",
+        "Value": "10k",
+        "Footprint": "R0603",
+        "LCSC Part #": "C25804"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "TX_ISO"
+        },
+        "2": {
+          "name": "2",
+          "net": "3V3"
+        }
+      }
+    },
+    "gge8": {
+      "props": {
+        "Designator": "R3",
+        "Value": "120R",
+        "Footprint": "R0805",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "CANH"
+        },
+        "2": {
+          "name": "2",
+          "net": "CANL"
+        }
+      }
+    },
+    "gge9": {
+      "props": {
+        "Designator": "C1",
+        "Value": "100nF",
+        "Footprint": "C0603",
+        "LCSC Part #": "C77055"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "gge10": {
+      "props": {
+        "Designator": "C2",
+        "Value": "100nF",
+        "Footprint": "C0603",
+        "LCSC Part #": "C14663"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "ISO_5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "ISO_GND"
+        }
+      }
+    },
+    "gge11": {
+      "props": {
+        "Designator": "C3",
+        "Value": "10uF",
+        "Footprint": "C0805",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "title": "07 24V→5V/3.3V 同步降压电源板",
+  "rails": {
+    "GND": 0,
+    "VBUS": 24,
+    "5V": 5,
+    "3V3": 3.3
+  },
+  "components": [
+    {
+      "ref": "J1",
+      "value": "DC-IN-24V",
+      "footprint": "TerminalBlock-2P",
+      "lcsc": "",
+      "pins": {
+        "+": "VBUS",
+        "-": "GND"
+      },
+      "position": {
+        "x": 4,
+        "y": 15
+      },
+      "kind": "dc_input"
+    },
+    {
+      "ref": "U1",
+      "value": "MP2307DN",
+      "footprint": "SOIC-8",
+      "lcsc": "",
+      "pins": {
+        "IN": "VBUS",
+        "OUT": "5V",
+        "GND": "GND",
+        "FB": "FB",
+        "EN": "EN"
+      },
+      "position": {
+        "x": 29,
+        "y": 14
+      },
+      "kind": "buck",
+      "max_v": 28,
+      "dropout": 0.6,
+      "current_a": 0.8,
+      "thermal_limit_w": 1.2
+    },
+    {
+      "ref": "U2",
+      "value": "AMS1117-3.3",
+      "footprint": "SOT-223",
+      "lcsc": "C6186",
+      "pins": {
+        "IN": "5V",
+        "OUT": "3V3",
+        "GND": "GND"
+      },
+      "position": {
+        "x": 55,
+        "y": 14
+      },
+      "kind": "ldo",
+      "max_v": 15,
+      "dropout": 1.1,
+      "current_a": 0.2,
+      "thermal_limit_w": 0.8
+    },
+    {
+      "ref": "D1",
+      "value": "24V TVS",
+      "footprint": "SMBJ",
+      "lcsc": "",
+      "pins": {
+        "A": "VBUS",
+        "K": "GND"
+      },
+      "position": {
+        "x": 12,
+        "y": 25
+      },
+      "kind": "tvs"
+    },
+    {
+      "ref": "L1",
+      "value": "10uH",
+      "footprint": "IND-SMD",
+      "lcsc": "",
+      "pins": {
+        "1": "5V_SW",
+        "2": "5V"
+      },
+      "position": {
+        "x": 42,
+        "y": 8
+      },
+      "kind": "inductor"
+    },
+    {
+      "ref": "R1",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C98220",
+      "pins": {
+        "1": "FB",
+        "2": "5V"
+      },
+      "position": {
+        "x": 35,
+        "y": 25
+      },
+      "kind": "resistor",
+      "library": "extended"
+    },
+    {
+      "ref": "R2",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C25804",
+      "pins": {
+        "1": "FB",
+        "2": "GND"
+      },
+      "position": {
+        "x": 40,
+        "y": 25
+      },
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "R3",
+      "value": "4.7k",
+      "footprint": "R0603",
+      "lcsc": "C99782",
+      "pins": {
+        "1": "EN",
+        "2": "5V"
+      },
+      "position": {
+        "x": 23,
+        "y": 25
+      },
+      "kind": "resistor",
+      "library": "extended"
+    },
+    {
+      "ref": "R4",
+      "value": "4.7k",
+      "footprint": "R0603",
+      "lcsc": "C23162",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "position": {
+        "x": 61,
+        "y": 25
+      },
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "C1",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C77055",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "position": {
+        "x": 18,
+        "y": 7
+      },
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 50
+    },
+    {
+      "ref": "C2",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C77055",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 47,
+        "y": 12
+      },
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 50
+    },
+    {
+      "ref": "C3",
+      "value": "10uF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "position": {
+        "x": 10,
+        "y": 7
+      },
+      "kind": "polar",
+      "rated_v": 20
+    },
+    {
+      "ref": "C4",
+      "value": "10uF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 51,
+        "y": 22
+      },
+      "kind": "polar",
+      "rated_v": 10
+    }
+  ]
+}
