@@ -9,6 +9,8 @@ CASES = {
     "03-rp2040": (40, 33.33, "BUS02 DFM01 BUS01 DFM05 BOM01 BOM02"),
     "04-pd": (0, 0, "USB04 CAP03 DFM01 PWR04 PWR06 PWR07 PWR08"),
     "05-rs485": (60, 30, "DFM01 DFM02 DFM04 PIN01 PWR05 PWR07 PWR08 BOM01 BOM02"),
+    "06-can-bus": (40, 33.33, "BOM01 BOM02 DFM01 PWR02 PWR07"),
+    "07-buck-power": (20, 20, "BOM01 BOM02 DFM01 PWR02 PWR07 PWR08"),
 }
 
 
@@ -124,9 +126,9 @@ class Boards(unittest.TestCase):
         self.assertEqual(codes(b), {"DFM03","DFM06","DFM07","DFM08"})
 
     def test_rule_registry(self):
-        self.assertEqual(len(RULES),29)
+        self.assertEqual(len(RULES),30)
         self.assertEqual({s for _,_,items in CASES.values() for s in items.split()} |
-                         set("USB02 USB03 PWR01 BUS03 DFM06 DFM07 DFM08".split()), set(RULES))
+                         set("USB02 USB03 PWR01 BUS03 DFM06 DFM07 DFM08 PWR09".split()), set(RULES))
 
     def test_no_wiring_no_erc(self):
         b = {"bom_csv":"Designator,Comment,Footprint,LCSC Part #\nJ1,USB-C,TYPE-C,C2765186"}
@@ -138,6 +140,35 @@ class Boards(unittest.TestCase):
         part(b,"R1")["pins"]["2"]="VCC"
         part(b,"R2")["pins"]={"1":"I2C0_SCL","2":"VDD"}
         self.assertFalse(codes(b) & {"BUS01","BUS02"})
+
+    def test_vdd_hash_suffix_reaches_supply_rule(self):
+        b = {"title": "VDD suffix", "rails": {"VDD": 3.3, "GND": 0}, "components": [
+            {"ref": "U1", "value": "MCU", "footprint": "QFN", "lcsc": "C123",
+             "kind": "mcu", "pins": {"VDD#2": "VDD", "GND": "GND"}}
+        ]}
+        self.assertIn("PWR06", codes(b))
+
+    def test_vdd_numeric_suffixes_and_control_labels(self):
+        b = {"title": "VDD labels", "rails": {"VDD1": 3.3, "VDD2": 1.8, "GND": 0}, "components": [
+            {"ref": "U1", "value": "MCU", "footprint": "QFN", "lcsc": "C123", "kind": "mcu",
+             "pins": {"VDD1": "VDD1", "VDD2": "VDD2", "VDD_ENABLE": "EN", "VDD_SENSE": "SENSE",
+                      "VDD_FB": "FB", "VDD_SW": "SW", "VDD_FLAG": "FLAG", "GND": "GND"}}
+        ]}
+        findings = audit(b)["findings"]
+        self.assertEqual(sum(f["code"] == "PWR06" for f in findings), 2)
+        self.assertFalse(any(f["code"] == "PWR06" and f["net"] in {"EN", "SENSE", "FB", "SW", "FLAG"} for f in findings))
+
+    def test_buck_uses_efficiency_loss_without_ldo_dropout(self):
+        b = {"title": "buck", "rails": {"VBUS": 24, "5V": 5, "GND": 0}, "components": [
+            {"ref": "U1", "value": "TPS5430DDAR", "footprint": "SOIC-8-EP", "lcsc": "C123", "kind": "buck",
+             "pins": {"IN": "VBUS", "OUT": "5V", "GND": "GND"}, "current_a": 1, "eta": 0.85,
+             "thermal_limit_w": 0.5, "dropout": 99, "vref_v": 1.221, "feedback_high_ohm": 30900,
+             "feedback_low_ohm": 10000}
+        ]}
+        findings = audit(b)["findings"]
+        self.assertIn("PWR08", {f["code"] for f in findings})
+        self.assertNotIn("PWR03", {f["code"] for f in findings})
+        self.assertTrue(any("η=0.85" in f["evidence"] for f in findings if f["code"] == "PWR08"))
 
     def test_cpl_overrides_example(self):
         result=audit({"board":example("01-esp32"),

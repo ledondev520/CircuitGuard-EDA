@@ -2,7 +2,7 @@
 import html
 import json
 import re
-from .bom_optimizer import csv_bom
+from .bom_optimizer import bom_comparison, csv_bom
 
 LEVEL = {"error": "高危", "warning": "提醒", "saving": "降本", "info": "归并"}
 
@@ -14,6 +14,8 @@ def summary(result):
         f"高危 {n['error']} · 提醒 {n['warning']} · 降本 {n['saving']} · 归并 {n['info']}",
         f"候选换料费节省 ¥{c['saved']:.2f} = {len(c['swaps'])} 项 × ¥{c['fee']:.2f} / 项。"
         f"有效料号种类 {c['before']} → {c['after']}（减少 {c['reduction_pct']}%）。",
+        f"离线物料目录 {c['catalog']['total']} 条，其中 {c['catalog']['verified_snapshot']} 条为本快照已核对记录，"
+        f"{c['catalog']['manual_review_candidates']} 条仅作人工复核候选，不携带虚构料号。",
         "库别为离线快照，费用按单面单次换料假设，不含物料价差。请核实最新报价、库存及规格。",
         "仅对已给网络、额定值和坐标进行静态初筛。缺失数据不代表通过，不能替代原厂手册和上电验证。"
     ]
@@ -37,6 +39,16 @@ def report(result, fmt):
         for heading, refs, evidence, fix, patch in items(result):
             lines.extend(["## " + md(heading), md(refs), md(evidence), md(fix),
                           "```json\n" + patch.replace("```", "\\u0060"*3) + "\n```"])
+        comparison = bom_comparison(result["board"], result["cost"])
+        lines.extend(["## BOM 前后对比", md(
+            f"有效行 {comparison['summary']['active_lines']}，变更行 {comparison['summary']['changed_lines']}，"
+            f"料号种类 {comparison['summary']['source_skus']} → {comparison['summary']['result_skus']}。" )])
+        for item in comparison["items"]:
+            if not item["changed"]:
+                continue
+            check = item["engineering_check"]
+            lines.append(md(f"- {item['ref']} {item['before_lcsc']} → {item['after_lcsc']} · "
+                            f"{check.get('status', '')} · {check.get('safety_boundary', '')}"))
         return "\n\n".join(lines) + "\n"
     if fmt != "html":
         raise ValueError("报告格式需为 md、html 或 csv")
@@ -53,4 +65,11 @@ def report(result, fmt):
     for heading, refs, evidence, fix, patch in items(result):
         lines.append(f"<article><h2>{esc(heading)}</h2><b>{esc(refs)}</b><p>{esc(evidence)}</p>"
                      f"<p>{esc(fix)}</p><pre>{esc(patch)}</pre></article>")
+    comparison = bom_comparison(result["board"], result["cost"])
+    lines.append("<h2>BOM 前后对比</h2><ul>" + "".join(
+        f"<li>{esc(item['ref'])} {esc(item['before_lcsc'])} → {esc(item['after_lcsc'])} · "
+        f"{esc(item['engineering_check'].get('status', 'unchanged'))} · "
+        f"{esc(item['engineering_check'].get('safety_boundary', item['engineering_check'].get('reason', '')))}</li>"
+        for item in comparison["items"] if item["changed"]
+    ) + "</ul>")
     return "\n".join(lines) + "</body></html>"

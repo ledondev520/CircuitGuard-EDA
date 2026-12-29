@@ -1,0 +1,93 @@
+{
+  "title": "07 24V→5V/3.3V 异步降压电源板",
+  "rails": {
+    "GND": 0,
+    "VBUS": 24,
+    "5V": 5,
+    "3V3": 3.3
+  },
+  "has_cpl": true,
+  "components": [
+    {
+      "ref": "J1",
+      "kind": "dc_input"
+    },
+    {
+      "ref": "U1",
+      "kind": "buck",
+      "nominal_v": 5,
+      "max_v": 36,
+      "absolute_max_v": 40,
+      "eta": 0.88,
+      "vref_v": 1.221,
+      "feedback_high_ohm": 30900,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.8,
+      "thermal_limit_w": 0.45,
+      "pad": "SOIC-8-EP",
+      "expected_pad": "SOIC-8-EP",
+      "internal_enable_pullup": true
+    },
+    {
+      "ref": "U2",
+      "kind": "ldo",
+      "max_v": 15,
+      "dropout": 1.1,
+      "current_a": 0.2,
+      "thermal_limit_w": 0.8
+    },
+    {
+      "ref": "D1",
+      "kind": "tvs"
+    },
+    {
+      "ref": "L1",
+      "kind": "inductor"
+    },
+    {
+      "ref": "R1",
+      "kind": "resistor"
+    },
+    {
+      "ref": "R2",
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "C1",
+      "kind": "ceramic",
+      "library": "extended",
+      "rated_v": 50
+    },
+    {
+      "ref": "C2",
+      "kind": "ceramic",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C3",
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C4",
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "C5",
+      "kind": "ceramic",
+      "rated_v": 16
+    },
+    {
+      "ref": "D2",
+      "kind": "diode"
+    },
+    {
+      "ref": "C_BOOT",
+      "kind": "ceramic",
+      "rated_v": 50
+    }
+  ]
+}

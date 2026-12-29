@@ -27,6 +27,17 @@
       "items": {
         "$ref": "#/$defs/component"
       }
+    },
+    "has_cpl": {
+      "type": "boolean"
+    },
+    "cpl_refs": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/text"}
+    },
+    "cpl_orphans": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/text"}
     }
   },
   "$defs": {
@@ -186,6 +197,36 @@
               ]
             }
           }
+        },
+        "recommended_max_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "absolute_max_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "eta": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "vref_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "feedback_high_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "feedback_low_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
         }
       }
     }
