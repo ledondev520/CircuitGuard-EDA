@@ -115,12 +115,15 @@ def audit(source):
                 continue
             if re.search(r'(^|_)(SDA|SCL)\d*$', label) or re.fullmatch(r'(I2C\d*_)?(SDA|SCL)\d*', net.upper()):
                 buses[net].append(p)
-            supply = label in POWER or label.startswith(("VDD_", "VDD#")) or (
-                kind == "ldo" and label in ("OUT", "VOUT"))
+            # Pin labels are normalized by splitting the optional numeric
+            # suffix above, so a ``VDD#2`` pin reaches this branch as ``VDD``.
+            # Keeping only the reachable prefix avoids a misleading VDD# path.
+            supply = label in POWER or label.startswith("VDD_") or (
+                kind in ("ldo", "buck") and label in ("OUT", "VOUT"))
             if supply and (label != "IN" or kind == "ldo"):
                 if volts(net) == 0 or any(n == net and k.split("#")[0] in GROUND for k, n in pins.items()):
                     emit("PWR01", [ref], f"{ref}.{label} 与地同网", net)
-                elif kind in ("ldo", "mcu") and net not in seen_supply:
+                elif kind in ("ldo", "buck", "mcu") and net not in seen_supply:
                     bypass(p, net)
                 seen_supply.add(net)
         if kind == "resistor" and units(p["value"]) == 0:
@@ -152,7 +155,7 @@ def audit(source):
                          {"connect": f"{ref}.{pin}", "via": "5.1k", "to": "GND"})
                 elif None in values or not 4080 <= equivalent(values) <= 6120:
                     emit("USB03", [ref] + [q["ref"] for q, _ in resistors], f"{pin} 阻值 (Ω) {values}", net)
-        if kind == "ldo":
+        if kind in ("ldo", "buck"):
             net = pins.get("IN") or pins.get("VIN")
             vin = volts(net)
             vout = volts(pins.get("OUT") or pins.get("VOUT"))

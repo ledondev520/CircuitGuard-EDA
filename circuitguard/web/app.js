@@ -22,7 +22,7 @@ document.querySelectorAll("[data-icon]").forEach(el => el.innerHTML=icon(el.data
 let source, result, examples, selected, filter="all", zoom=1, sequence=0, timer;
 const labels = {error:"高危",warning:"提醒",saving:"降本",info:"归并"};
 const colors = {error:"#ff867e",warning:"#ffc376",saving:"#60e1b1",info:"#85badc"};
-const names = ["ESP32-S3","STM32","RP2040","PD 诱骗","RS485"];
+const names = ["ESP32-S3","STM32","RP2040","PD 诱骗","RS485","CAN 隔离","Buck 电源"];
 
 function toast(text) {
   $("#toast").textContent=text;
@@ -47,7 +47,7 @@ async function load(data) {
   const index=examples.findIndex(e=>e.id===data.example);
   $("#examples").innerHTML=examples.map((ex,i)=>`<button data-case="${i}" class="${index===i?"selected":""}" aria-pressed="${index===i}" title="${esc(ex.title)}">${names[i]}</button>`).join("");
   $("#title").textContent=board.title || "本地工程";
-  $("#meta").innerHTML=`<b>${index<0?"本地工程":"示例工程 0"+(index+1)+" / 05"}</b>${board.components.length} 个器件 <span>·</span> ${nets} 个网络 <span>·</span> ${!wired?"未提供引脚表":wired+" 件有引脚表"}`;
+  $("#meta").innerHTML=`<b>${index<0?"本地工程":"示例工程 0"+(index+1)+" / "+String(examples.length).padStart(2,"0")}</b>${board.components.length} 个器件 <span>·</span> ${nets} 个网络 <span>·</span> ${!wired?"未提供引脚表":wired+" 件有引脚表"}`;
   const stats=[
     ["error","高危问题",counts.error,"优先修复"],
     ["warning","设计提醒",counts.warning,"建议复核"],
@@ -88,7 +88,12 @@ function select(i,scroll=false) {
   $("#detail").innerHTML=`<div class="${f.level}">
     <div class="tag"><span class="badge">${labels[f.level]}</span>${f.code} <span>·</span> ${esc(f.refs.join(", "))}</div>
     <h3>${esc(f.title)}</h3><p>${esc(f.evidence)}</p><p><strong>修复建议</strong>${esc(f.fix)}</p>
-    </div><div class="snippet"><div>建议变更 · JSON<button class="copy" id="copy">${icon("copy",14)}复制</button></div><pre>${patch}</pre></div>`;
+    </div><div class="snippet"><div>建议变更 · JSON<span class="snippetActions"><button class="copy" id="expandPatch" aria-expanded="false">展开</button><button class="copy" id="copy">${icon("copy",14)}复制</button></span></div><pre id="patch" tabindex="0">${patch}</pre></div>`;
+  $("#expandPatch").onclick=()=>{
+    const pre=$("#patch"), expanded=pre.classList.toggle("expanded");
+    $("#expandPatch").textContent=expanded?"收起":"展开";
+    $("#expandPatch").setAttribute("aria-expanded",expanded);
+  };
   $("#copy").onclick=async()=>{
     try {
       await navigator.clipboard.writeText(JSON.stringify(f.patch,null,2));
@@ -116,17 +121,21 @@ function glyph(p,x,y,focus,tone) {
   } else if (p.kind==="ldo") {
     body=pin(-14,-20,28,13)+[-16,-2,12].map(a=>pin(a,8,5,12)).join("")+chip(-21,-11,42,23);
   } else {
-    if (p.kind==="mcu"){w=86;h=72}
+    const mark=p.value.split(/[- ]/)[0] || p.ref;
+    const labelWidth=Math.max(54,Math.min(132,18+mark.length*6.4));
+    if (p.kind==="mcu"){w=Math.max(86,labelWidth);h=72}else w=labelWidth;
     const dx=w/2-7,dy=h/2-6;
     for(let a=-dy+4;a<dy-2;a+=6) body+=pin(-dx-7,a,8,3)+pin(dx-1,a,8,3);
     if (p.kind==="mcu") for(let a=-dx+5;a<dx-2;a+=6) body+=pin(a,-dy-6,3,7)+pin(a,dy-1,3,7);
     body+=chip(-dx,-dy,2*dx,2*dy)+'<circle cx="'+(-dx+5)+'" cy="'+(-dy+5)+'" r="2" fill="#849493"/>';
-    const mark=p.value.split(/[- ]/)[0].slice(0,p.kind==="mcu"?9:6);
-    body+=`<text fill="#c3d0cc" font-size="10" text-anchor="middle" y="4">${esc(mark)}</text>`;
+    const size=mark.length>12?8:mark.length>9?9:10;
+    body+=`<text fill="#c3d0cc" font-size="${size}" text-anchor="middle" y="4">${esc(mark)}</text>`;
   }
   const outline=focus?`<rect x="${-w/2-6}" y="${-h/2-6}" width="${w+12}" height="${h+12}" rx="7" fill="${tone}" fill-opacity=".16" stroke="${tone}" stroke-width="2.5"/>`:"";
-  return `<g transform="translate(${x},${y})"><title>${esc(p.ref+" · "+p.value+" · "+p.footprint+" · "+p.lcsc)}</title>${outline}${body}
-    <text text-anchor="middle" font-size="15" font-weight="600" fill="${focus?tone:"#e3efdf"}" y="${h/2+21}" stroke="#10332f" stroke-width="4" paint-order="stroke">${esc(p.ref)}</text></g>`;
+  const labelY=h/2+21, labelWidth=Math.max(w+10,16+p.ref.length*9);
+  const label=`<rect class="part-label-bg" x="${-labelWidth/2}" y="${labelY-14}" width="${labelWidth}" height="20" rx="3" fill="#123b35" fill-opacity=".96"/>`+
+    `<text class="part-label" text-anchor="middle" font-size="15" font-weight="600" fill="${focus?tone:"#e3efdf"}" y="${labelY}" stroke="#10332f" stroke-width="4" paint-order="stroke">${esc(p.ref)}</text>`;
+  return `<g class="part part-${esc(p.kind)}" transform="translate(${x},${y})"><title>${esc(p.ref+" · "+p.value+" · "+p.footprint+" · "+p.lcsc)}</title>${outline}${body}${label}</g>`;
 }
 
 function plot() {
@@ -144,8 +153,8 @@ function plot() {
   }));
   // Keep near colocated labels visible. This is a schematic projection only.
   const placed=[];
-  const footprint=p=>p.kind==="mcu"?[100,95]:p.kind==="usbc"?[80,84]:
-    ["resistor","capacitor","polar","tantalum","electrolytic","diode"].includes(p.kind)?[52,46]:[66,65];
+  const footprint=p=>p.kind==="mcu"?[Math.max(100,18+(p.value||p.ref).split(/[- ]/)[0].length*6.4),95]:p.kind==="usbc"?[80,84]:
+    ["resistor","capacitor","polar","tantalum","electrolytic","diode"].includes(p.kind)?[52,46]:[Math.max(66,28+(p.value||p.ref).split(/[- ]/)[0].length*6.4),65];
   for (const c of [...coords].sort((a,b)=>footprint(b.p)[0]-footprint(a.p)[0])) {
     const [w,h]=footprint(c.p);
     const fits=(x,y)=>x>=62+w/2 && x<=738-w/2 && y>=20+h/2-10 && y<=270-h/2-8 &&

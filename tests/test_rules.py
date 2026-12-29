@@ -9,6 +9,8 @@ CASES = {
     "03-rp2040": (40, 33.33, "BUS02 DFM01 BUS01 DFM05 BOM01 BOM02"),
     "04-pd": (0, 0, "USB04 CAP03 DFM01 PWR04 PWR06 PWR07 PWR08"),
     "05-rs485": (60, 30, "DFM01 DFM02 DFM04 PIN01 PWR05 PWR07 PWR08 BOM01 BOM02"),
+    "06-can-bus": (40, 40, "BOM01 BOM02 DFM01 PIN01 PWR05 PWR07 PWR08"),
+    "07-buck-power": (60, 33.33, "BOM01 BOM02 CAP03 DFM01 PWR02 PWR05 PWR06 PWR07 PWR08"),
 }
 
 
@@ -138,6 +140,13 @@ class Boards(unittest.TestCase):
         part(b,"R1")["pins"]["2"]="VCC"
         part(b,"R2")["pins"]={"1":"I2C0_SCL","2":"VDD"}
         self.assertFalse(codes(b) & {"BUS01","BUS02"})
+
+    def test_vdd_hash_suffix_reaches_supply_rule(self):
+        b = {"title": "VDD suffix", "rails": {"VDD": 3.3, "GND": 0}, "components": [
+            {"ref": "U1", "value": "MCU", "footprint": "QFN", "lcsc": "C123",
+             "kind": "mcu", "pins": {"VDD#2": "VDD", "GND": "GND"}}
+        ]}
+        self.assertIn("PWR06", codes(b))
 
     def test_cpl_overrides_example(self):
         result=audit({"board":example("01-esp32"),

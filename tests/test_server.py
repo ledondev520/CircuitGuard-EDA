@@ -39,7 +39,7 @@ class Server(unittest.TestCase):
 
     def test_all_examples(self):
         examples=json.loads(self.request("/api/examples"))
-        self.assertEqual(len(examples),5)
+        self.assertEqual(len(examples),7)
         for ex in examples:
             response=json.loads(self.request("/api/audit",json.dumps({"example":ex["id"]})))
             self.assertEqual(response["board"]["title"],ex["title"])
