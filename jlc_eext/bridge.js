@@ -96,6 +96,16 @@ async function postJson(endpoint, payload, fetchImpl) {
   return response.json();
 }
 
+async function postMcp(endpoint, payload, fetchImpl) {
+  const envelope = {jsonrpc: "2.0", id: 1, method: "tools/call",
+    params: {name: "audit_schematic", arguments: payload}};
+  const reply = await postJson(endpoint, envelope, fetchImpl);
+  if (reply.error) throw new Error(reply.error.message || "CircuitGuard MCP error");
+  const result = reply.result || {};
+  if (result.isError) throw new Error(result.content?.[0]?.text || "CircuitGuard MCP tool error");
+  return result.structuredContent || result;
+}
+
 function findingRefs(result) {
   const refs = new Set();
   for (const finding of (result && result.findings) || [])
@@ -115,7 +125,9 @@ async function reviewCurrentDesign(api, options = {}) {
   if (!api || typeof api.getCurrentDocument !== "function")
     throw new Error("EDA 宿主未提供 getCurrentDocument()");
   const payload = serializeDocument(await api.getCurrentDocument());
-  const result = await postJson(options.endpoint || DEFAULT_ENDPOINT, payload, options.fetch);
+  const result = options.transport === "mcp"
+    ? await postMcp(options.endpoint || "http://127.0.0.1:8765/mcp", payload, options.fetch)
+    : await postJson(options.endpoint || DEFAULT_ENDPOINT, payload, options.fetch);
   const refs = findingRefs(result);
   await highlight(api, refs);
   return {result, highlighted_refs: refs, payload};
@@ -129,7 +141,7 @@ function renderSummary(target, response) {
   target.textContent = `CircuitGuard 已审查 ${count} 项，已高亮 ${refs.length} 个位号：${refs.join(", ") || "无"}`;
 }
 
-const bridge = {DEFAULT_ENDPOINT, rows, partFrom, serializeDocument, postJson,
+const bridge = {DEFAULT_ENDPOINT, rows, partFrom, serializeDocument, postJson, postMcp,
   findingRefs, highlight, reviewCurrentDesign, renderSummary};
 if (typeof module !== "undefined" && module.exports) module.exports = bridge;
 if (typeof window !== "undefined") window.CircuitGuardEDA = bridge;

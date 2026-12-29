@@ -4,6 +4,9 @@ import subprocess
 import unittest
 from pathlib import Path
 
+from circuitguard.parsers import normalize
+from circuitguard.rules import audit
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -38,3 +41,11 @@ b.highlight({highlightDesignators: async refs => highlighted=refs}, ['U1','R1'])
             for name in ("board.enet", "bom.csv", "cpl.csv", "fault_check.json", "expected_review.md"):
                 self.assertTrue((folder / name).is_file(), (stem, name))
             self.assertIn("CircuitGuard-EDA", (folder / "expected_review.md").read_text())
+            payload = {
+                "enet": json.loads((folder / "board.enet").read_text()),
+                "bom_csv": (folder / "bom.csv").read_text(),
+                "cpl_csv": (folder / "cpl.csv").read_text(),
+            }
+            board = normalize(payload)
+            self.assertEqual(len(board["components"]), 12 if stem == "06-can-bus" else 13)
+            self.assertGreater(audit(payload)["cost"]["saved"], 0)

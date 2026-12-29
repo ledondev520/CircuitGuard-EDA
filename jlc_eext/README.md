@@ -7,7 +7,7 @@
 1. 以 `jlc_eext/` 为扩展根目录导入专业版扩展管理器，入口为 `bridge.js`。
 2. 先在本机启动 `python3 -m circuitguard.server`。
 3. 通过扩展命令调用宿主适配器的 `getCurrentDocument()`。适配器返回 `schematic`、`bom`、`cpl` 和可选 `rails`，桥接层会合并位号、引脚网络与坐标。
-4. `reviewCurrentDesign()` 只 POST 到 `127.0.0.1` 或 `localhost` 的 CircuitGuard HTTP 接口，收到结果后调用 `highlightDesignators()` 回显所有发现位号。
+4. `reviewCurrentDesign()` 默认 POST 到 `127.0.0.1` 或 `localhost` 的 CircuitGuard HTTP 接口，收到结果后调用 `highlightDesignators()` 回显所有发现位号。若宿主提供本机 MCP HTTP 代理，可传 `{transport: "mcp", endpoint: "http://127.0.0.1:8765/mcp"}`，桥接会按 JSON-RPC `tools/call` 调用 `audit_schematic`。仓库自带的 `mcp_server.py` 仍是 stdio 进程，扩展不会自行启动它。
 
 宿主 API 在不同版本可能使用不同命名，扩展把差异压缩在适配器内。桥接层支持 `selection.select(refs)` 和 `select(refs)` 作为高亮回退。MCP stdio 仍由仓库根目录的 `mcp_server.py` 提供，扩展运行时不启动子进程。
 
