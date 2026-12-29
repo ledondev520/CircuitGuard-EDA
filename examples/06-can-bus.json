@@ -1,49 +1,65 @@
 {
-  "title": "06 工业 CAN 总线隔离节点",
+  "title": "06 工业 CAN 总线隔离节点（异步降压）",
   "rails": {
     "GND": 0,
     "ISO_GND": 0,
     "3V3": 3.3,
     "VBUS": 24,
+    "5V": 5,
     "ISO_5V": 5
   },
   "components": [
     {
       "ref": "J1",
+      "value": "DC-IN-24V",
+      "footprint": "TerminalBlock-2P",
+      "lcsc": "",
+      "pins": {
+        "+": "VBUS",
+        "-": "GND"
+      },
+      "position": {
+        "x": 4,
+        "y": 8
+      },
+      "kind": "dc_input"
+    },
+    {
+      "ref": "J2",
       "value": "CAN-TERM-3P",
       "footprint": "TerminalBlock-3P",
       "lcsc": "",
       "pins": {
-        "V+": "VBUS",
-        "GND": "GND",
         "CANH": "CANH",
-        "CANL": "CANL"
+        "CANL": "CANL",
+        "GND": "ISO_GND"
       },
       "position": {
-        "x": 4,
+        "x": 72,
         "y": 16
       },
       "kind": "connector"
     },
     {
       "ref": "U1",
-      "value": "SN65HVD230",
+      "value": "TJA1050T",
       "footprint": "SOIC-8",
       "lcsc": "",
       "pins": {
-        "VCC": "3V3",
-        "GND": "GND",
+        "VCC": "ISO_5V",
+        "GND": "ISO_GND",
         "TXD": "TX_ISO",
         "RXD": "RX_ISO",
         "CANH": "CANH",
-        "CANL": "CANL"
+        "CANL": "CANL",
+        "S": "ISO_GND",
+        "VREF": "ISO_VREF"
       },
       "position": {
-        "x": 35,
+        "x": 57,
         "y": 15
       },
       "kind": "interface",
-      "io_max": 3.6,
       "pad": "SOIC-8-150",
       "expected_pad": "SOIC-8-150"
     },
@@ -58,37 +74,15 @@
         "VCCB": "ISO_5V",
         "GND_B": "ISO_GND",
         "A1": "TX",
-        "Y1": "TX_ISO",
-        "A2": "RX_ISO",
-        "Y2": "RX"
+        "B1": "TX_ISO",
+        "A2": "RX",
+        "B2": "RX_ISO"
       },
       "position": {
-        "x": 19,
+        "x": 35,
         "y": 15
       },
       "kind": "isolator"
-    },
-    {
-      "ref": "U4",
-      "value": "MP2307DN",
-      "footprint": "SOIC-8",
-      "lcsc": "",
-      "pins": {
-        "IN": "VBUS",
-        "OUT": "ISO_5V",
-        "GND": "GND",
-        "FB": "ISO_FB",
-        "EN": "ISO_EN"
-      },
-      "position": {
-        "x": 16,
-        "y": 14
-      },
-      "kind": "buck",
-      "max_v": 28,
-      "dropout": 0.6,
-      "current_a": 0.25,
-      "thermal_limit_w": 1.0
     },
     {
       "ref": "U3",
@@ -96,12 +90,12 @@
       "footprint": "SOT-223",
       "lcsc": "C6186",
       "pins": {
-        "IN": "ISO_5V",
+        "IN": "5V",
         "OUT": "3V3",
         "GND": "GND"
       },
       "position": {
-        "x": 27,
+        "x": 34,
         "y": 4
       },
       "kind": "ldo",
@@ -111,19 +105,80 @@
       "thermal_limit_w": 0.7
     },
     {
-      "ref": "D1",
-      "value": "CAN TVS",
-      "footprint": "SOT-23-6",
+      "ref": "U4",
+      "value": "TPS5430DDAR",
+      "footprint": "SOIC-8-EP",
       "lcsc": "",
       "pins": {
-        "A": "CANH",
-        "K": "CANL"
+        "VIN": "VBUS",
+        "SW": "SW_5V",
+        "GND": "GND",
+        "FB": "FB5",
+        "EN": "",
+        "BOOT": "BOOT_5V"
       },
       "position": {
-        "x": 51,
-        "y": 8
+        "x": 18,
+        "y": 15
+      },
+      "kind": "buck",
+      "nominal_v": 5,
+      "max_v": 36,
+      "eta": 0.88,
+      "vref_v": 1.221,
+      "feedback_high_ohm": 30900,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.25,
+      "thermal_limit_w": 1.0,
+      "internal_enable_pullup": true
+    },
+    {
+      "ref": "U5",
+      "value": "B0505S-1WR3",
+      "footprint": "SIP-7",
+      "lcsc": "",
+      "pins": {
+        "VIN": "5V",
+        "GND": "GND",
+        "VOUT": "ISO_5V",
+        "GND_OUT": "ISO_GND"
+      },
+      "position": {
+        "x": 46,
+        "y": 4
+      },
+      "kind": "isolated_power"
+    },
+    {
+      "ref": "D1",
+      "value": "SM712",
+      "footprint": "SOT-23-3",
+      "lcsc": "",
+      "pins": {
+        "IO1": "CANH",
+        "IO2": "CANL",
+        "GND": "ISO_GND"
+      },
+      "position": {
+        "x": 64,
+        "y": 7
       },
       "kind": "tvs"
+    },
+    {
+      "ref": "L1",
+      "value": "33uH",
+      "footprint": "IND-SMD",
+      "lcsc": "",
+      "pins": {
+        "1": "SW_5V",
+        "2": "5V"
+      },
+      "position": {
+        "x": 25,
+        "y": 8
+      },
+      "kind": "inductor"
     },
     {
       "ref": "R1",
@@ -132,10 +187,10 @@
       "lcsc": "C98220",
       "pins": {
         "1": "RX_ISO",
-        "2": "3V3"
+        "2": "ISO_5V"
       },
       "position": {
-        "x": 27,
+        "x": 49,
         "y": 24
       },
       "kind": "resistor",
@@ -148,10 +203,10 @@
       "lcsc": "C25804",
       "pins": {
         "1": "TX_ISO",
-        "2": "3V3"
+        "2": "ISO_5V"
       },
       "position": {
-        "x": 32,
+        "x": 54,
         "y": 24
       },
       "kind": "resistor",
@@ -167,8 +222,38 @@
         "2": "CANL"
       },
       "position": {
-        "x": 45,
-        "y": 20
+        "x": 68,
+        "y": 24
+      },
+      "kind": "resistor"
+    },
+    {
+      "ref": "R4",
+      "value": "30.9k",
+      "footprint": "R0603",
+      "lcsc": "",
+      "pins": {
+        "1": "FB5",
+        "2": "5V"
+      },
+      "position": {
+        "x": 14,
+        "y": 25
+      },
+      "kind": "resistor"
+    },
+    {
+      "ref": "R5",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "",
+      "pins": {
+        "1": "FB5",
+        "2": "GND"
+      },
+      "position": {
+        "x": 20,
+        "y": 25
       },
       "kind": "resistor"
     },
@@ -182,7 +267,7 @@
         "2": "GND"
       },
       "position": {
-        "x": 25,
+        "x": 39,
         "y": 5
       },
       "kind": "capacitor",
@@ -199,8 +284,8 @@
         "2": "ISO_GND"
       },
       "position": {
-        "x": 22,
-        "y": 26
+        "x": 51,
+        "y": 6
       },
       "kind": "capacitor",
       "library": "basic",
@@ -216,10 +301,89 @@
         "2": "GND"
       },
       "position": {
-        "x": 10,
+        "x": 9,
+        "y": 22
+      },
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C4",
+      "value": "10uF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 29,
+        "y": 22
+      },
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "C5",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 31,
         "y": 6
       },
-      "kind": "polar",
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C6",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "position": {
+        "x": 12,
+        "y": 6
+      },
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "D2",
+      "value": "SS34",
+      "footprint": "SMA",
+      "lcsc": "C8678",
+      "pins": {
+        "K": "SW_5V",
+        "A": "GND"
+      },
+      "position": {
+        "x": 21,
+        "y": 9
+      },
+      "kind": "diode"
+    },
+    {
+      "ref": "C_BOOT",
+      "value": "10nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "pins": {
+        "1": "BOOT_5V",
+        "2": "SW_5V"
+      },
+      "position": {
+        "x": 22,
+        "y": 12
+      },
+      "kind": "ceramic",
       "rated_v": 50
     }
   ]

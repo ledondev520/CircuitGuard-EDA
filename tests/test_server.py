@@ -35,7 +35,7 @@ class Server(unittest.TestCase):
             self.assertGreater(len(self.request(path)), 500)
 
     def test_registry(self):
-        self.assertEqual(len(json.loads(self.request("/api/rules"))["rules"]),29)
+        self.assertEqual(len(json.loads(self.request("/api/rules"))["rules"]),30)
 
     def test_all_examples(self):
         examples=json.loads(self.request("/api/examples"))

@@ -18,7 +18,7 @@ const path=require("node:path");
       const response=await client.callTool({name,arguments:args});
       assert.equal(response.isError,false);
       const data=response.structuredContent;
-      if(name==="list_rules") assert.equal(data.rules.length,29);
+      if(name==="list_rules") assert.equal(data.rules.length,30);
       if(name==="optimize_jlcpcb_bom") assert.equal(data.saved,40);
       if(name==="generate_review_report") assert(data.text.includes("J1.CC2"));
       if(name==="check_usbc_power_tree" || name==="audit_schematic")

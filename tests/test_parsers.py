@@ -61,3 +61,15 @@ class Imports(unittest.TestCase):
         for p in ({"ref":"J1", "role":"soucre"}, {"ref":"U1","value":"\ud834"}):
             with self.assertRaises(ValueError):
                 normalize({"components":[p]})
+
+    def test_bridge_board_cpl_marker(self):
+        board = normalize({"board": {"title": "bridge", "has_cpl": True, "components": [
+            {"ref": "R1", "value": "10k", "footprint": "R0603", "lcsc": "C25804",
+             "position": {"x": 1, "y": 2, "side": "Bottom", "rotation": 90}}
+        ]}})
+        self.assertTrue(board["has_cpl"])
+        self.assertTrue(board["components"][0]["in_cpl"])
+
+    def test_buck_parameter_bounds(self):
+        with self.assertRaises(ValueError):
+            normalize({"components": [{"ref": "U1", "value": "TPS5430", "kind": "buck", "eta": 0}]})

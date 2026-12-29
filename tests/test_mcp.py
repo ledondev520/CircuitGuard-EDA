@@ -33,7 +33,7 @@ class Protocol(unittest.TestCase):
         self.assertEqual(replies[0]["result"]["protocolVersion"], "2025-06-18")
         self.assertEqual({x["name"] for x in replies[1]["result"]["tools"]}, set(calls))
         rules, full, cost, power, report_data = [m["result"]["structuredContent"] for m in replies[2:]]
-        self.assertEqual(len(rules["rules"]), 29)
+        self.assertEqual(len(rules["rules"]), 30)
         self.assertEqual(cost, full["cost"])
         self.assertEqual(cost["saved"], 40)
         self.assertEqual(power["findings"][0]["code"], "USB01")

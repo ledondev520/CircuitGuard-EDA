@@ -22,18 +22,18 @@
     "gge1": {
       "props": {
         "Designator": "U1",
-        "Value": "MP2307DN",
-        "Footprint": "SOIC-8",
+        "Value": "TPS5430DDAR",
+        "Footprint": "SOIC-8-EP",
         "LCSC Part #": ""
       },
       "pinInfoMap": {
         "1": {
-          "name": "IN",
+          "name": "VIN",
           "net": "VBUS"
         },
         "2": {
-          "name": "OUT",
-          "net": "5V"
+          "name": "SW",
+          "net": "SW_5V"
         },
         "3": {
           "name": "GND",
@@ -45,7 +45,11 @@
         },
         "5": {
           "name": "EN",
-          "net": "EN"
+          "net": ""
+        },
+        "6": {
+          "name": "BOOT",
+          "net": "BOOT_5V"
         }
       }
     },
@@ -81,11 +85,11 @@
       "pinInfoMap": {
         "1": {
           "name": "A",
-          "net": "VBUS"
+          "net": "GND"
         },
         "2": {
           "name": "K",
-          "net": "GND"
+          "net": "VBUS"
         }
       }
     },
@@ -99,7 +103,7 @@
       "pinInfoMap": {
         "1": {
           "name": "1",
-          "net": "5V_SW"
+          "net": "SW_5V"
         },
         "2": {
           "name": "2",
@@ -110,9 +114,9 @@
     "gge5": {
       "props": {
         "Designator": "R1",
-        "Value": "10k",
+        "Value": "30.9k",
         "Footprint": "R0603",
-        "LCSC Part #": "C98220"
+        "LCSC Part #": ""
       },
       "pinInfoMap": {
         "1": {
@@ -145,42 +149,6 @@
     },
     "gge7": {
       "props": {
-        "Designator": "R3",
-        "Value": "4.7k",
-        "Footprint": "R0603",
-        "LCSC Part #": "C99782"
-      },
-      "pinInfoMap": {
-        "1": {
-          "name": "1",
-          "net": "EN"
-        },
-        "2": {
-          "name": "2",
-          "net": "5V"
-        }
-      }
-    },
-    "gge8": {
-      "props": {
-        "Designator": "R4",
-        "Value": "4.7k",
-        "Footprint": "R0603",
-        "LCSC Part #": "C23162"
-      },
-      "pinInfoMap": {
-        "1": {
-          "name": "1",
-          "net": "3V3"
-        },
-        "2": {
-          "name": "2",
-          "net": "GND"
-        }
-      }
-    },
-    "gge9": {
-      "props": {
         "Designator": "C1",
         "Value": "100nF",
         "Footprint": "C0603",
@@ -197,12 +165,12 @@
         }
       }
     },
-    "gge10": {
+    "gge8": {
       "props": {
         "Designator": "C2",
         "Value": "100nF",
         "Footprint": "C0603",
-        "LCSC Part #": "C77055"
+        "LCSC Part #": "C14663"
       },
       "pinInfoMap": {
         "1": {
@@ -215,7 +183,7 @@
         }
       }
     },
-    "gge11": {
+    "gge9": {
       "props": {
         "Designator": "C3",
         "Value": "10uF",
@@ -233,7 +201,7 @@
         }
       }
     },
-    "gge12": {
+    "gge10": {
       "props": {
         "Designator": "C4",
         "Value": "10uF",
@@ -248,6 +216,60 @@
         "2": {
           "name": "2",
           "net": "GND"
+        }
+      }
+    },
+    "gge11": {
+      "props": {
+        "Designator": "C5",
+        "Value": "100nF",
+        "Footprint": "C0603",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "gge12": {
+      "props": {
+        "Designator": "D2",
+        "Value": "SS34",
+        "Footprint": "SMA",
+        "LCSC Part #": "C8678"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "K",
+          "net": "SW_5V"
+        },
+        "2": {
+          "name": "A",
+          "net": "GND"
+        }
+      }
+    },
+    "gge13": {
+      "props": {
+        "Designator": "C_BOOT",
+        "Value": "10nF",
+        "Footprint": "C0603",
+        "LCSC Part #": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "BOOT_5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "SW_5V"
         }
       }
     }

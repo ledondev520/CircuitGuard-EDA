@@ -4,7 +4,7 @@
 
 [English](#english) · [输入格式](docs/SCHEMA.md) · [器件与费用依据](docs/SOURCES.md) · [三分钟分镜](DEMO_SCRIPT.md) · [Agent Skill](skills/circuitguard-eda/SKILL.md)
 
-板子一面能取电、翻面却不行，先查两路 CC。I²C 能扫描到设备，仍要核对上拉电压。CircuitGuard 从嘉立创 EDA 专业版导出数据追到位号、引脚和网络，用同一套 29 条规则给出证据、修复建议、候选换料清单和 BOM 前后校核。Web、命令行、MCP 与 `.eext` 桥接均在本机运行，无运行时第三方依赖，无需模型、API 密钥或网络。
+板子一面能取电、翻面却不行，先查两路 CC。I²C 能扫描到设备，仍要核对上拉电压。CircuitGuard 从嘉立创 EDA 专业版导出数据追到位号、引脚和网络，用同一套 30 条规则给出证据、修复建议、候选换料清单和 BOM 前后校核。Web、命令行、MCP 与 `.eext` 桥接均在本机运行，无运行时第三方依赖，无需模型、API 密钥或网络。
 
 ## 一分钟试用
 
@@ -41,8 +41,8 @@ python3 -m circuitguard --enet examples/import/power.enet --bom examples/import/
 | [03-rp2040](examples/03-rp2040.json) | SDA 过压、SCL 未上拉、晶振负载 | ¥40 | 6 → 4 |
 | [04-pd](examples/04-pd.json) | CC 漏接控制器、20 V 反例、稳压器耗散 | ¥0 | 5 → 5 |
 | [05-rs485](examples/05-rs485.json) | 焊盘错配、耐压余量与三款归并 | ¥60 | 10 → 7 |
-| [06-can-bus](examples/06-can-bus.json) | 24V 输入、隔离电源、CAN TVS 与终端 | ¥40 | 5 → 3 |
-| [07-buck-power](examples/07-buck-power.json) | 24V→5V/3.3V 降压、耐压与反馈网络 | ¥60 | 6 → 4 |
+| [06-can-bus](examples/06-can-bus.json) | 24V 输入、隔离电源、CAN TVS 与终端 | ¥40 | 6 → 4 |
+| [07-buck-power](examples/07-buck-power.json) | 24V→5V/3.3V 降压、耐压与反馈网络 | ¥20 | 5 → 4 |
 
 ```sh
 python3 -m circuitguard --example 03-rp2040 --format json
@@ -57,7 +57,7 @@ python3 -m circuitguard --example 07-buck-power --format md > buck-review.md
 ### 离线物料目录与局限
 
 - 纯换料费预估 = 整单可完全替换的不同扩展料号数 × 每款单价。默认采用[历史调价公告](https://www.jlc.com/portal/factoryVisitDetails/36905)的 20 元演算。输入当期实际单价，库存、料差、双面、优惠与附加费另算。料种缩减率按有效 C 编号去重计算。
-- 目录包含 146 条工程筛选记录，其中 19 条是本快照已核对的嘉立创条目，127 条是没有虚构 LCSC C 编号的人工复核候选。仅三组阻容允许计价。相同来源料号任一位置锁定、值或封装不符、耐压要求超限、分库冲突，均保留原料。CH340C/N、稳压器、接口、ESD/TVS、肖特基/快恢复二极管和 MOS/BJT 扩展料仅作对照，详见[原始资料](docs/SOURCES.md)与[目录代码](circuitguard/catalog.py)。
+- 目录包含 150 条工程筛选记录，其中 19 条是本快照已核对的嘉立创条目，131 条是没有虚构 LCSC C 编号的人工复核候选。仅三组阻容允许计价。相同来源料号任一位置锁定、值或封装不符、耐压要求超限、分库冲突，均保留原料。CH340C/N、稳压器、接口、ESD/TVS、肖特基/快恢复二极管和 MOS/BJT 扩展料仅作对照，详见[原始资料](docs/SOURCES.md)与[目录代码](circuitguard/catalog.py)。
 - 每项可替换记录会带出值、封装、额定值、库别与工艺复核说明。候选没有当前价格、库存或自动替换资格，禁止把模板筛选当作真实下单清单。
 - 规则检查已给接线和参数。中心距不代表真实去耦回路，焊盘核对依赖用户给出的数量和标识。图中最多显示 18 件，优先关联位号并为可读性错开标签。未知条件须回到原理图、数据手册和产线复核。输出的 JSON 表达建议，不自动改线。
 - 服务只绑定 IPv4 回环地址，不留上传文件。外部 Agent 可能把上下文发往其服务端，私有工程请使用本机命令行或经授权的离线客户端。
@@ -99,11 +99,11 @@ The four design tools also accept inline `board`, `enet`, `bom_csv`, `netlist_cs
 
 ### 嘉立创 EDA 专业版扩展
 
-`jlc_eext/` 提供 `extension.json`、无依赖 `bridge.js`、TypeScript 契约和离线打包说明。扩展适配器读取当前原理图、BOM、CPL 后 POST 到本机 `/api/audit`，再调用宿主的位号高亮 API。默认白名单只允许 `127.0.0.1:8765` 和 `localhost:8765`。它不会启动子进程、上传远程服务或修改原理图。详见 [`jlc_eext/README.md`](jlc_eext/README.md)。
+`jlc_eext/` 提供 `extension.json`、无依赖 `bridge.js`、TypeScript 契约和离线打包说明。扩展适配器读取当前原理图、BOM、CPL 后 POST 到本机 `/api/audit`，再调用宿主的位号高亮 API。运行时只接受 `127.0.0.1`、`localhost` 或 `[::1]` 的 HTTP 回环地址。它不会启动子进程、上传远程服务或修改原理图。详见 [`jlc_eext/README.md`](jlc_eext/README.md)。
 
 ## English
 
-**CircuitGuard-EDA** is an offline preflight assistant for EasyEDA Pro and JLCPCB assembly. It inspects net connectivity, supply margins, placement data and parts lists. The agent explains evidence and proposes changes. All 29 checks and fee calculations run deterministically in Python. No external packages, keys, browser extensions or cloud services are required at runtime. The workbench and finding text are in Simplified Chinese.
+**CircuitGuard-EDA** is an offline preflight assistant for EasyEDA Pro and JLCPCB assembly. It inspects net connectivity, supply margins, placement data and parts lists. The agent explains evidence and proposes changes. All 30 checks and fee calculations run deterministically in Python. No external packages, keys, browser extensions or cloud services are required at runtime. The workbench and finding text are in Simplified Chinese.
 
 ### Run and import
 
@@ -114,9 +114,9 @@ The four design tools also accept inline `board`, `enet`, `bom_csv`, `netlist_cs
 
 ### Reproduce the engineering checks
 
-Run `python3 -m circuitguard --example 01-esp32`. Repeat with `02-stm32` for reverse polarity, dropout, missing bypass and thermal-pad count, `03-rp2040` for I²C and crystal loading, `04-pd` for a missing PD controller connection and overvoltage, `05-rs485` for footprint and feeder optimization, `06-can-bus` for an isolated CAN node and `07-buck-power` for a 24V synchronous buck. The seven original, deliberately faulty circuit subsets use real component families where the snapshot is documented and mark all other parts for manual lookup. They have not been fabricated or bench tested. The import kit reproduces a missing second Rd, a stale centroid list after repair and then a corrected list.
+Run `python3 -m circuitguard --example 01-esp32`. Repeat with `02-stm32` for reverse polarity, dropout, missing bypass and thermal-pad count, `03-rp2040` for I²C and crystal loading, `04-pd` for a missing PD controller connection and overvoltage, `05-rs485` for footprint and feeder optimization, `06-can-bus` for an isolated CAN node and `07-buck-power` for a 24V asynchronous buck. The seven original, deliberately faulty circuit subsets use real component families where the snapshot is documented and mark all other parts for manual lookup. They have not been fabricated or bench tested. The import kit reproduces a missing second Rd, a stale centroid list after repair and then a corrected list.
 
-The seven projected savings are CNY 40, 20, 40, 0, 60, 40 and 60 under a historical CNY 20 per unique fully replaced extended SKU. Pass `--fee` to match a quote. One-for-one substitutions may save a setup fee without reducing SKU count. The [offline catalog](docs/SOURCES.md) permits only three passive replacement pairs. Locked, unmatched or conflicting groups stay unchanged. No claim is made about current inventory, cross-market library membership, unit prices, coupons or multiple setups. Verify each candidate before ordering.
+The seven projected savings are CNY 40, 20, 40, 0, 60, 40 and 20 under a historical CNY 20 per unique fully replaced extended SKU. Pass `--fee` to match a quote. One-for-one substitutions may save a setup fee without reducing SKU count. The [offline catalog](docs/SOURCES.md) permits only three passive replacement pairs. Locked, unmatched or conflicting groups stay unchanged. No claim is made about current inventory, cross-market library membership, unit prices, coupons or multiple setups. Verify each candidate before ordering.
 
 Missing electrical data is not a pass. Treat thresholds as review heuristics. Verify datasheets, footprints, clearances, thermal behavior and measurements before manufacturing. The local server does not store uploads. External model clients may transmit context. Keep private projects on authorized offline systems.
 

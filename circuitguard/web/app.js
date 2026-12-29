@@ -88,7 +88,7 @@ function select(i,scroll=false) {
   $("#detail").innerHTML=`<div class="${f.level}">
     <div class="tag"><span class="badge">${labels[f.level]}</span>${f.code} <span>·</span> ${esc(f.refs.join(", "))}</div>
     <h3>${esc(f.title)}</h3><p>${esc(f.evidence)}</p><p><strong>修复建议</strong>${esc(f.fix)}</p>
-    </div><div class="snippet"><div>建议变更 · JSON<span class="snippetActions"><button class="copy" id="expandPatch" aria-expanded="false">展开</button><button class="copy" id="copy">${icon("copy",14)}复制</button></span></div><pre id="patch" tabindex="0">${patch}</pre></div>`;
+    </div><div class="snippet"><div>建议变更 · JSON<span class="snippetActions"><button class="copy" id="expandPatch" aria-expanded="false">展开</button><button class="copy" id="copy"><span class="copyIcon">${icon("copy",14)}</span><span class="copyLabel">复制</span></button></span></div><pre id="patch" tabindex="0">${patch}</pre></div>`;
   $("#expandPatch").onclick=()=>{
     const pre=$("#patch"), expanded=pre.classList.toggle("expanded");
     $("#expandPatch").textContent=expanded?"收起":"展开";
@@ -97,7 +97,7 @@ function select(i,scroll=false) {
   $("#copy").onclick=async()=>{
     try {
       await navigator.clipboard.writeText(JSON.stringify(f.patch,null,2));
-      $("#copy").textContent="已复制";
+      $("#copy .copyLabel").textContent="已复制";
     } catch { toast("请在建议框中选择并复制文本"); }
   };
   if (scroll && matchMedia("(max-width:740px)").matches) $(".right").scrollIntoView({block:"start"});

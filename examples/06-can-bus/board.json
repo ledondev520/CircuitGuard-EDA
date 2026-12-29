@@ -1,0 +1,128 @@
+{
+  "title": "06 工业 CAN 总线隔离节点（异步降压）",
+  "rails": {
+    "GND": 0,
+    "ISO_GND": 0,
+    "3V3": 3.3,
+    "VBUS": 24,
+    "5V": 5,
+    "ISO_5V": 5
+  },
+  "has_cpl": true,
+  "components": [
+    {
+      "ref": "J1",
+      "kind": "dc_input"
+    },
+    {
+      "ref": "J2",
+      "kind": "connector"
+    },
+    {
+      "ref": "U1",
+      "kind": "interface",
+      "pad": "SOIC-8-150",
+      "expected_pad": "SOIC-8-150"
+    },
+    {
+      "ref": "U2",
+      "kind": "isolator"
+    },
+    {
+      "ref": "U3",
+      "kind": "ldo",
+      "max_v": 15,
+      "dropout": 1.1,
+      "current_a": 0.12,
+      "thermal_limit_w": 0.7
+    },
+    {
+      "ref": "U4",
+      "kind": "buck",
+      "nominal_v": 5,
+      "max_v": 36,
+      "eta": 0.88,
+      "vref_v": 1.221,
+      "feedback_high_ohm": 30900,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.25,
+      "thermal_limit_w": 1.0,
+      "internal_enable_pullup": true
+    },
+    {
+      "ref": "U5",
+      "kind": "isolated_power"
+    },
+    {
+      "ref": "D1",
+      "kind": "tvs"
+    },
+    {
+      "ref": "L1",
+      "kind": "inductor"
+    },
+    {
+      "ref": "R1",
+      "kind": "resistor",
+      "library": "extended"
+    },
+    {
+      "ref": "R2",
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "R3",
+      "kind": "resistor"
+    },
+    {
+      "ref": "R4",
+      "kind": "resistor"
+    },
+    {
+      "ref": "R5",
+      "kind": "resistor"
+    },
+    {
+      "ref": "C1",
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 50
+    },
+    {
+      "ref": "C2",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C3",
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C4",
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "C5",
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C6",
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "D2",
+      "kind": "diode"
+    },
+    {
+      "ref": "C_BOOT",
+      "kind": "ceramic",
+      "rated_v": 50
+    }
+  ]
+}

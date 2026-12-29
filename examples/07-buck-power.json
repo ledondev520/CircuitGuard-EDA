@@ -1,5 +1,5 @@
 {
-  "title": "07 24V→5V/3.3V 同步降压电源板",
+  "title": "07 24V→5V/3.3V 异步降压电源板",
   "rails": {
     "GND": 0,
     "VBUS": 24,
@@ -24,25 +24,34 @@
     },
     {
       "ref": "U1",
-      "value": "MP2307DN",
-      "footprint": "SOIC-8",
+      "value": "TPS5430DDAR",
+      "footprint": "SOIC-8-EP",
       "lcsc": "",
       "pins": {
-        "IN": "VBUS",
-        "OUT": "5V",
+        "VIN": "VBUS",
+        "SW": "SW_5V",
         "GND": "GND",
         "FB": "FB",
-        "EN": "EN"
+        "EN": "",
+        "BOOT": "BOOT_5V"
       },
       "position": {
         "x": 29,
         "y": 14
       },
       "kind": "buck",
-      "max_v": 28,
-      "dropout": 0.6,
+      "nominal_v": 5,
+      "max_v": 36,
+      "absolute_max_v": 40,
+      "eta": 0.88,
+      "vref_v": 1.221,
+      "feedback_high_ohm": 30900,
+      "feedback_low_ohm": 10000,
       "current_a": 0.8,
-      "thermal_limit_w": 1.2
+      "thermal_limit_w": 0.45,
+      "pad": "SOIC-8-EP",
+      "expected_pad": "SOIC-8-EP",
+      "internal_enable_pullup": true
     },
     {
       "ref": "U2",
@@ -55,7 +64,7 @@
         "GND": "GND"
       },
       "position": {
-        "x": 55,
+        "x": 59,
         "y": 14
       },
       "kind": "ldo",
@@ -70,8 +79,8 @@
       "footprint": "SMBJ",
       "lcsc": "",
       "pins": {
-        "A": "VBUS",
-        "K": "GND"
+        "A": "GND",
+        "K": "VBUS"
       },
       "position": {
         "x": 12,
@@ -85,7 +94,7 @@
       "footprint": "IND-SMD",
       "lcsc": "",
       "pins": {
-        "1": "5V_SW",
+        "1": "SW_5V",
         "2": "5V"
       },
       "position": {
@@ -96,9 +105,9 @@
     },
     {
       "ref": "R1",
-      "value": "10k",
+      "value": "30.9k",
       "footprint": "R0603",
-      "lcsc": "C98220",
+      "lcsc": "",
       "pins": {
         "1": "FB",
         "2": "5V"
@@ -107,8 +116,7 @@
         "x": 35,
         "y": 25
       },
-      "kind": "resistor",
-      "library": "extended"
+      "kind": "resistor"
     },
     {
       "ref": "R2",
@@ -127,38 +135,6 @@
       "library": "basic"
     },
     {
-      "ref": "R3",
-      "value": "4.7k",
-      "footprint": "R0603",
-      "lcsc": "C99782",
-      "pins": {
-        "1": "EN",
-        "2": "5V"
-      },
-      "position": {
-        "x": 23,
-        "y": 25
-      },
-      "kind": "resistor",
-      "library": "extended"
-    },
-    {
-      "ref": "R4",
-      "value": "4.7k",
-      "footprint": "R0603",
-      "lcsc": "C23162",
-      "pins": {
-        "1": "3V3",
-        "2": "GND"
-      },
-      "position": {
-        "x": 61,
-        "y": 25
-      },
-      "kind": "resistor",
-      "library": "basic"
-    },
-    {
       "ref": "C1",
       "value": "100nF",
       "footprint": "C0603",
@@ -171,7 +147,7 @@
         "x": 18,
         "y": 7
       },
-      "kind": "capacitor",
+      "kind": "ceramic",
       "library": "extended",
       "rated_v": 50
     },
@@ -179,7 +155,7 @@
       "ref": "C2",
       "value": "100nF",
       "footprint": "C0603",
-      "lcsc": "C77055",
+      "lcsc": "C14663",
       "pins": {
         "1": "5V",
         "2": "GND"
@@ -188,8 +164,8 @@
         "x": 47,
         "y": 12
       },
-      "kind": "capacitor",
-      "library": "extended",
+      "kind": "ceramic",
+      "library": "basic",
       "rated_v": 50
     },
     {
@@ -205,8 +181,8 @@
         "x": 10,
         "y": 7
       },
-      "kind": "polar",
-      "rated_v": 20
+      "kind": "ceramic",
+      "rated_v": 50
     },
     {
       "ref": "C4",
@@ -221,8 +197,55 @@
         "x": 51,
         "y": 22
       },
-      "kind": "polar",
+      "kind": "ceramic",
       "rated_v": 10
+    },
+    {
+      "ref": "C5",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "position": {
+        "x": 64,
+        "y": 7
+      },
+      "kind": "ceramic",
+      "rated_v": 16
+    },
+    {
+      "ref": "D2",
+      "value": "SS34",
+      "footprint": "SMA",
+      "lcsc": "C8678",
+      "pins": {
+        "K": "SW_5V",
+        "A": "GND"
+      },
+      "position": {
+        "x": 35,
+        "y": 8
+      },
+      "kind": "diode"
+    },
+    {
+      "ref": "C_BOOT",
+      "value": "10nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "pins": {
+        "1": "BOOT_5V",
+        "2": "SW_5V"
+      },
+      "position": {
+        "x": 36,
+        "y": 11
+      },
+      "kind": "ceramic",
+      "rated_v": 50
     }
   ]
 }

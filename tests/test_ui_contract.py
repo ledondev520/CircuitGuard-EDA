@@ -13,6 +13,7 @@ class UIContract(unittest.TestCase):
         self.assertNotIn("slice(0,p.kind===\"mcu\"?9:6)", app)
         self.assertIn('id="expandPatch"', app)
         self.assertIn('id="copy"', app)
+        self.assertIn('$("#copy .copyLabel").textContent', app)
         self.assertIn("class=\"part-label-bg\"", app)
 
     def test_mobile_inputs_have_touch_safe_size(self):

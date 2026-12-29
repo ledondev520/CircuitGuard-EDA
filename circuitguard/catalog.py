@@ -84,6 +84,7 @@ def _family_candidates():
         _record("TVS-CAN-BUS", "tvs", "CAN bus TVS", "SOT-23", "can-tvs-candidate", basis="CAN 总线双向钳位应用筛选", boundary="必须核对差分电容、对称性、IEC 61000-4-2 和总线速率"),
         _record("TVS-RS485", "tvs", "RS485 TVS", "SOT-23-6", "rs485-tvs-candidate", basis="RS485 A/B 双线保护应用筛选", boundary="必须核对 A/B 通道映射、钳位电压和共模范围"),
         _record("TVS-VBUS-20V", "tvs", "VBUS 20V TVS", "SMA", "power-tvs-candidate", basis="USB-PD 20V VBUS 瞬态保护筛选", boundary="不得以额定电压代替 PD 20V 瞬态和热设计校核"),
+        _record("TVS-SM712", "tvs", "SM712", "SOT-23-3", "can-tvs-candidate", basis="Semtech SM712 官方数据手册与差分总线保护应用", boundary="SM712 面向非对称 RS485 保护，CAN 使用必须重新核对工作电压、引脚和 EMC"),
     ])
     for value, package, boundary in (
         ("AMS1117-3.3", "SOT-223", "核对输入上限、压差、热阻、稳定电容和散热铜"),
@@ -105,6 +106,11 @@ def _family_candidates():
         ("B5819W", "SOD-123", "核对肖特基漏电、耐压和封装引脚"),
     ):
         rows.append(_record(f"D-{value}-{package}", "diode", value, package, "diode-candidate", basis="常见肖特基/快恢复二极管族和封装筛选", boundary=boundary + "；候选无已核验 C 编号，不得自动替换"))
+    rows.extend([
+        _record("BUCK-TPS5430DDAR", "buck", "TPS5430DDAR", "SOIC-8-EP", "buck-candidate", basis="TI TPS5430 官方数据手册，5.5–36V 输入、1.221V 反馈基准、异步 Buck", boundary="必须按效率、续流肖特基、自举电容、开关频率、功率电感、散热焊盘和瞬态复核；候选无已核验 C 编号"),
+        _record("BUCK-TPS54331DR", "buck", "TPS54331DR", "SOIC-8", "buck-candidate", basis="TI TPS54331 官方数据手册，3.5–28V 输入、0.8V 反馈基准", boundary="24V 母线需留瞬态余量，核对绝对最大值、UVLO、效率和热；候选无已核验 C 编号"),
+        _record("ISO-B0505S-1WR3", "isolated_power", "B0505S-1WR3", "SIP-7", "isolated-power-candidate", basis="Mornsun B_S-1WR3 数据手册与嘉立创条目，5V→5V 1W 隔离模块", boundary="核对最小负载、输入输出去耦、隔离间距、温升和 1W 负载余量；候选无已核验 C 编号"),
+    ])
     for value, package, boundary in (
         ("SN65HVD230", "SOIC-8", "核对 3.3V 供电、总线共模、ESD 和引脚"),
         ("TJA1050", "SOIC-8", "核对 5V 供电、待机脚、斜率和总线共模"),

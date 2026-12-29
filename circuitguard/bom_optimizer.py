@@ -6,6 +6,7 @@ from collections import defaultdict
 from decimal import Decimal
 
 from .catalog import material_rows, material_summary
+from .parsers import normalize
 
 # Snapshot, NOT a live ordering service. See docs/SOURCES.md.
 # value, package, class, engineering constraints, approved candidate for review
@@ -63,7 +64,9 @@ def package(s):
 def match_part(p, sku):
     value, fp, _, spec, _ = CATALOG[sku]
     kind = "capacitor" if value.endswith("F") else "resistor"
-    return (p["kind"] == kind and package(p["footprint"]) == fp
+    return (p["kind"] in (("capacitor", "ceramic", "polar", "tantalum", "electrolytic")
+                           if kind == "capacitor" else ("resistor",))
+            and package(p["footprint"]) == fp
             and units(p["value"]) == units(value)
             and p.get("rated_v", 0) <= int(spec.split()[-1][:-1]))
 
@@ -77,7 +80,7 @@ def optimize(board):
         sku = p["lcsc"]
         if re.fullmatch(r'C\d+', sku):
             groups[sku].append(p)
-            if p["kind"] in ("resistor", "capacitor") and p["footprint"] and units(p["value"]) is not None:
+            if p["kind"] in ("resistor", "capacitor", "ceramic") and p["footprint"] and units(p["value"]) is not None:
                 same[p["kind"], package(p["footprint"]), units(p["value"])].append(p)
     swaps = []
     for sku, parts in groups.items():
@@ -121,6 +124,11 @@ def bom_comparison(board, result=None):
     This is a comparison artifact only. It does not mutate the board and never
     turns a manual-review candidate into a replacement.
     """
+    # Accept either a normalized board or a raw ``{"components": [...]}``
+    # design. Normalization supplies kind/value/library defaults before the
+    # comparison walks every BOM row.
+    normalized = normalize(board)
+    board = normalized
     result = result or optimize(board)
     mapping = {swap["from"]: swap["to"] for swap in result["swaps"]}
     checks = {swap["from"]: swap["engineering_check"] for swap in result["swaps"]}

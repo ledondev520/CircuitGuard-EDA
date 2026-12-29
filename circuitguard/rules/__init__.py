@@ -23,6 +23,7 @@ RULES = {
     "PWR06": ("warning", "缺少 100 nF 高频旁路", "靠近供电脚放置 100 nF 并缩短回流，另核手册要求的稳定电容。"),
     "PWR07": ("warning", "去耦电容距离偏大", "复核电源脚到电容与地过孔的实际回路，中心距离仅供初筛。"),
     "PWR08": ("warning", "稳压器估算耗散超预算", "按铜面积、环境温度及热阻复核结温，考虑开关稳压。"),
+    "PWR09": ("error", "降压反馈设定偏差", "按芯片手册 Vref、反馈分压电阻和容差重新计算目标输出。"),
     "PIN01": ("warning", "关键控制脚可能悬空", "按芯片启动模式复核内部偏置，为控制脚提供确定的上电状态。"),
     "CAP01": ("error", "极性电容疑似反接", "正端接高电位，检查符号与实物极性标记。"),
     "CAP02": ("warning", "电容耐压降额不足", "按至少 1.5 倍工作电压初筛，结合纹波、偏压、温度和手册复核。"),
@@ -85,7 +86,8 @@ def audit(source):
                 peers[a].append((p, b))
 
     def links(net, kind, ground=True):
-        return [(p, other) for p, other in peers[net] if p["kind"] == kind and
+        kind_matches = (lambda part_kind: part_kind in ("capacitor", "ceramic", "polar", "electrolytic", "tantalum")) if kind == "capacitor" else (lambda part_kind: part_kind == kind)
+        return [(p, other) for p, other in peers[net] if kind_matches(p["kind"]) and
                 (volts(other) == 0 if ground else (volts(other) or 0) > 0 or
                  (volts(other) is None and other.upper() in {"VCC", "VDD", "VIO", "VDDIO"}))]
 
@@ -108,17 +110,19 @@ def audit(source):
         seen_supply = set()
         for name, net in pins.items():
             label = name.split("#")[0]
-            if label in ("EN", "BOOT0", "NRST", "CHIP_PU") and (
+            if label in ("EN", "BOOT0", "NRST", "CHIP_PU") and not p.get("internal_enable_pullup") and (
                     not net or (len(nodes[net]) == 1 and volts(net) is None)):
                 emit("PIN01", [ref], f"{ref}.{label} 没有可见驱动或偏置", net)
             if not net:
                 continue
             if re.search(r'(^|_)(SDA|SCL)\d*$', label) or re.fullmatch(r'(I2C\d*_)?(SDA|SCL)\d*', net.upper()):
                 buses[net].append(p)
-            # Pin labels are normalized by splitting the optional numeric
-            # suffix above, so a ``VDD#2`` pin reaches this branch as ``VDD``.
-            # Keeping only the reachable prefix avoids a misleading VDD# path.
-            supply = label in POWER or label.startswith("VDD_") or (
+            # ``VDD#2`` has already become ``VDD``. Numeric suffixes such as
+            # VDD1/VDD2 are rails, while control labels remain ordinary pins.
+            vdd_suffix = re.fullmatch(r"VDD\d+", label)
+            vdd_control = {"VDD_ENABLE", "VDD_SENSE", "VDD_FB", "VDD_SW", "VDD_FLAG"}
+            supply = label in POWER or bool(vdd_suffix) or (
+                label.startswith("VDD_") and label not in vdd_control) or (
                 kind in ("ldo", "buck") and label in ("OUT", "VOUT"))
             if supply and (label != "IN" or kind == "ldo"):
                 if volts(net) == 0 or any(n == net and k.split("#")[0] in GROUND for k, n in pins.items()):
@@ -155,7 +159,7 @@ def audit(source):
                          {"connect": f"{ref}.{pin}", "via": "5.1k", "to": "GND"})
                 elif None in values or not 4080 <= equivalent(values) <= 6120:
                     emit("USB03", [ref] + [q["ref"] for q, _ in resistors], f"{pin} 阻值 (Ω) {values}", net)
-        if kind in ("ldo", "buck"):
+        if kind == "ldo":
             net = pins.get("IN") or pins.get("VIN")
             vin = volts(net)
             vout = volts(pins.get("OUT") or pins.get("VOUT"))
@@ -170,7 +174,29 @@ def audit(source):
             if vin is not None and "max_v" in p and vin >= p["max_v"] * 0.8:
                 emit("PWR04" if vin > p["max_v"] else "PWR05", [ref],
                      f"输入 {vin} V，额定上限 {p['max_v']} V", net)
-        if kind in ("capacitor", "polar", "electrolytic", "tantalum") and len(pins) == 2:
+        if kind == "buck":
+            net = pins.get("IN") or pins.get("VIN")
+            vin = volts(net)
+            vout = volts(pins.get("OUT") or pins.get("VOUT"))
+            if vout is None:
+                vout = p.get("nominal_v")
+            if vin is not None and "max_v" in p and vin >= p["max_v"] * 0.8:
+                emit("PWR04" if vin > p["max_v"] else "PWR05", [ref],
+                     f"输入 {vin} V，推荐工作上限 {p['max_v']} V", net)
+            if vout is not None:
+                eta = p.get("eta", 0.85)
+                current = p.get("current_a", 0)
+                loss = vout * current * (1.0 / eta - 1.0)
+                if loss > p.get("thermal_limit_w", float("inf")):
+                    emit("PWR08", [ref],
+                         f"按 η={eta:.2f} 估算开关损耗 {loss:.3g} W > {p['thermal_limit_w']} W", net)
+                high, low, vref = (p.get("feedback_high_ohm"), p.get("feedback_low_ohm"), p.get("vref_v"))
+                if high and low and vref:
+                    expected = vref * (1.0 + high / low)
+                    if abs(expected - vout) > max(0.02 * abs(vout), 0.01):
+                        emit("PWR09", [ref],
+                             f"Vref {vref:g} V，R上 {high:g} Ω，R下 {low:g} Ω，计算输出 {expected:.3f} V，目标 {vout:g} V", net)
+        if kind in ("capacitor", "ceramic", "polar", "electrolytic", "tantalum") and len(pins) == 2:
             a, b = (pins["+"], pins["-"]) if "+" in pins and "-" in pins else tuple(pins.values())
             va, vb = volts(a), volts(b)
             if va is not None and vb is not None:

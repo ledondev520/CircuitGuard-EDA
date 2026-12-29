@@ -5,9 +5,10 @@ from copy import deepcopy
 
 from . import exports
 
-NUMBERS = ("rated_v", "max_v", "dropout", "io_max", "load_pf", "stray_pf",
-           "pad_count", "pin_count", "nominal_v", "current_a", "thermal_limit_w")
-FLAGS = ("dnp", "protected", "internal_rd", "locked", "internal_pullups")
+NUMBERS = ("rated_v", "max_v", "recommended_max_v", "absolute_max_v", "dropout", "io_max",
+           "load_pf", "stray_pf", "pad_count", "pin_count", "nominal_v", "current_a",
+           "thermal_limit_w", "eta", "vref_v", "feedback_high_ohm", "feedback_low_ohm")
+FLAGS = ("dnp", "protected", "internal_rd", "locked", "internal_pullups", "internal_enable_pullup")
 KINDS = {"R": "resistor", "C": "capacitor", "Y": "crystal", "X": "crystal", "D": "diode"}
 
 
@@ -98,6 +99,15 @@ def normalize(source):
                 raise ValueError(f"{ref}.{pin} 网络冲突")
             pins[pin] = net
     orphans, mounted = [], set()
+    overlay_orphans = []
+    if board.get("has_cpl"):
+        raw_refs = board.get("cpl_refs", [])
+        raw_orphans = board.get("cpl_orphans", [])
+        if not isinstance(raw_refs, list) or not isinstance(raw_orphans, list):
+            raise ValueError("cpl_refs 与 cpl_orphans 需要数组")
+        if "cpl_refs" in board:
+            mounted = {reference(ref) for ref in raw_refs}
+        overlay_orphans = [reference(ref) for ref in raw_orphans]
     if "cpl_csv" in src:
         for ref, position in exports.cpl(src["cpl_csv"]):
             mounted.add(ref)
@@ -111,6 +121,10 @@ def normalize(source):
         p["ref"] = ref
         if "cpl_csv" in src:
             p["in_cpl"] = ref in mounted
+        elif board.get("has_cpl") and "cpl_refs" in board:
+            p["in_cpl"] = ref in mounted
+        elif board.get("has_cpl"):
+            p["in_cpl"] = bool(p.get("position"))
         for k in ("value", "footprint", "lcsc", "library", "role", "kind", "pad", "expected_pad"):
             p[k] = string(p.get(k, ""))
         p["lcsc"] = p["lcsc"].upper()
@@ -127,6 +141,11 @@ def normalize(source):
         for k in FLAGS:
             if k in p and not isinstance(p[k], bool):
                 raise ValueError(f"{k} 需要布尔值")
+        if p["kind"] == "buck":
+            if "eta" in p and not 0 < p["eta"] <= 1:
+                raise ValueError("buck eta 需要在 (0, 1] 内")
+            if "feedback_low_ohm" in p and p["feedback_low_ohm"] <= 0:
+                raise ValueError("buck feedback_low_ohm 需要大于 0")
         if "position" in p:
             pos = p["position"]
             if not isinstance(pos, dict) or pos.get("side", "Top") not in ("Top", "Bottom"):
@@ -140,6 +159,7 @@ def normalize(source):
     fee = number(src.get("fee", board.get("fee", 20)))
     if fee < 0 or round(fee, 2) != fee:
         raise ValueError("换料费需为非负元数，最多两位小数")
+    orphans = list(dict.fromkeys(overlay_orphans + orphans))
     return {"title": string(board.get("title", "导入工程")), "components": list(parts.values()),
             "rails": {string(k): number(v) for k, v in rails.items()}, "fee": fee,
-            "has_cpl": "cpl_csv" in src, "orphans": orphans}
+            "has_cpl": bool(board.get("has_cpl", False) or "cpl_csv" in src), "orphans": orphans}

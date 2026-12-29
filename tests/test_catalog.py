@@ -21,10 +21,13 @@ class Catalog(unittest.TestCase):
                 self.assertFalse(row["automatic_substitution"])
 
     def test_comparison_has_per_item_boundary(self):
-        board = normalize(example("05-rs485"))
+        raw = example("05-rs485")
+        board = normalize(raw)
         result = optimize(board)
         comparison = bom_comparison(board, result)
         self.assertEqual(comparison["summary"]["changed_lines"], 3)
         changed = [row for row in comparison["items"] if row["changed"]]
         self.assertTrue(all(row["engineering_check"]["safety_boundary"] for row in changed))
         self.assertTrue(all(row["engineering_check"]["status"] == "candidate_requires_engineering_review" for row in changed))
+        raw_comparison = bom_comparison(raw)
+        self.assertEqual(raw_comparison["summary"], comparison["summary"])
