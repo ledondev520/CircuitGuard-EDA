@@ -13,7 +13,7 @@
       "pinInfoMap": {
         "1": {
           "name": "+",
-          "net": "VBUS"
+          "net": "VIN_RAW"
         },
         "2": {
           "name": "-",
@@ -44,7 +44,7 @@
     "pr2_002": {
       "props": {
         "Designator": "D2",
-        "Value": "SS54",
+        "Value": "SS34",
         "FootprintName": "SMA",
         "Supplier Part": "C8678",
         "Kind": "diode",
@@ -340,11 +340,12 @@
     "pr2_015": {
       "props": {
         "Designator": "U3",
-        "Value": "MAX3485ESA",
+        "Value": "MAX485ESA",
         "FootprintName": "SOIC-8",
         "Supplier Part": "",
         "Kind": "interface",
-        "JLCPCB Part Class": ""
+        "JLCPCB Part Class": "",
+        "supply_v": "5.0"
       },
       "pinInfoMap": {
         "1": {
@@ -357,19 +358,19 @@
         },
         "3": {
           "name": "DI",
-          "net": "TX_ISO"
+          "net": "TXD_ISO"
         },
         "4": {
           "name": "RO",
-          "net": "RX_ISO"
+          "net": "RXD_ISO"
         },
         "5": {
           "name": "DE",
-          "net": "DE_ISO"
+          "net": "DE_RE_ISO"
         },
         "6": {
           "name": "RE#",
-          "net": "RE_ISO"
+          "net": "DE_RE_ISO"
         },
         "7": {
           "name": "A",
@@ -384,8 +385,8 @@
     "pr2_016": {
       "props": {
         "Designator": "U4",
-        "Value": "ISO7721",
-        "FootprintName": "SOIC-8",
+        "Value": "ISO7731DW",
+        "FootprintName": "SOIC-16W",
         "Supplier Part": "",
         "Kind": "isolator",
         "JLCPCB Part Class": ""
@@ -409,19 +410,27 @@
         },
         "5": {
           "name": "A1",
-          "net": "TX"
+          "net": "TXD"
         },
         "6": {
           "name": "B1",
-          "net": "TX_ISO"
+          "net": "TXD_ISO"
         },
         "7": {
           "name": "A2",
-          "net": "RX"
+          "net": "DE_RE"
         },
         "8": {
           "name": "B2",
-          "net": "RX_ISO"
+          "net": "DE_RE_ISO"
+        },
+        "9": {
+          "name": "A3",
+          "net": "RXD_ISO"
+        },
+        "10": {
+          "name": "B3",
+          "net": "RXD"
         }
       }
     },
@@ -517,7 +526,7 @@
       "props": {
         "Designator": "R3",
         "Value": "120R",
-        "FootprintName": "R1206",
+        "FootprintName": "R1206-1/2W",
         "Supplier Part": "",
         "Kind": "resistor",
         "JLCPCB Part Class": ""

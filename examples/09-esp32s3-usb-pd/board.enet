@@ -41,10 +41,11 @@
       "props": {
         "Designator": "U1",
         "Value": "CH224K",
-        "FootprintName": "QFN-20",
+        "FootprintName": "ESSOP-10",
         "Supplier Part": "",
         "Kind": "pd",
-        "JLCPCB Part Class": ""
+        "JLCPCB Part Class": "",
+        "pd_target_v": "9.0"
       },
       "pinInfoMap": {
         "1": {
@@ -65,11 +66,11 @@
         },
         "5": {
           "name": "CFG1",
-          "net": "CFG1"
+          "net": "CFG1_9V"
         },
         "6": {
           "name": "CFG2",
-          "net": "CFG2"
+          "net": "CFG2_9V"
         }
       }
     },
@@ -77,7 +78,7 @@
       "props": {
         "Designator": "U2",
         "Value": "TPS62160",
-        "FootprintName": "QFN-16",
+        "FootprintName": "WSON-8",
         "Supplier Part": "",
         "Kind": "buck",
         "JLCPCB Part Class": ""
@@ -132,17 +133,17 @@
     "pr2_004": {
       "props": {
         "Designator": "C1",
-        "Value": "10nF",
-        "FootprintName": "C0603",
+        "Value": "1uF",
+        "FootprintName": "C0805",
         "Supplier Part": "",
         "Kind": "ceramic",
         "JLCPCB Part Class": "",
-        "Rated Voltage": "25V"
+        "Rated Voltage": "16V"
       },
       "pinInfoMap": {
         "1": {
           "name": "1",
-          "net": "EN"
+          "net": "ESP_EN"
         },
         "2": {
           "name": "2",
@@ -298,7 +299,7 @@
         },
         "4": {
           "name": "EN",
-          "net": "3V3"
+          "net": "SYS_5V"
         }
       }
     },
@@ -368,8 +369,8 @@
     "pr2_015": {
       "props": {
         "Designator": "U4",
-        "Value": "ESP32-S3-WROOM-1",
-        "FootprintName": "Module",
+        "Value": "ESP32-S3-WROOM-1U",
+        "FootprintName": "Module-IPEX",
         "Supplier Part": "",
         "Kind": "mcu",
         "JLCPCB Part Class": ""
@@ -385,7 +386,7 @@
         },
         "3": {
           "name": "EN",
-          "net": "EN"
+          "net": "ESP_EN"
         },
         "4": {
           "name": "GPIO0",
@@ -393,11 +394,19 @@
         },
         "5": {
           "name": "USB_DP",
-          "net": "USB_DP"
+          "net": "ESP_USB_DP"
         },
         "6": {
           "name": "USB_DM",
-          "net": "USB_DM"
+          "net": "ESP_USB_DM"
+        },
+        "7": {
+          "name": "U0RXD",
+          "net": "UART_RX"
+        },
+        "8": {
+          "name": "U0TXD",
+          "net": "UART_TX"
         }
       }
     },
@@ -421,19 +430,19 @@
         },
         "3": {
           "name": "TXD",
-          "net": "ESP_RX"
+          "net": "UART_RX"
         },
         "4": {
           "name": "RXD",
-          "net": "ESP_TX"
+          "net": "UART_TX"
         },
         "5": {
           "name": "DTR",
-          "net": "AUTO_EN"
+          "net": "DTR"
         },
         "6": {
           "name": "RTS",
-          "net": "AUTO_BOOT"
+          "net": "RTS"
         }
       }
     },
@@ -449,15 +458,15 @@
       "pinInfoMap": {
         "1": {
           "name": "B",
-          "net": "AUTO_EN"
+          "net": "Q1_B"
         },
         "2": {
           "name": "C",
-          "net": "EN"
+          "net": "ESP_EN"
         },
         "3": {
           "name": "E",
-          "net": "GND"
+          "net": "RTS"
         }
       }
     },
@@ -473,7 +482,7 @@
       "pinInfoMap": {
         "1": {
           "name": "B",
-          "net": "AUTO_BOOT"
+          "net": "Q2_B"
         },
         "2": {
           "name": "C",
@@ -481,7 +490,7 @@
         },
         "3": {
           "name": "E",
-          "net": "GND"
+          "net": "DTR"
         }
       }
     },
@@ -501,7 +510,7 @@
         },
         "2": {
           "name": "2",
-          "net": "EN"
+          "net": "ESP_EN"
         }
       }
     },
@@ -530,18 +539,18 @@
         "Designator": "R3",
         "Value": "10k",
         "FootprintName": "R0603",
-        "Supplier Part": "C98220",
+        "Supplier Part": "",
         "Kind": "resistor",
-        "JLCPCB Part Class": "extended"
+        "JLCPCB Part Class": ""
       },
       "pinInfoMap": {
         "1": {
           "name": "1",
-          "net": "3V3"
+          "net": "DTR"
         },
         "2": {
           "name": "2",
-          "net": "AUTO_EN"
+          "net": "Q1_B"
         }
       }
     },
@@ -550,18 +559,18 @@
         "Designator": "R4",
         "Value": "10k",
         "FootprintName": "R0603",
-        "Supplier Part": "C25804",
+        "Supplier Part": "",
         "Kind": "resistor",
-        "JLCPCB Part Class": "basic"
+        "JLCPCB Part Class": ""
       },
       "pinInfoMap": {
         "1": {
           "name": "1",
-          "net": "3V3"
+          "net": "RTS"
         },
         "2": {
           "name": "2",
-          "net": "AUTO_BOOT"
+          "net": "Q2_B"
         }
       }
     },
@@ -635,42 +644,6 @@
     },
     "pr2_026": {
       "props": {
-        "Designator": "A1",
-        "Value": "2.4GHz PCB ANT",
-        "FootprintName": "ANT-2.4G",
-        "Supplier Part": "",
-        "Kind": "antenna",
-        "JLCPCB Part Class": ""
-      },
-      "pinInfoMap": {
-        "1": {
-          "name": "FEED",
-          "net": "RF_ANT"
-        }
-      }
-    },
-    "pr2_027": {
-      "props": {
-        "Designator": "R7",
-        "Value": "0R",
-        "FootprintName": "R0603",
-        "Supplier Part": "",
-        "Kind": "resistor",
-        "JLCPCB Part Class": ""
-      },
-      "pinInfoMap": {
-        "1": {
-          "name": "1",
-          "net": "RF_CHIP"
-        },
-        "2": {
-          "name": "2",
-          "net": "RF_ANT"
-        }
-      }
-    },
-    "pr2_028": {
-      "props": {
         "Designator": "C9",
         "Value": "100nF",
         "FootprintName": "C0603",
@@ -683,6 +656,46 @@
         "1": {
           "name": "1",
           "net": "SYS_5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_027": {
+      "props": {
+        "Designator": "R10",
+        "Value": "100k",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "CFG1_9V"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_028": {
+      "props": {
+        "Designator": "R11",
+        "Value": "100k",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "CFG2_9V"
         },
         "2": {
           "name": "2",

@@ -1,6 +1,6 @@
 {
   "case": "09-esp32s3-usb-pd",
-  "audit_status": "static fixture with intentional review gaps; no bench or desktop EDA claim",
+  "audit_status": "static fixture with explicit r250 hardware corrections; no bench or desktop EDA claim",
   "checks": [
     {
       "id": "DFM01",
@@ -109,6 +109,22 @@
     {
       "id": "DFM01",
       "refs": [
+        "R3"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R4"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
         "R5"
       ],
       "reason": "LCSC Part # 未填或格式不符",
@@ -133,23 +149,23 @@
     {
       "id": "DFM01",
       "refs": [
-        "A1"
-      ],
-      "reason": "LCSC Part # 未填或格式不符",
-      "level": "error"
-    },
-    {
-      "id": "DFM01",
-      "refs": [
-        "R7"
-      ],
-      "reason": "LCSC Part # 未填或格式不符",
-      "level": "error"
-    },
-    {
-      "id": "DFM01",
-      "refs": [
         "C9"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R10"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R11"
       ],
       "reason": "LCSC Part # 未填或格式不符",
       "level": "error"
@@ -165,8 +181,7 @@
     {
       "id": "BOM01",
       "refs": [
-        "R1",
-        "R3"
+        "R1"
       ],
       "reason": "C98220 → C25804 · 1% 100mW 75V · 可省 ¥20.00",
       "level": "saving"
@@ -187,67 +202,16 @@
       "refs": [
         "R9",
         "R1",
-        "R2",
-        "R3",
-        "R4"
+        "R2"
       ],
       "reason": "同值同封装使用多个料号，仅供复核",
       "level": "info"
     }
   ],
   "counts": {
-    "error": 19,
+    "error": 21,
     "warning": 0,
     "saving": 2,
     "info": 2
-  },
-  "engineering": {
-    "pd_input": {
-      "normal_v": 9.0,
-      "controller_max_v": 24.0,
-      "derating_ratio": 0.375,
-      "status": "pass under 24V absolute maximum; confirm negotiated PDO and VBUS transient clamp"
-    },
-    "buck_feedback": {
-      "formula": "Vout=Vref×(1+Rtop/Rbot)",
-      "vref_v": 0.8,
-      "rtop_ohm": 52300,
-      "rbot_ohm": 10000,
-      "calculated_v": 4.984,
-      "target_v": 5.0
-    },
-    "buck_loss": {
-      "formula": "P_loss=Pout×(1/η−1)",
-      "pout_w": 3.25,
-      "efficiency": 0.92,
-      "calculated_w": 0.282609,
-      "thermal_limit_w": 0.5
-    },
-    "ldo_loss": {
-      "formula": "P_loss=(Vin−Vout)×I",
-      "vin_v": 5.0,
-      "vout_v": 3.3,
-      "current_a": 0.18,
-      "calculated_w": 0.306,
-      "thermal_limit_w": 0.4
-    },
-    "usb_pd": {
-      "cc": "CH224K handles CC1/CC2; no blind external Rd",
-      "esd": "USBLC6-2SC6 on connector side before the series resistors"
-    },
-    "auto_download": {
-      "en_pullup_ohm": 10000,
-      "boot_pullup_ohm": 10000,
-      "transistors": [
-        "Q1",
-        "Q2"
-      ],
-      "review": "Confirm DTR/RTS polarity against the selected USB-UART driver."
-    },
-    "rf_keepout": {
-      "clearance_mm": 15,
-      "keepout_mm": 15,
-      "status": "pass in layout preflight; verify copper, vias, battery and enclosure clearance in PCB editor"
-    }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "title": "08 工业隔离 RS485 Modbus 节点（TVS/偏置/终端）",
+  "title": "08 工业隔离 RS485 Modbus 节点（SS34 防反接 / 5V 收发器 / 三通道隔离）",
   "rails": {
     "GND": 0,
     "ISO_GND": 0,
@@ -7,6 +7,53 @@
     "5V": 5,
     "3V3": 3.3,
     "ISO_5V": 5
+  },
+  "engineering": {
+    "input_derating": "VBUS=24V < 0.8×36V=28.8V, 33V TVS standoff leaves normal 9V margin",
+    "buck_feedback": {
+      "formula": "Vout=Vref×(1+Rtop/Rbot)",
+      "vref_v": 1.221,
+      "rtop_ohm": 30900,
+      "rbot_ohm": 10000,
+      "calculated_v": 4.99389,
+      "target_v": 5.0
+    },
+    "buck_loss": {
+      "formula": "P_loss=Pout×(1/η−1)",
+      "pout_w": 1.75,
+      "efficiency": 0.9,
+      "calculated_w": 0.194444,
+      "thermal_limit_w": 1.0
+    },
+    "bias_network": {
+      "formula": "I_bias=5V/(680Ω+120Ω+680Ω)",
+      "current_ma": 3.378378,
+      "idle_differential_v": 0.405405,
+      "pull_resistor_power_w": 0.00776114,
+      "termination_power_w": 0.00136961,
+      "resistor_rating_w": 0.125,
+      "review": "偏置电流计入 120Ω 终端，仍需按总线最坏状态复核。"
+    },
+    "termination": {
+      "formula": "I_term=5V/(680Ω+120Ω+680Ω); V_AB=I_term×120Ω",
+      "current_ma": 3.378378,
+      "idle_differential_v": 0.405405,
+      "power_w": 0.00136961,
+      "rating_w": 0.5,
+      "footprint": "R1206-1/2W"
+    },
+    "isolation": {
+      "u2_isolation_kv": 3,
+      "u4_isolation_kv": 5,
+      "review": "Confirm creepage, clearance and safety certification against the final enclosure.",
+      "channels": {
+        "ch1": "TXD -> TXD_ISO",
+        "ch2": "DE_RE -> DE_RE_ISO",
+        "ch3": "RXD_ISO -> RXD"
+      },
+      "u3_supply": "ISO_5V = 5V, MAX485ESA",
+      "u4_part": "ISO7731DW, 3-channel, 5kVrms, SOIC-16W"
+    }
   },
   "has_cpl": true,
   "cpl_refs": [
@@ -52,7 +99,9 @@
       "ref": "D2",
       "kind": "diode",
       "rated_v": 40,
-      "max_current_a": 5
+      "max_current_a": 3,
+      "lcsc_verified": true,
+      "series_path": "J1.+ -> VIN_RAW -> D2.A -> D2.K -> VBUS"
     },
     {
       "ref": "U1",
@@ -134,12 +183,23 @@
       "kind": "interface",
       "io_max": 5.5,
       "pad": "SOIC-8-150",
-      "expected_pad": "SOIC-8-150"
+      "expected_pad": "SOIC-8-150",
+      "supply_v": 5.0,
+      "logic_domain": "ISO_5V",
+      "protocol": "RS485",
+      "verified_voltage_domain": true
     },
     {
       "ref": "U4",
       "kind": "isolator",
-      "isolation_kv": 5
+      "isolation_kv": 5,
+      "channels": 3,
+      "direction_map": {
+        "TXD": "MCU -> isolated",
+        "DE_RE": "MCU -> isolated",
+        "RXD": "isolated -> MCU"
+      },
+      "verified_part": true
     },
     {
       "ref": "J2",
@@ -163,7 +223,7 @@
     {
       "ref": "R3",
       "kind": "resistor",
-      "power_rating_w": 0.25
+      "power_rating_w": 0.5
     },
     {
       "ref": "R6",

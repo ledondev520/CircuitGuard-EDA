@@ -1,5 +1,5 @@
 {
-  "title": "08 工业隔离 RS485 Modbus 节点（TVS/偏置/终端）",
+  "title": "08 工业隔离 RS485 Modbus 节点（SS34 防反接 / 5V 收发器 / 三通道隔离）",
   "rails": {
     "GND": 0,
     "ISO_GND": 0,
@@ -26,21 +26,33 @@
       "thermal_limit_w": 1.0
     },
     "bias_network": {
-      "formula": "I_bias=5V/(680Ω+680Ω)",
-      "current_ma": 3.67647,
-      "each_resistor_w": 0.0092,
-      "rating_w": 0.125
+      "formula": "I_bias=5V/(680Ω+120Ω+680Ω)",
+      "current_ma": 3.378378,
+      "idle_differential_v": 0.405405,
+      "pull_resistor_power_w": 0.00776114,
+      "termination_power_w": 0.00136961,
+      "resistor_rating_w": 0.125,
+      "review": "偏置电流计入 120Ω 终端，仍需按总线最坏状态复核。"
     },
     "termination": {
-      "formula": "I_term=5V/120Ω; P=V²/R",
-      "current_ma": 41.6667,
-      "power_w": 0.208333,
-      "rating_w": 0.25
+      "formula": "I_term=5V/(680Ω+120Ω+680Ω); V_AB=I_term×120Ω",
+      "current_ma": 3.378378,
+      "idle_differential_v": 0.405405,
+      "power_w": 0.00136961,
+      "rating_w": 0.5,
+      "footprint": "R1206-1/2W"
     },
     "isolation": {
       "u2_isolation_kv": 3,
       "u4_isolation_kv": 5,
-      "review": "Confirm creepage, clearance and safety certification against the final enclosure."
+      "review": "Confirm creepage, clearance and safety certification against the final enclosure.",
+      "channels": {
+        "ch1": "TXD -> TXD_ISO",
+        "ch2": "DE_RE -> DE_RE_ISO",
+        "ch3": "RXD_ISO -> RXD"
+      },
+      "u3_supply": "ISO_5V = 5V, MAX485ESA",
+      "u4_part": "ISO7731DW, 3-channel, 5kVrms, SOIC-16W"
     }
   },
   "components": [
@@ -50,7 +62,7 @@
       "footprint": "TerminalBlock-2P",
       "lcsc": "",
       "pins": {
-        "+": "VBUS",
+        "+": "VIN_RAW",
         "-": "GND"
       },
       "position": {
@@ -79,7 +91,7 @@
     },
     {
       "ref": "D2",
-      "value": "SS54",
+      "value": "SS34",
       "footprint": "SMA",
       "lcsc": "C8678",
       "pins": {
@@ -92,7 +104,9 @@
       },
       "kind": "diode",
       "rated_v": 40,
-      "max_current_a": 5
+      "max_current_a": 3,
+      "lcsc_verified": true,
+      "series_path": "J1.+ -> VIN_RAW -> D2.A -> D2.K -> VBUS"
     },
     {
       "ref": "U1",
@@ -310,16 +324,16 @@
     },
     {
       "ref": "U3",
-      "value": "MAX3485ESA",
+      "value": "MAX485ESA",
       "footprint": "SOIC-8",
       "lcsc": "",
       "pins": {
         "VCC": "ISO_5V",
         "GND": "ISO_GND",
-        "DI": "TX_ISO",
-        "RO": "RX_ISO",
-        "DE": "DE_ISO",
-        "RE#": "RE_ISO",
+        "DI": "TXD_ISO",
+        "RO": "RXD_ISO",
+        "DE": "DE_RE_ISO",
+        "RE#": "DE_RE_ISO",
         "A": "RS485_A",
         "B": "RS485_B"
       },
@@ -330,29 +344,42 @@
       "kind": "interface",
       "io_max": 5.5,
       "pad": "SOIC-8-150",
-      "expected_pad": "SOIC-8-150"
+      "expected_pad": "SOIC-8-150",
+      "supply_v": 5.0,
+      "logic_domain": "ISO_5V",
+      "protocol": "RS485",
+      "verified_voltage_domain": true
     },
     {
       "ref": "U4",
-      "value": "ISO7721",
-      "footprint": "SOIC-8",
+      "value": "ISO7731DW",
+      "footprint": "SOIC-16W",
       "lcsc": "",
       "pins": {
         "VCCA": "3V3",
         "GND_A": "GND",
         "VCCB": "ISO_5V",
         "GND_B": "ISO_GND",
-        "A1": "TX",
-        "B1": "TX_ISO",
-        "A2": "RX",
-        "B2": "RX_ISO"
+        "A1": "TXD",
+        "B1": "TXD_ISO",
+        "A2": "DE_RE",
+        "B2": "DE_RE_ISO",
+        "A3": "RXD_ISO",
+        "B3": "RXD"
       },
       "position": {
         "x": 40,
         "y": 15
       },
       "kind": "isolator",
-      "isolation_kv": 5
+      "isolation_kv": 5,
+      "channels": 3,
+      "direction_map": {
+        "TXD": "MCU -> isolated",
+        "DE_RE": "MCU -> isolated",
+        "RXD": "isolated -> MCU"
+      },
+      "verified_part": true
     },
     {
       "ref": "J2",
@@ -422,7 +449,7 @@
     {
       "ref": "R3",
       "value": "120R",
-      "footprint": "R1206",
+      "footprint": "R1206-1/2W",
       "lcsc": "",
       "pins": {
         "1": "RS485_A",
@@ -433,7 +460,7 @@
         "y": 23
       },
       "kind": "resistor",
-      "power_rating_w": 0.25
+      "power_rating_w": 0.5
     },
     {
       "ref": "R6",

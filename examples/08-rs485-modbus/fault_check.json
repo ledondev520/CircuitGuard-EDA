@@ -1,6 +1,6 @@
 {
   "case": "08-rs485-modbus",
-  "audit_status": "static fixture with intentional review gaps; no bench or desktop EDA claim",
+  "audit_status": "static fixture with explicit r250 hardware corrections; no bench or desktop EDA claim",
   "checks": [
     {
       "id": "DFM01",
@@ -165,40 +165,5 @@
     "warning": 0,
     "saving": 2,
     "info": 2
-  },
-  "engineering": {
-    "input_derating": "VBUS=24V < 0.8×36V=28.8V, 33V TVS standoff leaves normal 9V margin",
-    "buck_feedback": {
-      "formula": "Vout=Vref×(1+Rtop/Rbot)",
-      "vref_v": 1.221,
-      "rtop_ohm": 30900,
-      "rbot_ohm": 10000,
-      "calculated_v": 4.99389,
-      "target_v": 5.0
-    },
-    "buck_loss": {
-      "formula": "P_loss=Pout×(1/η−1)",
-      "pout_w": 1.75,
-      "efficiency": 0.9,
-      "calculated_w": 0.194444,
-      "thermal_limit_w": 1.0
-    },
-    "bias_network": {
-      "formula": "I_bias=5V/(680Ω+680Ω)",
-      "current_ma": 3.67647,
-      "each_resistor_w": 0.0092,
-      "rating_w": 0.125
-    },
-    "termination": {
-      "formula": "I_term=5V/120Ω; P=V²/R",
-      "current_ma": 41.6667,
-      "power_w": 0.208333,
-      "rating_w": 0.25
-    },
-    "isolation": {
-      "u2_isolation_kv": 3,
-      "u4_isolation_kv": 5,
-      "review": "Confirm creepage, clearance and safety certification against the final enclosure."
-    }
   }
 }

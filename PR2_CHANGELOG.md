@@ -1,25 +1,21 @@
-# CircuitGuard-EDA PR2 changelog
+# CircuitGuard-EDA PR2b changelog
 
-**边界声明**：这是从 PR1 基线复制出的离线增量包。新目录使用本地分支 `feat/pr2-pro-workflow-and-ee-hardening`，未配置远端，也没有推送 GitHub。两块新案例、报告和扩展包均是静态离线验证，嘉立创 EDA 专业版桌面端实机导入仍待验证。
+## 交付边界
 
-## 终审备注清零
+本目录是从 `batch_20261230_circuitguard_pr2` 复制出的独立本地仓库。基准目录保持只读，当前仓库未配置远端、未推送、未发送邮件或提交嘉立创 EDA。所有案例仍是离线静态审图夹具，未打板、未上电、未做 EMC，也未声称桌面端导入成功。
 
-- `examples/06-can-bus/fault_check.json` 与 `examples/07-buck-power/fault_check.json` 的 DFM01 汇总均移除已核对料号 `D2`，不再把 SS34/C8678 误列为缺失料号。
+## r250 阻塞核销
 
-## 新增工业案例
+- `08-rs485-modbus` 的 D2 改为 `SS34 / C8678`，额定 3 A / 40 V，输入路径固定为 `J1.+ -> VIN_RAW -> D2.A -> D2.K -> VBUS`，没有 `J1.+ -> VBUS` 旁路。
+- U3 改为 5 V `MAX485ESA` 并供电于 `ISO_5V`。U4 改为 `ISO7731DW` 宽体 SOIC-16W 三通道隔离器，TXD、DE_RE 从 MCU 侧到隔离侧，RXD 从隔离侧回 MCU 侧，DE/RE 使用 `DE_RE_ISO` 同一确定网络。
+- RS485 偏置复算计入 120 Ω 终端，`5/(680+120+680) = 3.378 mA`，空闲压差约 `0.405 V`。终端电阻使用 `R1206-1/2W`，额定 0.5 W。
+- `09-esp32s3-usb-pd` 的 AP2112K-3.3 EN 改接 `SYS_5V`。Q1/Q2 按交叉耦合拓扑布线，Q1/Q2 基极分别经 R3/R4 的 10 kΩ 串联电阻接 DTR/RTS，Q1/Q2 发射极接 RTS/DTR，集电极接 `ESP_EN`/`GPIO0`。
+- CH340C 的 TXD/RXD 交叉连接到 ESP32-S3 的 U0RXD/U0TXD。USB_DP/USB_DM 严格经过 R5/R6 22 Ω 后接 `ESP_USB_DP`/`ESP_USB_DM`。
+- CH224K 封装改为 `ESSOP-10`，CFG1/CFG2 各有明确 100 kΩ 下拉并声明 9 V 目标。TPS62160 封装改为 `WSON-8`。
+- C1 改为 1 µF，R1=10 kΩ，复位延时 τ=10 ms。U4 改为 `ESP32-S3-WROOM-1U`，移除冲突的单节点 PCB 天线 `RF_CHIP/R7/A1`。
 
-- `08-rs485-modbus` 提供 24 V 输入、TPS5430 异步降压、隔离电源、MAX3485、ISO7721、SM712、偏置电阻和 120 Ω 终端。工程附有 Vref 反馈、Buck 损耗、偏置电流/功耗、终端功耗和隔离耐压复算记录。
-- `09-esp32s3-usb-pd` 提供 CH224K 双 CC PD 诱骗、TPS62160 5 V 降压、AP2112K-3.3、ESP32-S3、CH340C 自动下载、DTR/RTS 三极管回路、USB ESD、USB 串联电阻和 2.4 GHz 天线净空。工程附有 PD 输入降额、两级电源损耗、自动下载和 RF 净空复核记录。
-- 两块新板都带根 JSON、`.enet`、BOM、CPL、`fault_check.json` 和 `expected_review.md`。真实 LCSC 编号未核对的器件保持空白并由 DFM01 明示，不虚构采购数据。
+## 派生资产与回归
 
-## 规则、报告与扩展流
+两个案例均重建 `board.json`、`board.enet`、`netlist.enet`、`bom.csv`、`cpl.csv`、`fault_check.json`、`expected_review.md` 和 `report.html`。新增回归覆盖防反接串联、5 V 收发器与三通道隔离、偏置电流、LDO EN 防死锁、自动下载交叉耦合基极限流、UART 交叉、USB 串阻、封装与 CFG 下拉、复位 τ、外置天线冲突清理和 Git 历史作者隐私。
 
-- 新增 RF01 天线净空规则，默认要求 `keepout_mm` 与 `clearance_mm` 均至少 15 mm。
-- 扩展数字字段支持功率额定值、工作电流、TVS 耐压、净空和隔离耐压，输入仍执行有限值校验。
-- HTML 报告升级为单文件离线审图页，包含一键高亮清单、复制位号按钮、审图卡片定位和立创 SMT 换料避坑对照表。报告无外部脚本、图片或网络连接。
-- 新增 `jlc_eext/validate_bundle.py`，可在本机校验扩展清单、入口、回环地址、文件大小、ZIP 成员和路径安全，并生成 `.eext`。脚本明确把桌面端导入标记为待验证，不模拟宿主成功。
-
-## 回归与交付
-
-- 回归单测覆盖 9 个案例的拆分导出一致性、新案例电气公式和边界、USB-PD CC 处理、RF 净空、报告交互、隐私转义、`.eext` 打包复开和故障清单一致性。
-- 本地语义化提交只包含 PR2 工程内容，不包含审核代号、凭据、PII 或远端地址。
+未核验的采购料号继续留空并由 DFM01 提醒，`C8678` 仅用于已指定的 SS34。所有工程数字仍需对照最终芯片数据手册、PCB 走线与实测。
