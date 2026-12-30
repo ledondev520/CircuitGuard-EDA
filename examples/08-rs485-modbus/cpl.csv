@@ -1,0 +1,25 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+J1,4,14,Top,0
+D1,9,14,Top,0
+D2,14,14,Top,0
+U1,22,14,Top,0
+L1,31,8,Top,0
+D3,27,9,Top,0
+C_BOOT,26,11,Top,0
+R4,17,23,Top,0
+R5,22,23,Top,0
+C1,19,16,Top,0
+C2,26,15,Top,0
+C3,34,18,Top,0
+U2,41,6,Top,0
+C4,47,13,Top,0
+C5,45,12,Top,0
+U3,57,15,Top,0
+U4,40,15,Top,0
+J2,76,16,Top,0
+D4,66,8,Top,0
+R1,63,23,Top,0
+R2,69,23,Top,0
+R3,73,23,Top,0
+R6,49,24,Top,0
+R7,53,24,Top,0

@@ -1,0 +1,213 @@
+{
+  "title": "09 ESP32-S3 USB-C PD 诱骗与自动下载（RF 净空）",
+  "rails": {
+    "GND": 0,
+    "VBUS_PD": 9,
+    "SYS_5V": 5,
+    "3V3": 3.3
+  },
+  "has_cpl": true,
+  "cpl_refs": [
+    "J1",
+    "U1",
+    "U2",
+    "L1",
+    "C1",
+    "C2",
+    "C3",
+    "C6",
+    "C7",
+    "R8",
+    "R9",
+    "U3",
+    "C4",
+    "C5",
+    "C8",
+    "U4",
+    "U5",
+    "Q1",
+    "Q2",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "D1",
+    "A1",
+    "R7",
+    "C9"
+  ],
+  "cpl_orphans": [],
+  "components": [
+    {
+      "ref": "J1",
+      "kind": "usbc",
+      "role": "pd_sink"
+    },
+    {
+      "ref": "U1",
+      "kind": "pd",
+      "max_v": 24,
+      "recommended_max_v": 20
+    },
+    {
+      "ref": "U2",
+      "kind": "buck",
+      "nominal_v": 5,
+      "max_v": 17,
+      "absolute_max_v": 20,
+      "eta": 0.92,
+      "vref_v": 0.8,
+      "feedback_high_ohm": 52300,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.65,
+      "thermal_limit_w": 0.5,
+      "internal_enable_pullup": true,
+      "pad": "QFN-16-220",
+      "expected_pad": "QFN-16-220"
+    },
+    {
+      "ref": "L1",
+      "kind": "inductor",
+      "rated_current_a": 1.5
+    },
+    {
+      "ref": "C1",
+      "kind": "ceramic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C2",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C3",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C6",
+      "kind": "ceramic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C7",
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "R8",
+      "kind": "resistor"
+    },
+    {
+      "ref": "R9",
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "U3",
+      "kind": "ldo",
+      "max_v": 6.5,
+      "dropout": 0.25,
+      "current_a": 0.18,
+      "thermal_limit_w": 0.4
+    },
+    {
+      "ref": "C4",
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 16
+    },
+    {
+      "ref": "C5",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 16
+    },
+    {
+      "ref": "C8",
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "U4",
+      "kind": "mcu",
+      "io_max": 3.6
+    },
+    {
+      "ref": "U5",
+      "kind": "usb_uart"
+    },
+    {
+      "ref": "Q1",
+      "kind": "transistor",
+      "max_current_a": 0.2
+    },
+    {
+      "ref": "Q2",
+      "kind": "transistor",
+      "max_current_a": 0.2
+    },
+    {
+      "ref": "R1",
+      "kind": "resistor",
+      "library": "extended",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R2",
+      "kind": "resistor",
+      "library": "basic",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R3",
+      "kind": "resistor",
+      "library": "extended",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R4",
+      "kind": "resistor",
+      "library": "basic",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R5",
+      "kind": "resistor",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R6",
+      "kind": "resistor",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "D1",
+      "kind": "tvs",
+      "stand_off_v": 5.5
+    },
+    {
+      "ref": "A1",
+      "kind": "antenna",
+      "keepout_mm": 15,
+      "clearance_mm": 15,
+      "ground_clearance_mm": 15
+    },
+    {
+      "ref": "R7",
+      "kind": "resistor",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "C9",
+      "kind": "capacitor",
+      "library": "",
+      "rated_v": 25
+    }
+  ]
+}

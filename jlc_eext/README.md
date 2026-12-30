@@ -18,8 +18,8 @@
 
 ```sh
 cd jlc_eext
-zip -X -r ../circuitguard-eda-pr1.eext extension.json package.json bridge.js bridge.d.ts README.md
-unzip -t ../circuitguard-eda-pr1.eext
+python3 validate_bundle.py --output ../circuitguard-eda-pr2.eext
+python3 validate_bundle.py --check-archive ../circuitguard-eda-pr2.eext
 ```
 
-压缩包只包含本目录文件。导入前应在目标 EDA 版本的扩展管理器中检查 `extension.json`、菜单注册和本机回环白名单。任何真实工程仍应保存原始 `.enet`、BOM、CPL 和审查回执。
+`validate_bundle.py` 只做离线清单、入口、文件路径、大小、ZIP 成员和回环地址校验。它不会伪造嘉立创 EDA 的宿主 API 结果，也不宣称已在专业版桌面端实机导入。当前实机导入状态仍是待验证。压缩包只包含本目录的五个声明文件。导入前应在目标 EDA 版本的扩展管理器中检查 `extension.json`、菜单注册和本机回环白名单。任何真实工程仍应保存原始 `.enet`、BOM、CPL 和审查回执。

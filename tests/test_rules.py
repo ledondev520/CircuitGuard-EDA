@@ -11,6 +11,8 @@ CASES = {
     "05-rs485": (60, 30, "DFM01 DFM02 DFM04 PIN01 PWR05 PWR07 PWR08 BOM01 BOM02"),
     "06-can-bus": (40, 33.33, "BOM01 BOM02 DFM01 PWR02 PWR07"),
     "07-buck-power": (20, 20, "BOM01 BOM02 DFM01 PWR02 PWR07 PWR08"),
+    "08-rs485-modbus": (40, 40, "BOM01 BOM02 DFM01"),
+    "09-esp32s3-usb-pd": (40, 40, "BOM01 BOM02 DFM01"),
 }
 
 
@@ -126,9 +128,9 @@ class Boards(unittest.TestCase):
         self.assertEqual(codes(b), {"DFM03","DFM06","DFM07","DFM08"})
 
     def test_rule_registry(self):
-        self.assertEqual(len(RULES),30)
+        self.assertEqual(len(RULES),31)
         self.assertEqual({s for _,_,items in CASES.values() for s in items.split()} |
-                         set("USB02 USB03 PWR01 BUS03 DFM06 DFM07 DFM08 PWR09".split()), set(RULES))
+                         set("USB02 USB03 PWR01 BUS03 DFM06 DFM07 DFM08 PWR09 RF01".split()), set(RULES))
 
     def test_no_wiring_no_erc(self):
         b = {"bom_csv":"Designator,Comment,Footprint,LCSC Part #\nJ1,USB-C,TYPE-C,C2765186"}

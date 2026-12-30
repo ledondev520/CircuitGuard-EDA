@@ -53,23 +53,62 @@ def report(result, fmt):
     if fmt != "html":
         raise ValueError("报告格式需为 md、html 或 csv")
     esc = html.escape
+    comparison = bom_comparison(result["board"], result["cost"])
+    changed = [item for item in comparison["items"] if item["changed"]]
+    # The report is deliberately self-contained.  The table is a review aid for
+    # JLC SMT substitutions, not a live catalog or an ordering instruction.
+    pitfalls = [
+        ("基础库换料", "值、封装、精度、耐压和温漂必须逐项相同", "以当前器件手册和立创物料页复核"),
+        ("功率与脉冲", "电阻功率、浪涌、脉冲负载和温升不能只看阻值", "对照最坏工况和铜箔散热后再放行"),
+        ("TVS / ESD", "钳位电压、工作电压、方向和寄生参数会影响接口", "核对接口标准、峰值和布局回路"),
+        ("隔离与安规", "隔离器、电源模块的爬电距离和认证不能由同封装替代", "按最终板框、污染等级和认证要求复核"),
+        ("CPL / 贴装", "换料后封装、极性、层别、角度和坐标仍要一致", "重新导入 CPL 并做首件检查"),
+    ]
     lines = ['<!doctype html><html lang="zh-CN"><meta charset="utf-8">',
              '<meta name="viewport" content="width=device-width,initial-scale=1">',
-             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">',
+             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; connect-src \'none\'">',
              f"<title>{esc(title)}</title>",
              "<style>body{font:16px/1.65 system-ui;max-width:900px;margin:auto;padding:4%;"
              "overflow-wrap:anywhere;color:#163630}h1{border-bottom:4px solid #b17c35}h2{font-size:1.2em}"
-             "article{border-top:1px solid #9bbcb3;break-inside:avoid}pre{white-space:pre-wrap;"
-             "padding:16px;background:#eff6f3}</style>", f"<body><h1>{esc(title)}</h1>"]
+             "article{border-top:1px solid #9bbcb3;break-inside:avoid;padding:12px 0}"
+             "article.focused{background:#fff5c7;box-shadow:0 0 0 4px #e0a21a;padding:12px}"
+             "pre{white-space:pre-wrap;padding:16px;background:#eff6f3;overflow:auto}"
+             "button{font:inherit;border:1px solid #56877d;border-radius:5px;background:#f7fbf9;"
+             "color:#163630;padding:6px 10px;margin:3px;cursor:pointer}button:hover,button:focus{background:#dcefe8}"
+             ".quick-list{display:flex;flex-wrap:wrap;gap:4px}.ref-chip{font-family:ui-monospace,monospace}"
+             "table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #9bbcb3;"
+             "padding:7px;vertical-align:top;text-align:left}th{background:#eff6f3}.muted{color:#526b66}"
+             "@media(max-width:600px){body{padding:16px}table{font-size:14px}button{width:100%;text-align:left}}"
+             "</style>", f"<body><h1>{esc(title)}</h1>"]
     lines.extend("<p>" + esc(s) + "</p>" for s in summary(result))
-    for heading, refs, evidence, fix, patch in items(result):
-        lines.append(f"<article><h2>{esc(heading)}</h2><b>{esc(refs)}</b><p>{esc(evidence)}</p>"
+    lines.append('<section id="highlight-list"><h2>一键高亮清单</h2>'
+                 '<p class="muted">点击条目可定位并高亮本报告中的对应审图卡片。复制按钮只复制位号，不会修改工程。</p>'
+                 '<div class="quick-list">' + ''.join(
+                     f'<button type="button" class="focus-button" data-target="finding-{i}">{esc(f["code"])} · {esc(", ".join(f["refs"]))}</button>'
+                     for i, f in enumerate(result["findings"], 1)) +
+                 '<button type="button" id="clear-focus">清除高亮</button></div></section>')
+    for i, (heading, refs, evidence, fix, patch) in enumerate(items(result), 1):
+        ref_values = result["findings"][i-1]["refs"]
+        ref_attr = esc(" ".join(ref_values), quote=True)
+        lines.append(f'<article id="finding-{i}" class="finding-card" data-refs="{ref_attr}"><h2>{esc(heading)}</h2>'
+                     f'<b>{esc(refs)}</b> <button type="button" class="copy-refs" data-refs="{ref_attr}">复制位号</button><p>{esc(evidence)}</p>'
                      f"<p>{esc(fix)}</p><pre>{esc(patch)}</pre></article>")
-    comparison = bom_comparison(result["board"], result["cost"])
     lines.append("<h2>BOM 前后对比</h2><ul>" + "".join(
         f"<li>{esc(item['ref'])} {esc(item['before_lcsc'])} → {esc(item['after_lcsc'])} · "
         f"{esc(item['engineering_check'].get('status', 'unchanged'))} · "
         f"{esc(item['engineering_check'].get('safety_boundary', item['engineering_check'].get('reason', '')))}</li>"
-        for item in comparison["items"] if item["changed"]
+        for item in changed
     ) + "</ul>")
+    lines.append('<h2>立创 SMT 换料避坑对照表</h2><p class="muted">以下内容是离线审图提示。它不会读取实时库存、价格或官方替代关系。</p>'
+                 '<table><thead><tr><th>场景</th><th>常见坑</th><th>放行前核对</th></tr></thead><tbody>' +
+                 ''.join(f'<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a,b,c in pitfalls) +
+                 '</tbody></table>')
+    lines.append("<script type=\"text/javascript\">(function(){const cards=[...document.querySelectorAll('.finding-card')];"
+                 "document.querySelectorAll('.focus-button').forEach(b=>b.addEventListener('click',()=>{"
+                 "cards.forEach(c=>c.classList.remove('focused'));const t=document.getElementById(b.dataset.target);"
+                 "if(t){t.classList.add('focused');t.scrollIntoView({behavior:'smooth',block:'center'});}}));"
+                 "const clear=document.getElementById('clear-focus');if(clear)clear.addEventListener('click',()=>cards.forEach(c=>c.classList.remove('focused')));"
+                 "document.querySelectorAll('.copy-refs').forEach(b=>b.addEventListener('click',async()=>{"
+                 "const text=b.dataset.refs||'';try{await navigator.clipboard.writeText(text);b.textContent='已复制';}"
+                 "catch(e){b.textContent='请手动复制';}}));})();</script>")
     return "\n".join(lines) + "</body></html>"

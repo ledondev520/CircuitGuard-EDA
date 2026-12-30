@@ -38,6 +38,7 @@ RULES = {
     "DFM08": ("error", "料号与标称规格不符", "核对封装、阻容值与耐压，消除物料冲突后再下单。"),
     "BOM01": ("saving", "可改用基础库", "核实当期库别、精度、温漂、功率与库存，确认后再替换。"),
     "BOM02": ("info", "同值同封装可归并", "逐项比对精度、耐压、材质、功率及认证，不重复计算换料费。"),
+    "RF01": ("warning", "天线净空不足", "按天线数据手册保留铜、过孔、屏蔽罩、电池和外壳净空，再做整机 OTA 与 EMC 复核。"),
 }
 POWER = {"VIN", "VDD", "3V3", "VCC", "VDDA", "VBUS", "IOVDD", "IN", "VDDIO"}
 GROUND = {"GND", "AGND", "DGND", "VSS", "0", "PGND"}
@@ -272,3 +273,8 @@ def dfm(p, board, emit):
     if sku in CATALOG and fp and CATALOG[sku][1] in ("0603", "0402"):
         if not match_part(p, sku):
             emit("DFM08", refs, f"{sku} 对照值 " + " / ".join(CATALOG[sku][:2]) + "，规格不符或无法解析")
+    if p["kind"] == "antenna":
+        keepout = p.get("keepout_mm")
+        clearance = p.get("clearance_mm")
+        if keepout is None or clearance is None or min(keepout, clearance) < 15:
+            emit("RF01", refs, f"天线净空 keepout={keepout!r} mm、clearance={clearance!r} mm，要求至少 15 mm")

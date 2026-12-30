@@ -1,0 +1,471 @@
+{
+  "title": "08 工业隔离 RS485 Modbus 节点（TVS/偏置/终端）",
+  "rails": {
+    "GND": 0,
+    "ISO_GND": 0,
+    "VBUS": 24,
+    "5V": 5,
+    "3V3": 3.3,
+    "ISO_5V": 5
+  },
+  "engineering": {
+    "input_derating": "VBUS=24V < 0.8×36V=28.8V, 33V TVS standoff leaves normal 9V margin",
+    "buck_feedback": {
+      "formula": "Vout=Vref×(1+Rtop/Rbot)",
+      "vref_v": 1.221,
+      "rtop_ohm": 30900,
+      "rbot_ohm": 10000,
+      "calculated_v": 4.99389,
+      "target_v": 5.0
+    },
+    "buck_loss": {
+      "formula": "P_loss=Pout×(1/η−1)",
+      "pout_w": 1.75,
+      "efficiency": 0.9,
+      "calculated_w": 0.194444,
+      "thermal_limit_w": 1.0
+    },
+    "bias_network": {
+      "formula": "I_bias=5V/(680Ω+680Ω)",
+      "current_ma": 3.67647,
+      "each_resistor_w": 0.0092,
+      "rating_w": 0.125
+    },
+    "termination": {
+      "formula": "I_term=5V/120Ω; P=V²/R",
+      "current_ma": 41.6667,
+      "power_w": 0.208333,
+      "rating_w": 0.25
+    },
+    "isolation": {
+      "u2_isolation_kv": 3,
+      "u4_isolation_kv": 5,
+      "review": "Confirm creepage, clearance and safety certification against the final enclosure."
+    }
+  },
+  "components": [
+    {
+      "ref": "J1",
+      "value": "DC-IN-24V",
+      "footprint": "TerminalBlock-2P",
+      "lcsc": "",
+      "pins": {
+        "+": "VBUS",
+        "-": "GND"
+      },
+      "position": {
+        "x": 4,
+        "y": 14
+      },
+      "kind": "dc_input",
+      "protected": true
+    },
+    {
+      "ref": "D1",
+      "value": "SMBJ33CA",
+      "footprint": "SMBJ",
+      "lcsc": "",
+      "pins": {
+        "A": "VBUS",
+        "K": "GND"
+      },
+      "position": {
+        "x": 9,
+        "y": 14
+      },
+      "kind": "tvs",
+      "stand_off_v": 33,
+      "absolute_max_v": 600
+    },
+    {
+      "ref": "D2",
+      "value": "SS54",
+      "footprint": "SMA",
+      "lcsc": "C8678",
+      "pins": {
+        "A": "VIN_RAW",
+        "K": "VBUS"
+      },
+      "position": {
+        "x": 14,
+        "y": 14
+      },
+      "kind": "diode",
+      "rated_v": 40,
+      "max_current_a": 5
+    },
+    {
+      "ref": "U1",
+      "value": "TPS5430DDAR",
+      "footprint": "SOIC-8-EP",
+      "lcsc": "",
+      "pins": {
+        "VIN": "VBUS",
+        "SW": "SW_5V",
+        "OUT": "5V",
+        "GND": "GND",
+        "FB": "FB5",
+        "EN": "",
+        "BOOT": "BOOT_5V"
+      },
+      "position": {
+        "x": 22,
+        "y": 14
+      },
+      "kind": "buck",
+      "nominal_v": 5,
+      "max_v": 36,
+      "absolute_max_v": 40,
+      "eta": 0.9,
+      "vref_v": 1.221,
+      "feedback_high_ohm": 30900,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.35,
+      "thermal_limit_w": 1.0,
+      "internal_enable_pullup": true,
+      "pad": "SOIC-8-EP",
+      "expected_pad": "SOIC-8-EP"
+    },
+    {
+      "ref": "L1",
+      "value": "33uH",
+      "footprint": "IND-SMD",
+      "lcsc": "",
+      "pins": {
+        "1": "SW_5V",
+        "2": "5V"
+      },
+      "position": {
+        "x": 31,
+        "y": 8
+      },
+      "kind": "inductor",
+      "rated_current_a": 1.2
+    },
+    {
+      "ref": "D3",
+      "value": "SS34",
+      "footprint": "SMA",
+      "lcsc": "C8678",
+      "pins": {
+        "K": "SW_5V",
+        "A": "GND"
+      },
+      "position": {
+        "x": 27,
+        "y": 9
+      },
+      "kind": "diode",
+      "rated_v": 40,
+      "max_current_a": 3
+    },
+    {
+      "ref": "C_BOOT",
+      "value": "10nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "pins": {
+        "1": "BOOT_5V",
+        "2": "SW_5V"
+      },
+      "position": {
+        "x": 26,
+        "y": 11
+      },
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "R4",
+      "value": "30.9k",
+      "footprint": "R0603",
+      "lcsc": "",
+      "pins": {
+        "1": "FB5",
+        "2": "5V"
+      },
+      "position": {
+        "x": 17,
+        "y": 23
+      },
+      "kind": "resistor"
+    },
+    {
+      "ref": "R5",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C25804",
+      "pins": {
+        "1": "FB5",
+        "2": "GND"
+      },
+      "position": {
+        "x": 22,
+        "y": 23
+      },
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "C1",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C77055",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "position": {
+        "x": 19,
+        "y": 16
+      },
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 50
+    },
+    {
+      "ref": "C2",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 26,
+        "y": 15
+      },
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C3",
+      "value": "10uF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 34,
+        "y": 18
+      },
+      "kind": "ceramic",
+      "rated_v": 16
+    },
+    {
+      "ref": "U2",
+      "value": "B0505S-1WR3",
+      "footprint": "SIP-7",
+      "lcsc": "",
+      "pins": {
+        "VIN": "5V",
+        "GND": "GND",
+        "VOUT": "ISO_5V",
+        "GND_OUT": "ISO_GND"
+      },
+      "position": {
+        "x": 41,
+        "y": 6
+      },
+      "kind": "isolated_power",
+      "isolation_kv": 3
+    },
+    {
+      "ref": "C4",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "position": {
+        "x": 47,
+        "y": 13
+      },
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C5",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "ISO_5V",
+        "2": "ISO_GND"
+      },
+      "position": {
+        "x": 45,
+        "y": 12
+      },
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "U3",
+      "value": "MAX3485ESA",
+      "footprint": "SOIC-8",
+      "lcsc": "",
+      "pins": {
+        "VCC": "ISO_5V",
+        "GND": "ISO_GND",
+        "DI": "TX_ISO",
+        "RO": "RX_ISO",
+        "DE": "DE_ISO",
+        "RE#": "RE_ISO",
+        "A": "RS485_A",
+        "B": "RS485_B"
+      },
+      "position": {
+        "x": 57,
+        "y": 15
+      },
+      "kind": "interface",
+      "io_max": 5.5,
+      "pad": "SOIC-8-150",
+      "expected_pad": "SOIC-8-150"
+    },
+    {
+      "ref": "U4",
+      "value": "ISO7721",
+      "footprint": "SOIC-8",
+      "lcsc": "",
+      "pins": {
+        "VCCA": "3V3",
+        "GND_A": "GND",
+        "VCCB": "ISO_5V",
+        "GND_B": "ISO_GND",
+        "A1": "TX",
+        "B1": "TX_ISO",
+        "A2": "RX",
+        "B2": "RX_ISO"
+      },
+      "position": {
+        "x": 40,
+        "y": 15
+      },
+      "kind": "isolator",
+      "isolation_kv": 5
+    },
+    {
+      "ref": "J2",
+      "value": "RS485-TERM-3P",
+      "footprint": "TerminalBlock-3P",
+      "lcsc": "",
+      "pins": {
+        "A": "RS485_A",
+        "B": "RS485_B",
+        "GND": "ISO_GND"
+      },
+      "position": {
+        "x": 76,
+        "y": 16
+      },
+      "kind": "connector"
+    },
+    {
+      "ref": "D4",
+      "value": "SM712",
+      "footprint": "SOT-23-3",
+      "lcsc": "",
+      "pins": {
+        "IO1": "RS485_A",
+        "IO2": "RS485_B",
+        "GND": "ISO_GND"
+      },
+      "position": {
+        "x": 66,
+        "y": 8
+      },
+      "kind": "tvs",
+      "stand_off_v": 12
+    },
+    {
+      "ref": "R1",
+      "value": "680R",
+      "footprint": "R0805",
+      "lcsc": "",
+      "pins": {
+        "1": "ISO_5V",
+        "2": "RS485_A"
+      },
+      "position": {
+        "x": 63,
+        "y": 23
+      },
+      "kind": "resistor",
+      "power_rating_w": 0.125
+    },
+    {
+      "ref": "R2",
+      "value": "680R",
+      "footprint": "R0805",
+      "lcsc": "",
+      "pins": {
+        "1": "RS485_B",
+        "2": "ISO_GND"
+      },
+      "position": {
+        "x": 69,
+        "y": 23
+      },
+      "kind": "resistor",
+      "power_rating_w": 0.125
+    },
+    {
+      "ref": "R3",
+      "value": "120R",
+      "footprint": "R1206",
+      "lcsc": "",
+      "pins": {
+        "1": "RS485_A",
+        "2": "RS485_B"
+      },
+      "position": {
+        "x": 73,
+        "y": 23
+      },
+      "kind": "resistor",
+      "power_rating_w": 0.25
+    },
+    {
+      "ref": "R6",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C98220",
+      "pins": {
+        "1": "RX_ISO",
+        "2": "ISO_5V"
+      },
+      "position": {
+        "x": 49,
+        "y": 24
+      },
+      "kind": "resistor",
+      "library": "extended"
+    },
+    {
+      "ref": "R7",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C25804",
+      "pins": {
+        "1": "TX_ISO",
+        "2": "ISO_5V"
+      },
+      "position": {
+        "x": 53,
+        "y": 24
+      },
+      "kind": "resistor",
+      "library": "basic"
+    }
+  ]
+}

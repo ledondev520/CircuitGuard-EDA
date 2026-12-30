@@ -7,7 +7,10 @@ from . import exports
 
 NUMBERS = ("rated_v", "max_v", "recommended_max_v", "absolute_max_v", "dropout", "io_max",
            "load_pf", "stray_pf", "pad_count", "pin_count", "nominal_v", "current_a",
-           "thermal_limit_w", "eta", "vref_v", "feedback_high_ohm", "feedback_low_ohm")
+           "thermal_limit_w", "eta", "vref_v", "feedback_high_ohm", "feedback_low_ohm",
+           "power_rating_w", "power_loss_w",
+           "max_current_a", "rated_current_a", "stand_off_v", "clearance_mm",
+           "keepout_mm", "ground_clearance_mm", "isolation_kv")
 FLAGS = ("dnp", "protected", "internal_rd", "locked", "internal_pullups", "internal_enable_pullup")
 KINDS = {"R": "resistor", "C": "capacitor", "Y": "crystal", "X": "crystal", "D": "diode"}
 

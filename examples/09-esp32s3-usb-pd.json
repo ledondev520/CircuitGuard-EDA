@@ -1,0 +1,573 @@
+{
+  "title": "09 ESP32-S3 USB-C PD 诱骗与自动下载（RF 净空）",
+  "rails": {
+    "GND": 0,
+    "VBUS_PD": 9,
+    "SYS_5V": 5,
+    "3V3": 3.3
+  },
+  "engineering": {
+    "pd_input": {
+      "normal_v": 9.0,
+      "controller_max_v": 24.0,
+      "derating_ratio": 0.375,
+      "status": "pass under 24V absolute maximum; confirm negotiated PDO and VBUS transient clamp"
+    },
+    "buck_feedback": {
+      "formula": "Vout=Vref×(1+Rtop/Rbot)",
+      "vref_v": 0.8,
+      "rtop_ohm": 52300,
+      "rbot_ohm": 10000,
+      "calculated_v": 4.984,
+      "target_v": 5.0
+    },
+    "buck_loss": {
+      "formula": "P_loss=Pout×(1/η−1)",
+      "pout_w": 3.25,
+      "efficiency": 0.92,
+      "calculated_w": 0.282609,
+      "thermal_limit_w": 0.5
+    },
+    "ldo_loss": {
+      "formula": "P_loss=(Vin−Vout)×I",
+      "vin_v": 5.0,
+      "vout_v": 3.3,
+      "current_a": 0.18,
+      "calculated_w": 0.306,
+      "thermal_limit_w": 0.4
+    },
+    "usb_pd": {
+      "cc": "CH224K handles CC1/CC2; no blind external Rd",
+      "esd": "USBLC6-2SC6 on connector side before the series resistors"
+    },
+    "auto_download": {
+      "en_pullup_ohm": 10000,
+      "boot_pullup_ohm": 10000,
+      "transistors": [
+        "Q1",
+        "Q2"
+      ],
+      "review": "Confirm DTR/RTS polarity against the selected USB-UART driver."
+    },
+    "rf_keepout": {
+      "clearance_mm": 15,
+      "keepout_mm": 15,
+      "status": "pass in layout preflight; verify copper, vias, battery and enclosure clearance in PCB editor"
+    }
+  },
+  "components": [
+    {
+      "ref": "J1",
+      "value": "USB-C-PD-SINK",
+      "footprint": "USB-C-16P",
+      "lcsc": "",
+      "pins": {
+        "VBUS": "VBUS_PD",
+        "CC1": "CC_A",
+        "CC2": "CC_B",
+        "D+": "USB_DP",
+        "D-": "USB_DM",
+        "GND": "GND"
+      },
+      "position": {
+        "x": 5,
+        "y": 18
+      },
+      "kind": "usbc",
+      "role": "pd_sink"
+    },
+    {
+      "ref": "U1",
+      "value": "CH224K",
+      "footprint": "QFN-20",
+      "lcsc": "",
+      "pins": {
+        "VDD": "VBUS_PD",
+        "GND": "GND",
+        "CC1": "CC_A",
+        "CC2": "CC_B",
+        "CFG1": "CFG1",
+        "CFG2": "CFG2"
+      },
+      "position": {
+        "x": 17,
+        "y": 18
+      },
+      "kind": "pd",
+      "max_v": 24,
+      "recommended_max_v": 20
+    },
+    {
+      "ref": "U2",
+      "value": "TPS62160",
+      "footprint": "QFN-16",
+      "lcsc": "",
+      "pins": {
+        "VIN": "VBUS_PD",
+        "SW": "SW_5V",
+        "OUT": "SYS_5V",
+        "GND": "GND",
+        "FB": "FB5",
+        "EN": "EN_5V"
+      },
+      "position": {
+        "x": 32,
+        "y": 18
+      },
+      "kind": "buck",
+      "nominal_v": 5,
+      "max_v": 17,
+      "absolute_max_v": 20,
+      "eta": 0.92,
+      "vref_v": 0.8,
+      "feedback_high_ohm": 52300,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.65,
+      "thermal_limit_w": 0.5,
+      "internal_enable_pullup": true,
+      "pad": "QFN-16-220",
+      "expected_pad": "QFN-16-220"
+    },
+    {
+      "ref": "L1",
+      "value": "2.2uH",
+      "footprint": "IND-SMD",
+      "lcsc": "",
+      "pins": {
+        "1": "SW_5V",
+        "2": "SYS_5V"
+      },
+      "position": {
+        "x": 40,
+        "y": 12
+      },
+      "kind": "inductor",
+      "rated_current_a": 1.5
+    },
+    {
+      "ref": "C1",
+      "value": "10nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "pins": {
+        "1": "EN",
+        "2": "GND"
+      },
+      "position": {
+        "x": 25,
+        "y": 25
+      },
+      "kind": "ceramic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C2",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "VBUS_PD",
+        "2": "GND"
+      },
+      "position": {
+        "x": 29,
+        "y": 16
+      },
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C3",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "SYS_5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 54,
+        "y": 18
+      },
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C6",
+      "value": "10uF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "VBUS_PD",
+        "2": "GND"
+      },
+      "position": {
+        "x": 25,
+        "y": 12
+      },
+      "kind": "ceramic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C7",
+      "value": "10uF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "SYS_5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 45,
+        "y": 20
+      },
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "R8",
+      "value": "52.3k",
+      "footprint": "R0603",
+      "lcsc": "",
+      "pins": {
+        "1": "FB5",
+        "2": "SYS_5V"
+      },
+      "position": {
+        "x": 30,
+        "y": 27
+      },
+      "kind": "resistor"
+    },
+    {
+      "ref": "R9",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C25804",
+      "pins": {
+        "1": "FB5",
+        "2": "GND"
+      },
+      "position": {
+        "x": 35,
+        "y": 27
+      },
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "U3",
+      "value": "AP2112K-3.3",
+      "footprint": "SOT-23-5",
+      "lcsc": "",
+      "pins": {
+        "IN": "SYS_5V",
+        "OUT": "3V3",
+        "GND": "GND",
+        "EN": "3V3"
+      },
+      "position": {
+        "x": 55,
+        "y": 18
+      },
+      "kind": "ldo",
+      "max_v": 6.5,
+      "dropout": 0.25,
+      "current_a": 0.18,
+      "thermal_limit_w": 0.4
+    },
+    {
+      "ref": "C4",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C77055",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "position": {
+        "x": 58,
+        "y": 17
+      },
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 16
+    },
+    {
+      "ref": "C5",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "position": {
+        "x": 72,
+        "y": 17
+      },
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 16
+    },
+    {
+      "ref": "C8",
+      "value": "10uF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "position": {
+        "x": 58,
+        "y": 24
+      },
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "U4",
+      "value": "ESP32-S3-WROOM-1",
+      "footprint": "Module",
+      "lcsc": "",
+      "pins": {
+        "VDD3P3": "3V3",
+        "VDD_SPI": "3V3",
+        "EN": "EN",
+        "GPIO0": "GPIO0",
+        "USB_DP": "USB_DP",
+        "USB_DM": "USB_DM"
+      },
+      "position": {
+        "x": 75,
+        "y": 18
+      },
+      "kind": "mcu",
+      "io_max": 3.6
+    },
+    {
+      "ref": "U5",
+      "value": "CH340C",
+      "footprint": "SOP-16",
+      "lcsc": "C84681",
+      "pins": {
+        "VCC": "3V3",
+        "GND": "GND",
+        "TXD": "ESP_RX",
+        "RXD": "ESP_TX",
+        "DTR": "AUTO_EN",
+        "RTS": "AUTO_BOOT"
+      },
+      "position": {
+        "x": 75,
+        "y": 30
+      },
+      "kind": "usb_uart"
+    },
+    {
+      "ref": "Q1",
+      "value": "2N3904",
+      "footprint": "SOT-23",
+      "lcsc": "",
+      "pins": {
+        "B": "AUTO_EN",
+        "C": "EN",
+        "E": "GND"
+      },
+      "position": {
+        "x": 63,
+        "y": 30
+      },
+      "kind": "transistor",
+      "max_current_a": 0.2
+    },
+    {
+      "ref": "Q2",
+      "value": "2N3904",
+      "footprint": "SOT-23",
+      "lcsc": "",
+      "pins": {
+        "B": "AUTO_BOOT",
+        "C": "GPIO0",
+        "E": "GND"
+      },
+      "position": {
+        "x": 69,
+        "y": 30
+      },
+      "kind": "transistor",
+      "max_current_a": 0.2
+    },
+    {
+      "ref": "R1",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C98220",
+      "pins": {
+        "1": "3V3",
+        "2": "EN"
+      },
+      "position": {
+        "x": 66,
+        "y": 23
+      },
+      "kind": "resistor",
+      "library": "extended",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R2",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C25804",
+      "pins": {
+        "1": "3V3",
+        "2": "GPIO0"
+      },
+      "position": {
+        "x": 71,
+        "y": 23
+      },
+      "kind": "resistor",
+      "library": "basic",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R3",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C98220",
+      "pins": {
+        "1": "3V3",
+        "2": "AUTO_EN"
+      },
+      "position": {
+        "x": 60,
+        "y": 26
+      },
+      "kind": "resistor",
+      "library": "extended",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R4",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C25804",
+      "pins": {
+        "1": "3V3",
+        "2": "AUTO_BOOT"
+      },
+      "position": {
+        "x": 66,
+        "y": 26
+      },
+      "kind": "resistor",
+      "library": "basic",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R5",
+      "value": "22R",
+      "footprint": "R0603",
+      "lcsc": "",
+      "pins": {
+        "1": "USB_DP",
+        "2": "ESP_USB_DP"
+      },
+      "position": {
+        "x": 80,
+        "y": 14
+      },
+      "kind": "resistor",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R6",
+      "value": "22R",
+      "footprint": "R0603",
+      "lcsc": "",
+      "pins": {
+        "1": "USB_DM",
+        "2": "ESP_USB_DM"
+      },
+      "position": {
+        "x": 80,
+        "y": 22
+      },
+      "kind": "resistor",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "D1",
+      "value": "USBLC6-2SC6",
+      "footprint": "SOT-23-6",
+      "lcsc": "",
+      "pins": {
+        "IO1": "USB_DP",
+        "IO2": "USB_DM",
+        "GND": "GND",
+        "VCC": "3V3"
+      },
+      "position": {
+        "x": 13,
+        "y": 26
+      },
+      "kind": "tvs",
+      "stand_off_v": 5.5
+    },
+    {
+      "ref": "A1",
+      "value": "2.4GHz PCB ANT",
+      "footprint": "ANT-2.4G",
+      "lcsc": "",
+      "pins": {
+        "FEED": "RF_ANT"
+      },
+      "position": {
+        "x": 94,
+        "y": 18
+      },
+      "kind": "antenna",
+      "keepout_mm": 15,
+      "clearance_mm": 15,
+      "ground_clearance_mm": 15
+    },
+    {
+      "ref": "R7",
+      "value": "0R",
+      "footprint": "R0603",
+      "lcsc": "",
+      "pins": {
+        "1": "RF_CHIP",
+        "2": "RF_ANT"
+      },
+      "position": {
+        "x": 86,
+        "y": 18
+      },
+      "kind": "resistor",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "C9",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "",
+      "pins": {
+        "1": "SYS_5V",
+        "2": "GND"
+      },
+      "position": {
+        "x": 35,
+        "y": 20
+      },
+      "kind": "capacitor",
+      "library": "",
+      "rated_v": 25
+    }
+  ]
+}
