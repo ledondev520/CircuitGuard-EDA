@@ -32,7 +32,10 @@
       "pull_resistor_power_w": 0.00776114,
       "termination_power_w": 0.00136961,
       "resistor_rating_w": 0.125,
-      "review": "偏置电流计入 120Ω 终端，仍需按总线最坏状态复核。"
+      "review": "偏置电流计入 120Ω 终端，仍需按总线最坏状态复核。",
+      "idle_diff_v": 0.405405,
+      "each_resistor_w": 0.00776114,
+      "rating_w": 0.125
     },
     "termination": {
       "formula": "I_term=5V/(680Ω+120Ω+680Ω); V_AB=I_term×120Ω",
@@ -40,7 +43,8 @@
       "idle_differential_v": 0.405405,
       "power_w": 0.00136961,
       "rating_w": 0.5,
-      "footprint": "R1206-1/2W"
+      "footprint": "R1206-1/2W",
+      "idle_diff_v": 0.405405
     },
     "isolation": {
       "u2_isolation_kv": 3,

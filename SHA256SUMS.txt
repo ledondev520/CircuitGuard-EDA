@@ -41,12 +41,12 @@ da40c62c957ee4475e1a7fba95cdf63962471b1a662dcc772b58e71a26f46231  ./examples/07-
 27865f6561e391dfec6be29845ddb3050655c7f65d07282ebf9308c7fc1f26ec  ./examples/07-buck-power/cpl.csv
 6c99560508d2f424d5f87b2e703b90321bfd60704f2371b28d3ebe2a3be1a4cb  ./examples/07-buck-power/expected_review.md
 09bac8782a40ec9f19c9f6c52d299c489f86e089f40dd205a8038266666e2ce6  ./examples/07-buck-power/fault_check.json
-dfecdf6ccd4fcdbf64c6eec0e58ef54cd0850029dbc3c35a63b5d94115b76f32  ./examples/08-rs485-modbus.json
+2e4de27b6474ec435ae236d1712a60c4048d2d5c78f4160edf3789afaf830609  ./examples/08-rs485-modbus.json
 a45319a80b3c75f206fed7282a20059b5bcb35a9c6374902533b00b32fb0948b  ./examples/08-rs485-modbus/board.enet
-36d68d2f95a28f4b9f5bcc89a819071784d52c9bd068e25534cf3ad52a7ea94c  ./examples/08-rs485-modbus/board.json
+f7c2d4879a275ae4b48cc296b413da02354f660039eccf7e304b0838c3e5294d  ./examples/08-rs485-modbus/board.json
 10c6733f332f57ba3b115f9458bfc2d5d2011c6428638ed9eaca69e2ef861bb6  ./examples/08-rs485-modbus/bom.csv
 785ec9a2f54f7887d74144dd88cfb7c9adfe029bb2ebd253d8b4684730c9c2e9  ./examples/08-rs485-modbus/cpl.csv
-43a9cc4ace255060d967955752521018a3d1772ed32e6f0bd19f240d2dab7fb0  ./examples/08-rs485-modbus/expected_review.md
+59ed1f2cb91c21417e4070a5813c9c9d5d0e0e677917011c98dbf711efc2f6b3  ./examples/08-rs485-modbus/expected_review.md
 f2ff674690dc03d4b02902261939ea5fb5c6464966f428430933340eb65ae5c4  ./examples/08-rs485-modbus/fault_check.json
 a45319a80b3c75f206fed7282a20059b5bcb35a9c6374902533b00b32fb0948b  ./examples/08-rs485-modbus/netlist.enet
 d47ededc43f24c0a2c97dddcf5a904dae06dc9c8b2482a0afc8bbdfb0578bebc  ./examples/08-rs485-modbus/report.html
@@ -82,7 +82,7 @@ fa945aabee1627b66de21361d2170940396f29f01983b33d3b79bf2d6de73868  ./tests/test_e
 99ba121b2892ff75b869c6d97321c65337ccc567e12d37b7ff26bf492fb30060  ./tests/test_examples.py
 8129756d6dca56c493a680feb24e975eb4090b41f1992220558ce6420a9d61e1  ./tests/test_mcp.py
 2328f386505e04e67d69e34aee8e72a6fa69ca80ad378b7e9cceddf6faf02787  ./tests/test_parsers.py
-04bd1fba04cefe65052cd607034c50e0f0af8baf2002bbc0ababd83d02dc6b6f  ./tests/test_pr2_regression.py
+850e2c482551476267e4a03796b61e6638f7d9991523d4579bffa90ac7506f4c  ./tests/test_pr2_regression.py
 297b209ca99c52efc7203328fdf66f490ddf9e895a13eeace4e31cb575e129b4  ./tests/test_rules.py
 fe000713e24f00d2644f06bbac7b55ebc266096c26d858aa18c89d510b03a14b  ./tests/test_server.py
 96e7acbe6029423ec467a73711629a9e54349554ef6f531820a4ab0b676799b2  ./tests/test_ui_contract.py

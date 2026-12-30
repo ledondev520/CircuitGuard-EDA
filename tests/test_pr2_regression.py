@@ -79,6 +79,7 @@ class PR2Regression(unittest.TestCase):
         current = 5 / (680 + 120 + 680)
         self.assertAlmostEqual(current * 1000, values["current_ma"], places=4)
         self.assertAlmostEqual(current * 120, values["idle_differential_v"], places=5)
+        self.assertAlmostEqual(values["idle_diff_v"], values["idle_differential_v"], places=5)
         self.assertLess(current * current * 680, values["resistor_rating_w"])
 
     def test_rs485_termination_power_is_below_rating(self):
@@ -86,6 +87,7 @@ class PR2Regression(unittest.TestCase):
         current = 5 / (680 + 120 + 680)
         self.assertAlmostEqual(current * 1000, values["current_ma"], places=3)
         self.assertAlmostEqual(current * 120, values["idle_differential_v"], places=5)
+        self.assertAlmostEqual(values["idle_diff_v"], values["idle_differential_v"], places=5)
         self.assertAlmostEqual(current * current * 120, values["power_w"], places=5)
         self.assertGreaterEqual(values["rating_w"], 0.5)
         self.assertLess(values["power_w"], values["rating_w"])

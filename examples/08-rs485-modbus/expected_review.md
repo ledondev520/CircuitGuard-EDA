@@ -13,8 +13,8 @@
 - **input_derating**：`"VBUS=24V < 0.8×36V=28.8V, 33V TVS standoff leaves normal 9V margin"`
 - **buck_feedback**：`{"formula":"Vout=Vref×(1+Rtop/Rbot)","vref_v":1.221,"rtop_ohm":30900,"rbot_ohm":10000,"calculated_v":4.99389,"target_v":5.0}`
 - **buck_loss**：`{"formula":"P_loss=Pout×(1/η−1)","pout_w":1.75,"efficiency":0.9,"calculated_w":0.194444,"thermal_limit_w":1.0}`
-- **bias_network**：`{"formula":"I_bias=5V/(680Ω+120Ω+680Ω)","current_ma":3.378378,"idle_differential_v":0.405405,"pull_resistor_power_w":0.00776114,"termination_power_w":0.00136961,"resistor_rating_w":0.125,"review":"偏置电流计入 120Ω 终端，仍需按总线最坏状态复核。"}`
-- **termination**：`{"formula":"I_term=5V/(680Ω+120Ω+680Ω); V_AB=I_term×120Ω","current_ma":3.378378,"idle_differential_v":0.405405,"power_w":0.00136961,"rating_w":0.5,"footprint":"R1206-1/2W"}`
+- **bias_network**：`{"formula":"I_bias=5V/(680Ω+120Ω+680Ω)","current_ma":3.378378,"idle_differential_v":0.405405,"pull_resistor_power_w":0.00776114,"termination_power_w":0.00136961,"resistor_rating_w":0.125,"review":"偏置电流计入 120Ω 终端，仍需按总线最坏状态复核。","idle_diff_v":0.405405,"each_resistor_w":0.00776114,"rating_w":0.125}`
+- **termination**：`{"formula":"I_term=5V/(680Ω+120Ω+680Ω); V_AB=I_term×120Ω","current_ma":3.378378,"idle_differential_v":0.405405,"power_w":0.00136961,"rating_w":0.5,"footprint":"R1206-1/2W","idle_diff_v":0.405405}`
 - **isolation**：`{"u2_isolation_kv":3,"u4_isolation_kv":5,"review":"Confirm creepage, clearance and safety certification against the final enclosure.","channels":{"ch1":"TXD -> TXD_ISO","ch2":"DE_RE -> DE_RE_ISO","ch3":"RXD_ISO -> RXD"},"u3_supply":"ISO_5V = 5V, MAX485ESA","u4_part":"ISO7731DW, 3-channel, 5kVrms, SOIC-16W"}`
 
 ## 静态审图发现
