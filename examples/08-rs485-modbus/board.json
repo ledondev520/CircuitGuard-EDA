@@ -1,0 +1,243 @@
+{
+  "title": "08 工业隔离 RS485 Modbus 节点（SS34 防反接 / 5V 收发器 / 三通道隔离）",
+  "rails": {
+    "GND": 0,
+    "ISO_GND": 0,
+    "VBUS": 24,
+    "5V": 5,
+    "3V3": 3.3,
+    "ISO_5V": 5
+  },
+  "engineering": {
+    "input_derating": "VBUS=24V < 0.8×36V=28.8V, 33V TVS standoff leaves normal 9V margin",
+    "buck_feedback": {
+      "formula": "Vout=Vref×(1+Rtop/Rbot)",
+      "vref_v": 1.221,
+      "rtop_ohm": 30900,
+      "rbot_ohm": 10000,
+      "calculated_v": 4.99389,
+      "target_v": 5.0
+    },
+    "buck_loss": {
+      "formula": "P_loss=Pout×(1/η−1)",
+      "pout_w": 1.75,
+      "efficiency": 0.9,
+      "calculated_w": 0.194444,
+      "thermal_limit_w": 1.0
+    },
+    "bias_network": {
+      "formula": "I_bias=5V/(680Ω+120Ω+680Ω)",
+      "current_ma": 3.378378,
+      "idle_differential_v": 0.405405,
+      "pull_resistor_power_w": 0.00776114,
+      "termination_power_w": 0.00136961,
+      "resistor_rating_w": 0.125,
+      "review": "偏置电流计入 120Ω 终端，仍需按总线最坏状态复核。",
+      "idle_diff_v": 0.405405,
+      "each_resistor_w": 0.00776114,
+      "rating_w": 0.125
+    },
+    "termination": {
+      "formula": "I_term=5V/(680Ω+120Ω+680Ω); V_AB=I_term×120Ω",
+      "current_ma": 3.378378,
+      "idle_differential_v": 0.405405,
+      "power_w": 0.00136961,
+      "rating_w": 0.5,
+      "footprint": "R1206-1/2W",
+      "idle_diff_v": 0.405405
+    },
+    "isolation": {
+      "u2_isolation_kv": 3,
+      "u4_isolation_kv": 5,
+      "review": "Confirm creepage, clearance and safety certification against the final enclosure.",
+      "channels": {
+        "ch1": "TXD -> TXD_ISO",
+        "ch2": "DE_RE -> DE_RE_ISO",
+        "ch3": "RXD_ISO -> RXD"
+      },
+      "u3_supply": "ISO_5V = 5V, MAX485ESA",
+      "u4_part": "ISO7731DW, 3-channel, 5kVrms, SOIC-16W"
+    }
+  },
+  "has_cpl": true,
+  "cpl_refs": [
+    "J1",
+    "D1",
+    "D2",
+    "U1",
+    "L1",
+    "D3",
+    "C_BOOT",
+    "R4",
+    "R5",
+    "C1",
+    "C2",
+    "C3",
+    "U2",
+    "C4",
+    "C5",
+    "U3",
+    "U4",
+    "J2",
+    "D4",
+    "R1",
+    "R2",
+    "R3",
+    "R6",
+    "R7"
+  ],
+  "cpl_orphans": [],
+  "components": [
+    {
+      "ref": "J1",
+      "kind": "dc_input",
+      "protected": true
+    },
+    {
+      "ref": "D1",
+      "kind": "tvs",
+      "stand_off_v": 33,
+      "absolute_max_v": 600
+    },
+    {
+      "ref": "D2",
+      "kind": "diode",
+      "rated_v": 40,
+      "max_current_a": 3,
+      "lcsc_verified": true,
+      "series_path": "J1.+ -> VIN_RAW -> D2.A -> D2.K -> VBUS"
+    },
+    {
+      "ref": "U1",
+      "kind": "buck",
+      "nominal_v": 5,
+      "max_v": 36,
+      "absolute_max_v": 40,
+      "eta": 0.9,
+      "vref_v": 1.221,
+      "feedback_high_ohm": 30900,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.35,
+      "thermal_limit_w": 1.0,
+      "internal_enable_pullup": true,
+      "pad": "SOIC-8-EP",
+      "expected_pad": "SOIC-8-EP"
+    },
+    {
+      "ref": "L1",
+      "kind": "inductor",
+      "rated_current_a": 1.2
+    },
+    {
+      "ref": "D3",
+      "kind": "diode",
+      "rated_v": 40,
+      "max_current_a": 3
+    },
+    {
+      "ref": "C_BOOT",
+      "kind": "ceramic",
+      "rated_v": 50
+    },
+    {
+      "ref": "R4",
+      "kind": "resistor"
+    },
+    {
+      "ref": "R5",
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "C1",
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 50
+    },
+    {
+      "ref": "C2",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C3",
+      "kind": "ceramic",
+      "rated_v": 16
+    },
+    {
+      "ref": "U2",
+      "kind": "isolated_power",
+      "isolation_kv": 3
+    },
+    {
+      "ref": "C4",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "C5",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 50
+    },
+    {
+      "ref": "U3",
+      "kind": "interface",
+      "io_max": 5.5,
+      "pad": "SOIC-8-150",
+      "expected_pad": "SOIC-8-150",
+      "supply_v": 5.0,
+      "logic_domain": "ISO_5V",
+      "protocol": "RS485",
+      "verified_voltage_domain": true
+    },
+    {
+      "ref": "U4",
+      "kind": "isolator",
+      "isolation_kv": 5,
+      "channels": 3,
+      "direction_map": {
+        "TXD": "MCU -> isolated",
+        "DE_RE": "MCU -> isolated",
+        "RXD": "isolated -> MCU"
+      },
+      "verified_part": true
+    },
+    {
+      "ref": "J2",
+      "kind": "connector"
+    },
+    {
+      "ref": "D4",
+      "kind": "tvs",
+      "stand_off_v": 12
+    },
+    {
+      "ref": "R1",
+      "kind": "resistor",
+      "power_rating_w": 0.125
+    },
+    {
+      "ref": "R2",
+      "kind": "resistor",
+      "power_rating_w": 0.125
+    },
+    {
+      "ref": "R3",
+      "kind": "resistor",
+      "power_rating_w": 0.5
+    },
+    {
+      "ref": "R6",
+      "kind": "resistor",
+      "library": "extended"
+    },
+    {
+      "ref": "R7",
+      "kind": "resistor",
+      "library": "basic"
+    }
+  ]
+}

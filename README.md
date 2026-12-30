@@ -4,7 +4,7 @@
 
 [English](#english) · [输入格式](docs/SCHEMA.md) · [器件与费用依据](docs/SOURCES.md) · [三分钟分镜](DEMO_SCRIPT.md) · [Agent Skill](skills/circuitguard-eda/SKILL.md)
 
-板子一面能取电、翻面却不行，先查两路 CC。I²C 能扫描到设备，仍要核对上拉电压。CircuitGuard 从嘉立创 EDA 专业版导出数据追到位号、引脚和网络，用同一套 30 条规则给出证据、修复建议、候选换料清单和 BOM 前后校核。Web、命令行、MCP 与 `.eext` 桥接均在本机运行，无运行时第三方依赖，无需模型、API 密钥或网络。
+板子一面能取电、翻面却不行，先查两路 CC。I²C 能扫描到设备，仍要核对上拉电压。CircuitGuard 从嘉立创 EDA 专业版导出数据追到位号、引脚和网络，用同一套 31 条规则给出证据、修复建议、候选换料清单和 BOM 前后校核。Web、命令行、MCP 与 `.eext` 桥接均在本机运行，无运行时第三方依赖，无需模型、API 密钥或网络。
 
 ## 一分钟试用
 
@@ -30,7 +30,7 @@ python3 -m circuitguard --enet examples/import/power.enet --bom examples/import/
 python3 -m circuitguard --enet examples/import/power.enet --bom examples/import/bom.csv --cpl examples/import/cpl-fixed.csv --board examples/import/fix.json
 ```
 
-### 七个可运行案例
+### 九个可运行案例
 
 案例是包含刻意故障的原创电路子系统。真实器件、逻辑引脚与供电条件用于软件测试，未打板通电。请勿按示例直接生产。
 
@@ -43,6 +43,8 @@ python3 -m circuitguard --enet examples/import/power.enet --bom examples/import/
 | [05-rs485](examples/05-rs485.json) | 焊盘错配、耐压余量与三款归并 | ¥60 | 10 → 7 |
 | [06-can-bus](examples/06-can-bus.json) | 24V 输入、隔离电源、CAN TVS 与终端 | ¥40 | 6 → 4 |
 | [07-buck-power](examples/07-buck-power.json) | 24V→5V/3.3V 降压、耐压与反馈网络 | ¥20 | 5 → 4 |
+| [08-rs485-modbus](examples/08-rs485-modbus/) | 隔离 RS485 Modbus、TVS、偏置与 120 Ω 终端 | ¥40 | 6 → 4 |
+| [09-esp32s3-usb-pd](examples/09-esp32s3-usb-pd/) | USB-C PD 诱骗、ESP32-S3 自动下载、RF 净空 | ¥40 | 5 → 3 |
 
 ```sh
 python3 -m circuitguard --example 03-rp2040 --format json
@@ -52,7 +54,7 @@ python3 -m circuitguard --example 06-can-bus --format md > can-review.md
 python3 -m circuitguard --example 07-buck-power --format md > buck-review.md
 ```
 
-每个新增案例的 [工程资产目录](examples/06-can-bus/) 和 [工程资产目录](examples/07-buck-power/) 均包含 `.enet`、BOM、CPL、故障检查和预期换料报告。它们是离线演示和自动化回归输入，未经过打板、上电或 EMC 认证。
+每个新增案例的 [工程资产目录](examples/06-can-bus/)、[工程资产目录](examples/07-buck-power/)、[工程资产目录](examples/08-rs485-modbus/) 和 [工程资产目录](examples/09-esp32s3-usb-pd/) 均包含 `.enet`、BOM、CPL、故障检查和预期换料报告。它们是离线演示和自动化回归输入，未经过打板、上电或 EMC 认证。
 
 ### 离线物料目录与局限
 
@@ -103,20 +105,20 @@ The four design tools also accept inline `board`, `enet`, `bom_csv`, `netlist_cs
 
 ## English
 
-**CircuitGuard-EDA** is an offline preflight assistant for EasyEDA Pro and JLCPCB assembly. It inspects net connectivity, supply margins, placement data and parts lists. The agent explains evidence and proposes changes. All 30 checks and fee calculations run deterministically in Python. No external packages, keys, browser extensions or cloud services are required at runtime. The workbench and finding text are in Simplified Chinese.
+**CircuitGuard-EDA** is an offline preflight assistant for EasyEDA Pro and JLCPCB assembly. It inspects net connectivity, supply margins, placement data and parts lists. The agent explains evidence and proposes changes. All 31 checks and fee calculations run deterministically in Python. No external packages, keys, browser extensions or cloud services are required at runtime. The workbench and finding text are in Simplified Chinese.
 
 ### Run and import
 
 1. From the checkout, run `python3 -m circuitguard.server` with Python 3.10 or newer. Open [the local desk](http://127.0.0.1:8765/) and select a board. Use `--port 8877` if needed. Press Ctrl+C to stop.
 2. Select a finding to highlight its designators, read the observed net or voltage and copy the suggested JSON. The drawing is illustrative. It uses projected part centers or an automatic arrangement, showing up to 18 parts at once. All parts are reviewed.
 3. Use **导入工程** to combine an EasyEDA Pro v2 ENET, BOM, pin list and centroid CSV. Add a board JSON overlay for logic pin names, power roles, ratings and manufacturing constraints. See the [schema and API](docs/SCHEMA.md). BOM alone cannot establish electrical connectivity.
-4. Choose **导出结果** for Markdown, portable HTML or a candidate BOM CSV. Use the CLI examples above for automation. Default output is Markdown. A completed audit can contain errors, so inspect the JSON findings instead of relying on the exit status. For agent integration, use the shared MCP settings above and copy the complete skill directory into the client's project skills directory.
+4. Choose **导出结果** for Markdown, portable HTML or a candidate BOM CSV. The HTML is a single offline file with a clickable highlight list, copy-by-designator controls and a JLC SMT substitution pitfall table. Use the CLI examples above for automation. Default output is Markdown. A completed audit can contain errors, so inspect the JSON findings instead of relying on the exit status. For agent integration, use the shared MCP settings above and copy the complete skill directory into the client's project skills directory.
 
 ### Reproduce the engineering checks
 
-Run `python3 -m circuitguard --example 01-esp32`. Repeat with `02-stm32` for reverse polarity, dropout, missing bypass and thermal-pad count, `03-rp2040` for I²C and crystal loading, `04-pd` for a missing PD controller connection and overvoltage, `05-rs485` for footprint and feeder optimization, `06-can-bus` for an isolated CAN node and `07-buck-power` for a 24V asynchronous buck. The seven original, deliberately faulty circuit subsets use real component families where the snapshot is documented and mark all other parts for manual lookup. They have not been fabricated or bench tested. The import kit reproduces a missing second Rd, a stale centroid list after repair and then a corrected list.
+Run `python3 -m circuitguard --example 01-esp32`. Repeat with `02-stm32` for reverse polarity, dropout, missing bypass and thermal-pad count, `03-rp2040` for I²C and crystal loading, `04-pd` for a missing PD controller connection and overvoltage, `05-rs485` for footprint and feeder optimization, `06-can-bus` for an isolated CAN node, `07-buck-power` for a 24V asynchronous buck, `08-rs485-modbus` for isolated RS485 protection and `09-esp32s3-usb-pd` for PD negotiation and RF keepout. The nine offline circuit subsets use real component families where the snapshot is documented and mark all other parts for manual lookup. They have not been fabricated or bench tested. The import kit reproduces a missing second Rd, a stale centroid list after repair and then a corrected list.
 
-The seven projected savings are CNY 40, 20, 40, 0, 60, 40 and 20 under a historical CNY 20 per unique fully replaced extended SKU. Pass `--fee` to match a quote. One-for-one substitutions may save a setup fee without reducing SKU count. The [offline catalog](docs/SOURCES.md) permits only three passive replacement pairs. Locked, unmatched or conflicting groups stay unchanged. No claim is made about current inventory, cross-market library membership, unit prices, coupons or multiple setups. Verify each candidate before ordering.
+The nine projected savings are CNY 40, 20, 40, 0, 60, 40, 20, 40 and 40 under a historical CNY 20 per unique fully replaced extended SKU. Pass `--fee` to match a quote. One-for-one substitutions may save a setup fee without reducing SKU count. The [offline catalog](docs/SOURCES.md) permits only three passive replacement pairs. Locked, unmatched or conflicting groups stay unchanged. No claim is made about current inventory, cross-market library membership, unit prices, coupons or multiple setups. Verify each candidate before ordering.
 
 Missing electrical data is not a pass. Treat thresholds as review heuristics. Verify datasheets, footprints, clearances, thermal behavior and measurements before manufacturing. The local server does not store uploads. External model clients may transmit context. Keep private projects on authorized offline systems.
 
@@ -126,7 +128,7 @@ Missing electrical data is not a pass. Treat thresholds as review heuristics. Ve
 python3 -m unittest discover -s tests -v
 ```
 
-The standard library suite exercises both success and failure paths, all rules, seven split-export round trips, a real stdio process, the `.eext` bridge contract and every web endpoint. Optional development checks use Node.js with Playwright and a Chromium binary, or the MCP TypeScript SDK v1. Run the browser test while the local server is up. Set `PORT`, `NODE_PATH` or `CHROMIUM_PATH` if your development environment needs them.
+The standard library suite exercises both success and failure paths, all rules, nine split-export round trips, a real stdio process, the `.eext` bridge contract and every web endpoint. Optional development checks use Node.js with Playwright and a Chromium binary, or the MCP TypeScript SDK v1. Run the browser test while the local server is up. Set `PORT`, `NODE_PATH` or `CHROMIUM_PATH` if your development environment needs them.
 
 ```sh
 node tests/browser.cjs reports

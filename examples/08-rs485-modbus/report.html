@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>CircuitGuard-EDA · 08 工业隔离 RS485 Modbus 节点（SS34 防反接 / 5V 收发器 / 三通道隔离）</title>
+<style>body{font:16px/1.65 system-ui;max-width:900px;margin:auto;padding:4%;overflow-wrap:anywhere;color:#163630}h1{border-bottom:4px solid #b17c35}h2{font-size:1.2em}article{border-top:1px solid #9bbcb3;break-inside:avoid;padding:12px 0}article.focused{background:#fff5c7;box-shadow:0 0 0 4px #e0a21a;padding:12px}pre{white-space:pre-wrap;padding:16px;background:#eff6f3;overflow:auto}button{font:inherit;border:1px solid #56877d;border-radius:5px;background:#f7fbf9;color:#163630;padding:6px 10px;margin:3px;cursor:pointer}button:hover,button:focus{background:#dcefe8}.quick-list{display:flex;flex-wrap:wrap;gap:4px}.ref-chip{font-family:ui-monospace,monospace}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #9bbcb3;padding:7px;vertical-align:top;text-align:left}th{background:#eff6f3}.muted{color:#526b66}@media(max-width:600px){body{padding:16px}table{font-size:14px}button{width:100%;text-align:left}}</style>
+<body><h1>CircuitGuard-EDA · 08 工业隔离 RS485 Modbus 节点（SS34 防反接 / 5V 收发器 / 三通道隔离）</h1>
+<p>已提供引脚表 24 / 24 件 · 20 个网络 · 高危 15 · 提醒 0 · 降本 2 · 归并 2</p>
+<p>候选换料费节省 ¥40.00 = 2 项 × ¥20.00 / 项。有效料号种类 5 → 3（减少 40.0%）。</p>
+<p>离线物料目录 150 条，其中 19 条为本快照已核对记录，131 条仅作人工复核候选，不携带虚构料号。</p>
+<p>库别为离线快照，费用按单面单次换料假设，不含物料价差。请核实最新报价、库存及规格。</p>
+<p>仅对已给网络、额定值和坐标进行静态初筛。缺失数据不代表通过，不能替代原厂手册和上电验证。</p>
+<section id="highlight-list"><h2>一键高亮清单</h2><p class="muted">点击条目可定位并高亮本报告中的对应审图卡片。复制按钮只复制位号，不会修改工程。</p><div class="quick-list"><button type="button" class="focus-button" data-target="finding-1">DFM01 · J1</button><button type="button" class="focus-button" data-target="finding-2">DFM01 · D1</button><button type="button" class="focus-button" data-target="finding-3">DFM01 · U1</button><button type="button" class="focus-button" data-target="finding-4">DFM01 · L1</button><button type="button" class="focus-button" data-target="finding-5">DFM01 · C_BOOT</button><button type="button" class="focus-button" data-target="finding-6">DFM01 · R4</button><button type="button" class="focus-button" data-target="finding-7">DFM01 · C3</button><button type="button" class="focus-button" data-target="finding-8">DFM01 · U2</button><button type="button" class="focus-button" data-target="finding-9">DFM01 · U3</button><button type="button" class="focus-button" data-target="finding-10">DFM01 · U4</button><button type="button" class="focus-button" data-target="finding-11">DFM01 · J2</button><button type="button" class="focus-button" data-target="finding-12">DFM01 · D4</button><button type="button" class="focus-button" data-target="finding-13">DFM01 · R1</button><button type="button" class="focus-button" data-target="finding-14">DFM01 · R2</button><button type="button" class="focus-button" data-target="finding-15">DFM01 · R3</button><button type="button" class="focus-button" data-target="finding-16">BOM01 · C1</button><button type="button" class="focus-button" data-target="finding-17">BOM01 · R6</button><button type="button" class="focus-button" data-target="finding-18">BOM02 · R5, R6, R7</button><button type="button" class="focus-button" data-target="finding-19">BOM02 · C1, C2, C4, C5</button><button type="button" id="clear-focus">清除高亮</button></div></section>
+<article id="finding-1" class="finding-card" data-refs="J1"><h2>1. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>J1</b> <button type="button" class="copy-refs" data-refs="J1">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;J1&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-2" class="finding-card" data-refs="D1"><h2>2. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>D1</b> <button type="button" class="copy-refs" data-refs="D1">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;D1&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-3" class="finding-card" data-refs="U1"><h2>3. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>U1</b> <button type="button" class="copy-refs" data-refs="U1">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;U1&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-4" class="finding-card" data-refs="L1"><h2>4. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>L1</b> <button type="button" class="copy-refs" data-refs="L1">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;L1&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-5" class="finding-card" data-refs="C_BOOT"><h2>5. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>C_BOOT</b> <button type="button" class="copy-refs" data-refs="C_BOOT">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;C_BOOT&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-6" class="finding-card" data-refs="R4"><h2>6. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>R4</b> <button type="button" class="copy-refs" data-refs="R4">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R4&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-7" class="finding-card" data-refs="C3"><h2>7. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>C3</b> <button type="button" class="copy-refs" data-refs="C3">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;C3&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-8" class="finding-card" data-refs="U2"><h2>8. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>U2</b> <button type="button" class="copy-refs" data-refs="U2">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;U2&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-9" class="finding-card" data-refs="U3"><h2>9. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>U3</b> <button type="button" class="copy-refs" data-refs="U3">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;U3&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-10" class="finding-card" data-refs="U4"><h2>10. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>U4</b> <button type="button" class="copy-refs" data-refs="U4">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;U4&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-11" class="finding-card" data-refs="J2"><h2>11. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>J2</b> <button type="button" class="copy-refs" data-refs="J2">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;J2&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-12" class="finding-card" data-refs="D4"><h2>12. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>D4</b> <button type="button" class="copy-refs" data-refs="D4">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;D4&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-13" class="finding-card" data-refs="R1"><h2>13. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>R1</b> <button type="button" class="copy-refs" data-refs="R1">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R1&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-14" class="finding-card" data-refs="R2"><h2>14. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>R2</b> <button type="button" class="copy-refs" data-refs="R2">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R2&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-15" class="finding-card" data-refs="R3"><h2>15. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>R3</b> <button type="button" class="copy-refs" data-refs="R3">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R3&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-16" class="finding-card" data-refs="C1"><h2>16. 降本 · BOM01 · 可改用基础库</h2><b>C1</b> <button type="button" class="copy-refs" data-refs="C1">复制位号</button><p>C77055 → C14663 · 10% X7R 50V · 可省 ¥20.00</p><p>核实当期库别、精度、温漂、功率与库存，确认后再替换。</p><pre>{
+  &quot;from&quot;: &quot;C77055&quot;,
+  &quot;to&quot;: &quot;C14663&quot;,
+  &quot;refs&quot;: [
+    &quot;C1&quot;
+  ],
+  &quot;spec&quot;: &quot;10% X7R 50V&quot;,
+  &quot;fee&quot;: 20,
+  &quot;engineering_check&quot;: {
+    &quot;status&quot;: &quot;candidate_requires_engineering_review&quot;,
+    &quot;value_and_package&quot;: &quot;pass: same normalized value and package&quot;,
+    &quot;electrical_margin&quot;: &quot;pass: candidate snapshot rating is not below the source row&quot;,
+    &quot;manufacturing&quot;: &quot;review: verify current basic-library status, pad and placement process&quot;,
+    &quot;safety_boundary&quot;: &quot;do not apply to safety, precision, pulse, thermal or certified circuits without datasheet sign-off&quot;,
+    &quot;evidence&quot;: &quot;verified_snapshot rows in docs/SOURCES.md, current listing and datasheet still take precedence&quot;
+  }
+}</pre></article>
+<article id="finding-17" class="finding-card" data-refs="R6"><h2>17. 降本 · BOM01 · 可改用基础库</h2><b>R6</b> <button type="button" class="copy-refs" data-refs="R6">复制位号</button><p>C98220 → C25804 · 1% 100mW 75V · 可省 ¥20.00</p><p>核实当期库别、精度、温漂、功率与库存，确认后再替换。</p><pre>{
+  &quot;from&quot;: &quot;C98220&quot;,
+  &quot;to&quot;: &quot;C25804&quot;,
+  &quot;refs&quot;: [
+    &quot;R6&quot;
+  ],
+  &quot;spec&quot;: &quot;1% 100mW 75V&quot;,
+  &quot;fee&quot;: 20,
+  &quot;engineering_check&quot;: {
+    &quot;status&quot;: &quot;candidate_requires_engineering_review&quot;,
+    &quot;value_and_package&quot;: &quot;pass: same normalized value and package&quot;,
+    &quot;electrical_margin&quot;: &quot;pass: candidate snapshot rating is not below the source row&quot;,
+    &quot;manufacturing&quot;: &quot;review: verify current basic-library status, pad and placement process&quot;,
+    &quot;safety_boundary&quot;: &quot;do not apply to safety, precision, pulse, thermal or certified circuits without datasheet sign-off&quot;,
+    &quot;evidence&quot;: &quot;verified_snapshot rows in docs/SOURCES.md, current listing and datasheet still take precedence&quot;
+  }
+}</pre></article>
+<article id="finding-18" class="finding-card" data-refs="R5 R6 R7"><h2>18. 归并 · BOM02 · 同值同封装可归并</h2><b>R5 / R6 / R7</b> <button type="button" class="copy-refs" data-refs="R5 R6 R7">复制位号</button><p>同值同封装使用多个料号，仅供复核</p><p>逐项比对精度、耐压、材质、功率及认证，不重复计算换料费。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R5&quot;,
+    &quot;R6&quot;,
+    &quot;R7&quot;
+  ],
+  &quot;action&quot;: &quot;逐项比对精度、耐压、材质、功率及认证，不重复计算换料费。&quot;
+}</pre></article>
+<article id="finding-19" class="finding-card" data-refs="C1 C2 C4 C5"><h2>19. 归并 · BOM02 · 同值同封装可归并</h2><b>C1 / C2 / C4 / C5</b> <button type="button" class="copy-refs" data-refs="C1 C2 C4 C5">复制位号</button><p>同值同封装使用多个料号，仅供复核</p><p>逐项比对精度、耐压、材质、功率及认证，不重复计算换料费。</p><pre>{
+  &quot;review&quot;: [
+    &quot;C1&quot;,
+    &quot;C2&quot;,
+    &quot;C4&quot;,
+    &quot;C5&quot;
+  ],
+  &quot;action&quot;: &quot;逐项比对精度、耐压、材质、功率及认证，不重复计算换料费。&quot;
+}</pre></article>
+<h2>BOM 前后对比</h2><ul><li>C1 C77055 → C14663 · candidate_requires_engineering_review · do not apply to safety, precision, pulse, thermal or certified circuits without datasheet sign-off</li><li>R6 C98220 → C25804 · candidate_requires_engineering_review · do not apply to safety, precision, pulse, thermal or certified circuits without datasheet sign-off</li></ul>
+<h2>立创 SMT 换料避坑对照表</h2><p class="muted">以下内容是离线审图提示。它不会读取实时库存、价格或官方替代关系。</p><table><thead><tr><th>场景</th><th>常见坑</th><th>放行前核对</th></tr></thead><tbody><tr><td>基础库换料</td><td>值、封装、精度、耐压和温漂必须逐项相同</td><td>以当前器件手册和立创物料页复核</td></tr><tr><td>功率与脉冲</td><td>电阻功率、浪涌、脉冲负载和温升不能只看阻值</td><td>对照最坏工况和铜箔散热后再放行</td></tr><tr><td>TVS / ESD</td><td>钳位电压、工作电压、方向和寄生参数会影响接口</td><td>核对接口标准、峰值和布局回路</td></tr><tr><td>隔离与安规</td><td>隔离器、电源模块的爬电距离和认证不能由同封装替代</td><td>按最终板框、污染等级和认证要求复核</td></tr><tr><td>CPL / 贴装</td><td>换料后封装、极性、层别、角度和坐标仍要一致</td><td>重新导入 CPL 并做首件检查</td></tr></tbody></table>
+<script type="text/javascript">(function(){const cards=[...document.querySelectorAll('.finding-card')];document.querySelectorAll('.focus-button').forEach(b=>b.addEventListener('click',()=>{cards.forEach(c=>c.classList.remove('focused'));const t=document.getElementById(b.dataset.target);if(t){t.classList.add('focused');t.scrollIntoView({behavior:'smooth',block:'center'});}}));const clear=document.getElementById('clear-focus');if(clear)clear.addEventListener('click',()=>cards.forEach(c=>c.classList.remove('focused')));document.querySelectorAll('.copy-refs').forEach(b=>b.addEventListener('click',async()=>{const text=b.dataset.refs||'';try{await navigator.clipboard.writeText(text);b.textContent='已复制';}catch(e){b.textContent='请手动复制';}}));})();</script></body></html>

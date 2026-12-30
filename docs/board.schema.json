@@ -227,6 +227,51 @@
           "type": "number",
           "minimum": 0,
           "maximum": 100000000.0
+        },
+        "power_rating_w": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "power_loss_w": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "max_current_a": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "rated_current_a": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "stand_off_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "clearance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "keepout_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "ground_clearance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "isolation_kv": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
         }
       }
     }

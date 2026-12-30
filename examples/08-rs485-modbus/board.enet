@@ -1,0 +1,586 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "pr2_000": {
+      "props": {
+        "Designator": "J1",
+        "Value": "DC-IN-24V",
+        "FootprintName": "TerminalBlock-2P",
+        "Supplier Part": "",
+        "Kind": "dc_input",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "+",
+          "net": "VIN_RAW"
+        },
+        "2": {
+          "name": "-",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_001": {
+      "props": {
+        "Designator": "D1",
+        "Value": "SMBJ33CA",
+        "FootprintName": "SMBJ",
+        "Supplier Part": "",
+        "Kind": "tvs",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "K",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_002": {
+      "props": {
+        "Designator": "D2",
+        "Value": "SS34",
+        "FootprintName": "SMA",
+        "Supplier Part": "C8678",
+        "Kind": "diode",
+        "JLCPCB Part Class": "",
+        "Rated Voltage": "40V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "net": "VIN_RAW"
+        },
+        "2": {
+          "name": "K",
+          "net": "VBUS"
+        }
+      }
+    },
+    "pr2_003": {
+      "props": {
+        "Designator": "U1",
+        "Value": "TPS5430DDAR",
+        "FootprintName": "SOIC-8-EP",
+        "Supplier Part": "",
+        "Kind": "buck",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VIN",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "SW",
+          "net": "SW_5V"
+        },
+        "3": {
+          "name": "OUT",
+          "net": "5V"
+        },
+        "4": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "5": {
+          "name": "FB",
+          "net": "FB5"
+        },
+        "6": {
+          "name": "EN",
+          "net": ""
+        },
+        "7": {
+          "name": "BOOT",
+          "net": "BOOT_5V"
+        }
+      }
+    },
+    "pr2_004": {
+      "props": {
+        "Designator": "L1",
+        "Value": "33uH",
+        "FootprintName": "IND-SMD",
+        "Supplier Part": "",
+        "Kind": "inductor",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "SW_5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "5V"
+        }
+      }
+    },
+    "pr2_005": {
+      "props": {
+        "Designator": "D3",
+        "Value": "SS34",
+        "FootprintName": "SMA",
+        "Supplier Part": "C8678",
+        "Kind": "diode",
+        "JLCPCB Part Class": "",
+        "Rated Voltage": "40V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "K",
+          "net": "SW_5V"
+        },
+        "2": {
+          "name": "A",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_006": {
+      "props": {
+        "Designator": "C_BOOT",
+        "Value": "10nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "",
+        "Kind": "ceramic",
+        "JLCPCB Part Class": "",
+        "Rated Voltage": "50V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "BOOT_5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "SW_5V"
+        }
+      }
+    },
+    "pr2_007": {
+      "props": {
+        "Designator": "R4",
+        "Value": "30.9k",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "FB5"
+        },
+        "2": {
+          "name": "2",
+          "net": "5V"
+        }
+      }
+    },
+    "pr2_008": {
+      "props": {
+        "Designator": "R5",
+        "Value": "10k",
+        "FootprintName": "R0603",
+        "Supplier Part": "C25804",
+        "Kind": "resistor",
+        "JLCPCB Part Class": "basic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "FB5"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_009": {
+      "props": {
+        "Designator": "C1",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C77055",
+        "Kind": "capacitor",
+        "JLCPCB Part Class": "extended",
+        "Rated Voltage": "50V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_010": {
+      "props": {
+        "Designator": "C2",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "capacitor",
+        "JLCPCB Part Class": "basic",
+        "Rated Voltage": "50V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_011": {
+      "props": {
+        "Designator": "C3",
+        "Value": "10uF",
+        "FootprintName": "C0805",
+        "Supplier Part": "",
+        "Kind": "ceramic",
+        "JLCPCB Part Class": "",
+        "Rated Voltage": "16V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_012": {
+      "props": {
+        "Designator": "U2",
+        "Value": "B0505S-1WR3",
+        "FootprintName": "SIP-7",
+        "Supplier Part": "",
+        "Kind": "isolated_power",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VIN",
+          "net": "5V"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "VOUT",
+          "net": "ISO_5V"
+        },
+        "4": {
+          "name": "GND_OUT",
+          "net": "ISO_GND"
+        }
+      }
+    },
+    "pr2_013": {
+      "props": {
+        "Designator": "C4",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "capacitor",
+        "JLCPCB Part Class": "basic",
+        "Rated Voltage": "50V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr2_014": {
+      "props": {
+        "Designator": "C5",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "capacitor",
+        "JLCPCB Part Class": "basic",
+        "Rated Voltage": "50V"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "ISO_5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "ISO_GND"
+        }
+      }
+    },
+    "pr2_015": {
+      "props": {
+        "Designator": "U3",
+        "Value": "MAX485ESA",
+        "FootprintName": "SOIC-8",
+        "Supplier Part": "",
+        "Kind": "interface",
+        "JLCPCB Part Class": "",
+        "supply_v": "5.0"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VCC",
+          "net": "ISO_5V"
+        },
+        "2": {
+          "name": "GND",
+          "net": "ISO_GND"
+        },
+        "3": {
+          "name": "DI",
+          "net": "TXD_ISO"
+        },
+        "4": {
+          "name": "RO",
+          "net": "RXD_ISO"
+        },
+        "5": {
+          "name": "DE",
+          "net": "DE_RE_ISO"
+        },
+        "6": {
+          "name": "RE#",
+          "net": "DE_RE_ISO"
+        },
+        "7": {
+          "name": "A",
+          "net": "RS485_A"
+        },
+        "8": {
+          "name": "B",
+          "net": "RS485_B"
+        }
+      }
+    },
+    "pr2_016": {
+      "props": {
+        "Designator": "U4",
+        "Value": "ISO7731DW",
+        "FootprintName": "SOIC-16W",
+        "Supplier Part": "",
+        "Kind": "isolator",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VCCA",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "GND_A",
+          "net": "GND"
+        },
+        "3": {
+          "name": "VCCB",
+          "net": "ISO_5V"
+        },
+        "4": {
+          "name": "GND_B",
+          "net": "ISO_GND"
+        },
+        "5": {
+          "name": "A1",
+          "net": "TXD"
+        },
+        "6": {
+          "name": "B1",
+          "net": "TXD_ISO"
+        },
+        "7": {
+          "name": "A2",
+          "net": "DE_RE"
+        },
+        "8": {
+          "name": "B2",
+          "net": "DE_RE_ISO"
+        },
+        "9": {
+          "name": "A3",
+          "net": "RXD_ISO"
+        },
+        "10": {
+          "name": "B3",
+          "net": "RXD"
+        }
+      }
+    },
+    "pr2_017": {
+      "props": {
+        "Designator": "J2",
+        "Value": "RS485-TERM-3P",
+        "FootprintName": "TerminalBlock-3P",
+        "Supplier Part": "",
+        "Kind": "connector",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "net": "RS485_A"
+        },
+        "2": {
+          "name": "B",
+          "net": "RS485_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "ISO_GND"
+        }
+      }
+    },
+    "pr2_018": {
+      "props": {
+        "Designator": "D4",
+        "Value": "SM712",
+        "FootprintName": "SOT-23-3",
+        "Supplier Part": "",
+        "Kind": "tvs",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "IO1",
+          "net": "RS485_A"
+        },
+        "2": {
+          "name": "IO2",
+          "net": "RS485_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "ISO_GND"
+        }
+      }
+    },
+    "pr2_019": {
+      "props": {
+        "Designator": "R1",
+        "Value": "680R",
+        "FootprintName": "R0805",
+        "Supplier Part": "",
+        "Kind": "resistor",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "ISO_5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "RS485_A"
+        }
+      }
+    },
+    "pr2_020": {
+      "props": {
+        "Designator": "R2",
+        "Value": "680R",
+        "FootprintName": "R0805",
+        "Supplier Part": "",
+        "Kind": "resistor",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "RS485_B"
+        },
+        "2": {
+          "name": "2",
+          "net": "ISO_GND"
+        }
+      }
+    },
+    "pr2_021": {
+      "props": {
+        "Designator": "R3",
+        "Value": "120R",
+        "FootprintName": "R1206-1/2W",
+        "Supplier Part": "",
+        "Kind": "resistor",
+        "JLCPCB Part Class": ""
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "RS485_A"
+        },
+        "2": {
+          "name": "2",
+          "net": "RS485_B"
+        }
+      }
+    },
+    "pr2_022": {
+      "props": {
+        "Designator": "R6",
+        "Value": "10k",
+        "FootprintName": "R0603",
+        "Supplier Part": "C98220",
+        "Kind": "resistor",
+        "JLCPCB Part Class": "extended"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "RX_ISO"
+        },
+        "2": {
+          "name": "2",
+          "net": "ISO_5V"
+        }
+      }
+    },
+    "pr2_023": {
+      "props": {
+        "Designator": "R7",
+        "Value": "10k",
+        "FootprintName": "R0603",
+        "Supplier Part": "C25804",
+        "Kind": "resistor",
+        "JLCPCB Part Class": "basic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "TX_ISO"
+        },
+        "2": {
+          "name": "2",
+          "net": "ISO_5V"
+        }
+      }
+    }
+  }
+}

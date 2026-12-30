@@ -1,0 +1,217 @@
+{
+  "case": "09-esp32s3-usb-pd",
+  "audit_status": "static fixture with explicit r250 hardware corrections; no bench or desktop EDA claim",
+  "checks": [
+    {
+      "id": "DFM01",
+      "refs": [
+        "J1"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "U1"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "U2"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "L1"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "C1"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "C6"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "C7"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R8"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "U3"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "C8"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "U4"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "Q1"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "Q2"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R3"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R4"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R5"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R6"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "D1"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "C9"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R10"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "DFM01",
+      "refs": [
+        "R11"
+      ],
+      "reason": "LCSC Part # 未填或格式不符",
+      "level": "error"
+    },
+    {
+      "id": "BOM01",
+      "refs": [
+        "C4"
+      ],
+      "reason": "C77055 → C14663 · 10% X7R 50V · 可省 ¥20.00",
+      "level": "saving"
+    },
+    {
+      "id": "BOM01",
+      "refs": [
+        "R1"
+      ],
+      "reason": "C98220 → C25804 · 1% 100mW 75V · 可省 ¥20.00",
+      "level": "saving"
+    },
+    {
+      "id": "BOM02",
+      "refs": [
+        "C2",
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "reason": "同值同封装使用多个料号，仅供复核",
+      "level": "info"
+    },
+    {
+      "id": "BOM02",
+      "refs": [
+        "R9",
+        "R1",
+        "R2"
+      ],
+      "reason": "同值同封装使用多个料号，仅供复核",
+      "level": "info"
+    }
+  ],
+  "counts": {
+    "error": 21,
+    "warning": 0,
+    "saving": 2,
+    "info": 2
+  }
+}

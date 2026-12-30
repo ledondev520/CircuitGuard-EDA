@@ -46,7 +46,7 @@ b.highlight({highlightDesignators: async refs => highlighted=refs}, ['U1','R1'])
         subprocess.run([node, "-e", script], cwd=ROOT, check=True, timeout=5)
 
     def test_case_artifacts(self):
-        for stem in ("06-can-bus", "07-buck-power"):
+        for stem in ("06-can-bus", "07-buck-power", "08-rs485-modbus", "09-esp32s3-usb-pd"):
             folder = ROOT / "examples" / stem
             for name in ("board.enet", "bom.csv", "cpl.csv", "fault_check.json", "expected_review.md"):
                 self.assertTrue((folder / name).is_file(), (stem, name))
@@ -58,7 +58,9 @@ b.highlight({highlightDesignators: async refs => highlighted=refs}, ['U1','R1'])
                 "board": json.loads((folder / "board.json").read_text()),
             }
             board = normalize(payload)
-            self.assertEqual(len(board["components"]), 22 if stem == "06-can-bus" else 14)
+            expected_components = {"06-can-bus": 22, "07-buck-power": 14,
+                                   "08-rs485-modbus": 24, "09-esp32s3-usb-pd": 29}[stem]
+            self.assertEqual(len(board["components"]), expected_components)
             self.assertGreater(audit(payload)["cost"]["saved"], 0)
             expected = audit(example(stem))
             actual = audit(payload)

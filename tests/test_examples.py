@@ -1,4 +1,4 @@
-"""Check that all seven examples retain their semantics through engineering exports."""
+"""Check that all nine examples retain their semantics through engineering exports."""
 import csv
 import io
 import unittest
@@ -53,3 +53,9 @@ class Interoperability(unittest.TestCase):
 
     def test_buck_power(self):
         self.compare("07-buck-power")
+
+    def test_rs485_modbus(self):
+        self.compare("08-rs485-modbus")
+
+    def test_esp32s3_usb_pd(self):
+        self.compare("09-esp32s3-usb-pd")

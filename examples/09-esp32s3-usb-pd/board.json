@@ -1,0 +1,302 @@
+{
+  "title": "09 ESP32-S3 USB-C PD 诱骗与自动下载（串阻 / 交叉耦合 / IPEX 模组）",
+  "rails": {
+    "GND": 0,
+    "VBUS_PD": 9,
+    "SYS_5V": 5,
+    "3V3": 3.3
+  },
+  "engineering": {
+    "pd_input": {
+      "normal_v": 9.0,
+      "controller_max_v": 24.0,
+      "derating_ratio": 0.375,
+      "status": "pass under 24V absolute maximum; confirm negotiated PDO and VBUS transient clamp"
+    },
+    "buck_feedback": {
+      "formula": "Vout=Vref×(1+Rtop/Rbot)",
+      "vref_v": 0.8,
+      "rtop_ohm": 52300,
+      "rbot_ohm": 10000,
+      "calculated_v": 4.984,
+      "target_v": 5.0
+    },
+    "buck_loss": {
+      "formula": "P_loss=Pout×(1/η−1)",
+      "pout_w": 3.25,
+      "efficiency": 0.92,
+      "calculated_w": 0.282609,
+      "thermal_limit_w": 0.5
+    },
+    "ldo_loss": {
+      "formula": "P_loss=(Vin−Vout)×I",
+      "vin_v": 5.0,
+      "vout_v": 3.3,
+      "current_a": 0.18,
+      "calculated_w": 0.306,
+      "thermal_limit_w": 0.4
+    },
+    "usb_pd": {
+      "cc": "CH224K handles CC1/CC2; no blind external Rd",
+      "esd": "USBLC6-2SC6 on connector side before the series resistors",
+      "target_v": 9.0,
+      "cfg1_cfg2": "CFG1_9V and CFG2_9V each have an explicit 100k pulldown to GND",
+      "controller_package": "ESSOP-10",
+      "configuration_status": "9V target declared, verify the final CH224K datasheet profile before release"
+    },
+    "auto_download": {
+      "en_pullup_ohm": 10000,
+      "boot_pullup_ohm": 10000,
+      "transistors": [
+        "Q1",
+        "Q2"
+      ],
+      "base_series_resistors": {
+        "Q1": "R3=10k from DTR to Q1.B",
+        "Q2": "R4=10k from RTS to Q2.B"
+      },
+      "connections": [
+        "Q1.E -> RTS, Q1.B <- R3 <- DTR, Q1.C -> ESP_EN",
+        "Q2.E -> DTR, Q2.B <- R4 <- RTS, Q2.C -> GPIO0"
+      ],
+      "uart": "U5.TXD -> U4.U0RXD (UART_RX); U5.RXD -> U4.U0TXD (UART_TX)",
+      "review": "交叉耦合按官方自动下载拓扑表达，仍需按选定驱动器极性做板级实测。"
+    },
+    "rf_keepout": {
+      "module": "ESP32-S3-WROOM-1U",
+      "interface": "IPEX",
+      "status": "pass: no conflicting single-node PCB antenna RF_CHIP/R7/A1 remains",
+      "review": "确认 IPEX 同轴、匹配网络、屏蔽件和外壳净空，做整机 OTA/EMC 复核"
+    },
+    "reset_delay": {
+      "r1_ohm": 10000,
+      "c1_uF": 1.0,
+      "tau_ms": 10.0,
+      "minimum_c1_uF": 1.0,
+      "minimum_tau_ms": 5.0,
+      "formula": "τ=R1×C1=10kΩ×1µF=10ms",
+      "status": "pass"
+    }
+  },
+  "has_cpl": true,
+  "cpl_refs": [
+    "J1",
+    "U1",
+    "U2",
+    "L1",
+    "C1",
+    "C2",
+    "C3",
+    "C6",
+    "C7",
+    "R8",
+    "R9",
+    "U3",
+    "C4",
+    "C5",
+    "C8",
+    "U4",
+    "U5",
+    "Q1",
+    "Q2",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "D1",
+    "C9",
+    "R10",
+    "R11"
+  ],
+  "cpl_orphans": [],
+  "components": [
+    {
+      "ref": "J1",
+      "kind": "usbc",
+      "role": "pd_sink"
+    },
+    {
+      "ref": "U1",
+      "kind": "pd",
+      "max_v": 24,
+      "recommended_max_v": 20,
+      "pd_target_v": 9.0,
+      "cfg_profile": "9V",
+      "cfg_configuration": "CFG1 and CFG2 each have explicit 100k pulldown to GND",
+      "verified_footprint": true
+    },
+    {
+      "ref": "U2",
+      "kind": "buck",
+      "nominal_v": 5,
+      "max_v": 17,
+      "absolute_max_v": 20,
+      "eta": 0.92,
+      "vref_v": 0.8,
+      "feedback_high_ohm": 52300,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.65,
+      "thermal_limit_w": 0.5,
+      "internal_enable_pullup": true,
+      "pad": "WSON-8",
+      "expected_pad": "WSON-8",
+      "verified_footprint": true
+    },
+    {
+      "ref": "L1",
+      "kind": "inductor",
+      "rated_current_a": 1.5
+    },
+    {
+      "ref": "C1",
+      "kind": "ceramic",
+      "rated_v": 16
+    },
+    {
+      "ref": "C2",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C3",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C6",
+      "kind": "ceramic",
+      "rated_v": 25
+    },
+    {
+      "ref": "C7",
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "R8",
+      "kind": "resistor"
+    },
+    {
+      "ref": "R9",
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "U3",
+      "kind": "ldo",
+      "max_v": 6.5,
+      "dropout": 0.25,
+      "current_a": 0.18,
+      "thermal_limit_w": 0.4,
+      "enable_source": "SYS_5V",
+      "startup_deadlock": false,
+      "enable_note": "EN is tied to SYS_5V and is never self-biased from 3V3 output"
+    },
+    {
+      "ref": "C4",
+      "kind": "capacitor",
+      "library": "extended",
+      "rated_v": 16
+    },
+    {
+      "ref": "C5",
+      "kind": "capacitor",
+      "library": "basic",
+      "rated_v": 16
+    },
+    {
+      "ref": "C8",
+      "kind": "ceramic",
+      "rated_v": 10
+    },
+    {
+      "ref": "U4",
+      "kind": "mcu",
+      "io_max": 3.6,
+      "antenna_variant": "external_IPEX",
+      "uart_cross_connected": true,
+      "rf_note": "外置天线版本，使用 IPEX 接口；移除冲突的单节点 PCB 天线 RF_CHIP/R7/A1"
+    },
+    {
+      "ref": "U5",
+      "kind": "usb_uart"
+    },
+    {
+      "ref": "Q1",
+      "kind": "transistor",
+      "max_current_a": 0.2,
+      "cross_coupled": true,
+      "base_series_resistor": "R3",
+      "emitter_source": "RTS"
+    },
+    {
+      "ref": "Q2",
+      "kind": "transistor",
+      "max_current_a": 0.2,
+      "cross_coupled": true,
+      "base_series_resistor": "R4",
+      "emitter_source": "DTR"
+    },
+    {
+      "ref": "R1",
+      "kind": "resistor",
+      "library": "extended",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R2",
+      "kind": "resistor",
+      "library": "basic",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R3",
+      "kind": "resistor",
+      "library": "",
+      "power_rating_w": 0.1,
+      "series_role": "Q1 base current limit"
+    },
+    {
+      "ref": "R4",
+      "kind": "resistor",
+      "library": "",
+      "power_rating_w": 0.1,
+      "series_role": "Q2 base current limit"
+    },
+    {
+      "ref": "R5",
+      "kind": "resistor",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "R6",
+      "kind": "resistor",
+      "power_rating_w": 0.1
+    },
+    {
+      "ref": "D1",
+      "kind": "tvs",
+      "stand_off_v": 5.5
+    },
+    {
+      "ref": "C9",
+      "kind": "capacitor",
+      "library": "",
+      "rated_v": 25
+    },
+    {
+      "ref": "R10",
+      "kind": "resistor",
+      "series_role": "CH224K CFG1 pulldown"
+    },
+    {
+      "ref": "R11",
+      "kind": "resistor",
+      "series_role": "CH224K CFG2 pulldown"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Designator,Comment,Footprint,LCSC Part #,Quantity,Kind,Library,Rated Voltage
+J1,DC-IN-24V,TerminalBlock-2P,,1,dc_input,,
+D1,SMBJ33CA,SMBJ,,1,tvs,,
+D2,SS34,SMA,C8678,1,diode,,40V
+U1,TPS5430DDAR,SOIC-8-EP,,1,buck,,
+L1,33uH,IND-SMD,,1,inductor,,
+D3,SS34,SMA,C8678,1,diode,,40V
+C_BOOT,10nF,C0603,,1,ceramic,,50V
+R4,30.9k,R0603,,1,resistor,,
+R5,10k,R0603,C25804,1,resistor,basic,
+C1,100nF,C0603,C77055,1,capacitor,extended,50V
+C2,100nF,C0603,C14663,1,capacitor,basic,50V
+C3,10uF,C0805,,1,ceramic,,16V
+U2,B0505S-1WR3,SIP-7,,1,isolated_power,,
+C4,100nF,C0603,C14663,1,capacitor,basic,50V
+C5,100nF,C0603,C14663,1,capacitor,basic,50V
+U3,MAX485ESA,SOIC-8,,1,interface,,
+U4,ISO7731DW,SOIC-16W,,1,isolator,,
+J2,RS485-TERM-3P,TerminalBlock-3P,,1,connector,,
+D4,SM712,SOT-23-3,,1,tvs,,
+R1,680R,R0805,,1,resistor,,
+R2,680R,R0805,,1,resistor,,
+R3,120R,R1206-1/2W,,1,resistor,,
+R6,10k,R0603,C98220,1,resistor,extended,
+R7,10k,R0603,C25804,1,resistor,basic,
