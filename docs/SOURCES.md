@@ -33,6 +33,9 @@ Other catalog records for identification only, no automatic IC or diode substitu
 - [TI Type-C CC controller selection](https://www.ti.com/lit/an/sdaa284/sdaa284.pdf) · [NXP I²C UM10204](https://www.nxp.com/docs/en/user-guide/UM10204.pdf) · [ST AN2867 crystal load](https://www.st.com/content/ccc/resource/technical/document/application_note/c6/eb/5e/11/e3/69/43/eb/CD00221665.pdf/files/CD00221665.pdf/jcr%3Acontent/translations/en.CD00221665.pdf)
 - [ESP32-S3](https://jlcpcb.com/partdetail/3198296-ESP32_S3_WROOM_1N8/C2913198) · [Type-C socket](https://jlcpcb.com/partdetail/C2765186) · [STM32](https://jlcpcb.com/partdetail/C8734) · [DRV8833](https://jlcpcb.com/partdetail/TexasInstruments-DRV8833PWPR/C50506)
 - [RP2040](https://jlcpcb.com/partdetail/RaspberryPi-Raspberry_PiRP2040/C2040) · [BME280](https://jlcpcb.com/partdetail/C92489) · [CH224K](https://jlcpcb.com/partdetail/CH224K/C970725) · [MAX3485ESA](https://jlcpcb.com/partdetail/TECHPUBLIC-MAX3485ESA/C7603385)
+- [ST USBLC6-2SC6 datasheet](https://www.st.com/resource/en/datasheet/usblc6-2sc6y.pdf) · `V_RM = 5.25 V`, `V_CL = 12 V @ 1 A` and `17 V @ 5 A` under IEC 8/20 µs conditions. The PR3 fixture records these values and leaves its LCSC field blank because no verified local listing is part of this snapshot.
+- [Semtech SM712](https://www.semtech.com/products/circuit-protection/esd-protection/sm712) · asymmetric RS-485 working window `-7/+12 V`; the fixture records the corresponding `-12/+19 V` clamp window and keeps the LCSC field blank pending a verified listing.
+- [TI TPS54360 datasheet](https://www.ti.com/lit/ds/symlink/tps54360.pdf) · 4.5–60 V operating input, 65 V absolute maximum and 0.8 V feedback reference. The 24 V thermal fixture uses 52.3 kΩ / 10 kΩ for about 4.98 V, pairs it with a 60 V downstream contract and a 63 V input capacitor, with unverified procurement fields left blank.
 
 ### PR1 工业电源与隔离拓扑
 

@@ -1,0 +1,223 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "pr3_0": {
+      "props": {
+        "Designator": "J1",
+        "Value": "USB-C-16P",
+        "FootprintName": "USB-C-16",
+        "Supplier Part": "C2765186",
+        "Kind": "usbc"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VBUS",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "CC1",
+          "net": "CC1"
+        },
+        "4": {
+          "name": "CC2",
+          "net": "CC2"
+        },
+        "5": {
+          "name": "D+",
+          "net": "USB_DP_CONN"
+        },
+        "6": {
+          "name": "D-",
+          "net": "USB_DM_CONN"
+        }
+      }
+    },
+    "pr3_1": {
+      "props": {
+        "Designator": "U1",
+        "Value": "USB2-MCU",
+        "FootprintName": "QFN-32",
+        "Supplier Part": "",
+        "Kind": "mcu"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VDD",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "USB_DP",
+          "net": "USB_DP_MCU"
+        },
+        "4": {
+          "name": "USB_DM",
+          "net": "USB_DM_MCU"
+        }
+      }
+    },
+    "pr3_2": {
+      "props": {
+        "Designator": "R1",
+        "Value": "5.1k",
+        "FootprintName": "R0603",
+        "Supplier Part": "C23186",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "CC1"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_3": {
+      "props": {
+        "Designator": "R2",
+        "Value": "5.1k",
+        "FootprintName": "R0603",
+        "Supplier Part": "C23186",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "CC2"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_4": {
+      "props": {
+        "Designator": "R3",
+        "Value": "22R",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "USB_DP_CONN"
+        },
+        "2": {
+          "name": "2",
+          "net": "USB_DP_MCU"
+        }
+      }
+    },
+    "pr3_5": {
+      "props": {
+        "Designator": "R4",
+        "Value": "22R",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "USB_DM_CONN"
+        },
+        "2": {
+          "name": "2",
+          "net": "USB_DM_MCU"
+        }
+      }
+    },
+    "pr3_6": {
+      "props": {
+        "Designator": "D1",
+        "Value": "USBLC6-2SC6",
+        "FootprintName": "SOT-23-6",
+        "Supplier Part": "",
+        "Kind": "tvs"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "IO1",
+          "net": "USB_DP_CONN"
+        },
+        "2": {
+          "name": "IO2",
+          "net": "USB_DM_CONN"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_7": {
+      "props": {
+        "Designator": "D2",
+        "Value": "SMBJ5.0A",
+        "FootprintName": "SMBJ",
+        "Supplier Part": "",
+        "Kind": "tvs"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "K",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "A",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_8": {
+      "props": {
+        "Designator": "C1",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "ceramic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_9": {
+      "props": {
+        "Designator": "C2",
+        "Value": "10uF",
+        "FootprintName": "C0805",
+        "Supplier Part": "",
+        "Kind": "ceramic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    }
+  }
+}

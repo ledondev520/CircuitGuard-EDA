@@ -1,0 +1,243 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "pr3_0": {
+      "props": {
+        "Designator": "J1",
+        "Value": "RS485-TERM-3P",
+        "FootprintName": "TerminalBlock-3P",
+        "Supplier Part": "",
+        "Kind": "connector"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "A",
+          "net": "RS485_A"
+        },
+        "2": {
+          "name": "B",
+          "net": "RS485_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_1": {
+      "props": {
+        "Designator": "U1",
+        "Value": "MAX3485ESA",
+        "FootprintName": "SOIC-8",
+        "Supplier Part": "C7603385",
+        "Kind": "interface"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VCC",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "A",
+          "net": "RS485_A"
+        },
+        "4": {
+          "name": "B",
+          "net": "RS485_B"
+        },
+        "5": {
+          "name": "DI",
+          "net": "UART_TX_DRV"
+        },
+        "6": {
+          "name": "RO",
+          "net": "UART_RX"
+        },
+        "7": {
+          "name": "DE",
+          "net": "DE"
+        },
+        "8": {
+          "name": "RE",
+          "net": "RE"
+        }
+      }
+    },
+    "pr3_2": {
+      "props": {
+        "Designator": "U2",
+        "Value": "MCU-RS485",
+        "FootprintName": "QFN-32",
+        "Supplier Part": "",
+        "Kind": "mcu"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VDD",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "UART_TX",
+          "net": "UART_TX"
+        },
+        "4": {
+          "name": "UART_RX",
+          "net": "UART_RX"
+        },
+        "5": {
+          "name": "DE",
+          "net": "DE"
+        },
+        "6": {
+          "name": "RE",
+          "net": "RE"
+        }
+      }
+    },
+    "pr3_3": {
+      "props": {
+        "Designator": "R1",
+        "Value": "680R",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "RS485_A"
+        },
+        "2": {
+          "name": "2",
+          "net": "VCC5"
+        }
+      }
+    },
+    "pr3_4": {
+      "props": {
+        "Designator": "R2",
+        "Value": "680R",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "RS485_B"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_5": {
+      "props": {
+        "Designator": "R3",
+        "Value": "120R",
+        "FootprintName": "R1206",
+        "Supplier Part": "",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "RS485_A"
+        },
+        "2": {
+          "name": "2",
+          "net": "RS485_B"
+        }
+      }
+    },
+    "pr3_6": {
+      "props": {
+        "Designator": "R4",
+        "Value": "33R",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "UART_TX"
+        },
+        "2": {
+          "name": "2",
+          "net": "UART_TX_DRV"
+        }
+      }
+    },
+    "pr3_7": {
+      "props": {
+        "Designator": "D1",
+        "Value": "SM712",
+        "FootprintName": "SOT-23-3",
+        "Supplier Part": "",
+        "Kind": "tvs"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "IO1",
+          "net": "RS485_A"
+        },
+        "2": {
+          "name": "IO2",
+          "net": "RS485_B"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_8": {
+      "props": {
+        "Designator": "C1",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "ceramic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "VCC5"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_9": {
+      "props": {
+        "Designator": "C2",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "ceramic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    }
+  }
+}

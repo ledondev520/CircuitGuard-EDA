@@ -51,7 +51,7 @@ fs.mkdirSync(out,{recursive:true});
       await page.locator("#fit").click();
       await check("savings",prefix==="desktop");
       await page.locator("#rules").click();
-      assert.equal(await page.locator("#registry>div").count(),31);
+      assert.equal(await page.locator("#registry>div").count(),42);
       await check("rules");
       await page.keyboard.press("Escape");
       for (const fmt of ["md","csv","html"]) {

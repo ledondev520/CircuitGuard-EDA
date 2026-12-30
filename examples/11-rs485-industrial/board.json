@@ -1,0 +1,121 @@
+{
+  "title": "11 工业 RS485 Modbus 偏置、终端与边沿预算",
+  "rails": {
+    "GND": 0,
+    "VCC5": 5,
+    "3V3": 3.3
+  },
+  "differential_pairs": [
+    {
+      "name": "RS485 A/B",
+      "kind": "rs485",
+      "p_net": "RS485_A",
+      "n_net": "RS485_B",
+      "target_ohm": 120,
+      "tolerance_pct": 10,
+      "measured_ohm": 117,
+      "return_path": "GND",
+      "return_distance_mm": 2.0,
+      "max_return_distance_mm": 4
+    }
+  ],
+  "esd_contracts": [
+    {
+      "name": "RS485",
+      "connector_ref": "J1",
+      "protector_ref": "D1",
+      "protected_nets": [
+        "RS485_A",
+        "RS485_B"
+      ],
+      "normal_v": 5.0,
+      "downstream_abs_max_v": 24.0,
+      "distance_mm": 3.0,
+      "max_distance_mm": 8
+    }
+  ],
+  "bus_contracts": [
+    {
+      "name": "RS485 idle bias",
+      "kind": "rs485",
+      "a_net": "RS485_A",
+      "b_net": "RS485_B",
+      "vcc_v": 5,
+      "bias_high_ref": "R1",
+      "bias_low_ref": "R2",
+      "termination_ref": "R3",
+      "max_bias_current_ma": 10,
+      "min_idle_diff_v": 0.2,
+      "rating_w": 0.125
+    },
+    {
+      "name": "MCU UART TX",
+      "kind": "uart",
+      "net": "UART_TX",
+      "series_ref": "R4",
+      "cap_pf": 50,
+      "max_rise_time_ns": 100
+    }
+  ],
+  "bom_contract": {
+    "fee_basis": "single-side SMT setup snapshot",
+    "catalog": "offline_verified_rows"
+  },
+  "components": [
+    {
+      "ref": "J1",
+      "kind": "connector"
+    },
+    {
+      "ref": "U1",
+      "kind": "interface"
+    },
+    {
+      "ref": "U2",
+      "kind": "mcu",
+      "io_max": 3.6
+    },
+    {
+      "ref": "R1",
+      "kind": "resistor",
+      "power_rating_w": 0.125
+    },
+    {
+      "ref": "R2",
+      "kind": "resistor",
+      "power_rating_w": 0.125
+    },
+    {
+      "ref": "R3",
+      "kind": "resistor",
+      "power_rating_w": 0.5
+    },
+    {
+      "ref": "R4",
+      "kind": "resistor"
+    },
+    {
+      "ref": "D1",
+      "kind": "tvs",
+      "vrwm_neg_v": -7.0,
+      "vrwm_pos_v": 12.0,
+      "vc_neg_v": -12.0,
+      "vc_pos_v": 19.0,
+      "vrwm_v": 12.0,
+      "vc_v": 19.0,
+      "datasheet_note": "Semtech SM712 asymmetric window: working -7/+12 V, clamp -12/+19 V"
+    },
+    {
+      "ref": "C1",
+      "kind": "ceramic",
+      "library": "basic",
+      "rated_v": 16
+    },
+    {
+      "ref": "C2",
+      "kind": "ceramic",
+      "library": "basic",
+      "rated_v": 16
+    }
+  ]
+}

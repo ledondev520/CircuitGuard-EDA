@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>CircuitGuard-EDA · 11 工业 RS485 Modbus 偏置、终端与边沿预算</title>
+<style>body{font:16px/1.65 system-ui;max-width:900px;margin:auto;padding:4%;overflow-wrap:anywhere;color:#163630}h1{border-bottom:4px solid #b17c35}h2{font-size:1.2em}article{border-top:1px solid #9bbcb3;break-inside:avoid;padding:12px 0}article.focused{background:#fff5c7;box-shadow:0 0 0 4px #e0a21a;padding:12px}pre{white-space:pre-wrap;padding:16px;background:#eff6f3;overflow:auto}button{font:inherit;border:1px solid #56877d;border-radius:5px;background:#f7fbf9;color:#163630;padding:6px 10px;margin:3px;cursor:pointer}button:hover,button:focus{background:#dcefe8}.quick-list,.severity-filter{display:flex;flex-wrap:wrap;gap:4px}.ref-chip{font-family:ui-monospace,monospace}.severity-filter{margin:8px 0 4px}.severity-filter button{font-size:.9em}.finding-card[hidden],.focus-button[hidden]{display:none}.calculation{border:1px solid #9bbcb3;padding:6px 10px;margin:8px 0}.calculation summary{cursor:pointer;font-weight:600}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #9bbcb3;padding:7px;vertical-align:top;text-align:left}th{background:#eff6f3}.muted{color:#526b66}@media(max-width:600px){body{padding:16px}table{font-size:14px}button{width:100%;text-align:left}}</style>
+<body><h1>CircuitGuard-EDA · 11 工业 RS485 Modbus 偏置、终端与边沿预算</h1>
+<p>已提供引脚表 10 / 10 件 · 10 个网络 · 高危 8 · 提醒 0 · 降本 0 · 归并 0</p>
+<p>候选换料费节省 ¥0.00 = 0 项 × ¥20.00 / 项。有效料号种类 2 → 2（减少 0.0%）。</p>
+<p>离线物料目录 150 条，其中 19 条为本快照已核对记录，131 条仅作人工复核候选，不携带虚构料号。</p>
+<p>库别为离线快照，费用按单面单次换料假设，不含物料价差。请核实最新报价、库存及规格。</p>
+<p>仅对已给网络、额定值和坐标进行静态初筛。缺失数据不代表通过，不能替代原厂手册和上电验证。</p>
+<section id="highlight-list"><h2>一键高亮清单</h2><p class="muted">点击条目可定位并高亮本报告中的对应审图卡片。复制按钮只复制位号，不会修改工程。</p><div class="severity-filter" role="group" aria-label="严重级别筛选"><button type="button" data-level="all">全部</button><button type="button" data-level="error">高危</button><button type="button" data-level="warning">提醒</button><button type="button" data-level="saving">降本</button><button type="button" data-level="info">归并</button></div><div class="quick-list"><button type="button" class="focus-button" data-level="error" data-target="finding-1">BUS05 · R3, R1, R2</button><button type="button" class="focus-button" data-level="error" data-target="finding-2">DFM01 · J1</button><button type="button" class="focus-button" data-level="error" data-target="finding-3">DFM01 · U2</button><button type="button" class="focus-button" data-level="error" data-target="finding-4">DFM01 · R1</button><button type="button" class="focus-button" data-level="error" data-target="finding-5">DFM01 · R2</button><button type="button" class="focus-button" data-level="error" data-target="finding-6">DFM01 · R3</button><button type="button" class="focus-button" data-level="error" data-target="finding-7">DFM01 · R4</button><button type="button" class="focus-button" data-level="error" data-target="finding-8">DFM01 · D1</button><button type="button" id="clear-focus">清除高亮</button></div></section>
+<article id="finding-1" class="finding-card" data-level="error" data-refs="R3 R1 R2"><h2>1. 高危 · BUS05 · RS485 偏置或终端裕量不足</h2><b>R3 / R1 / R2 · RS485_A</b> <button type="button" class="copy-refs" data-refs="R3 R1 R2">复制位号</button><p>I=0.909 mA（上限 10），V_AB=0.109 V（下限 0.2），P_high=0.0039 W，P_term=0.0001 W，P_low=0.0006 W（额定 0.125 W）</p><p>按 I = V/(Rhigh+Rterm+Rlow)、V_AB = I×Rterm 复算，核对空闲差分电压和电阻功耗。</p><details class="calculation"><summary>展开电气计算公式</summary><pre>{
+  &quot;formula&quot;: &quot;I=V/(Rhigh+Rterm+Rlow); V_AB=I×Rterm; P=I²R&quot;,
+  &quot;vcc_v&quot;: 5,
+  &quot;bias_high_ohm&quot;: 4700.0,
+  &quot;termination_ohm&quot;: 120.0,
+  &quot;bias_low_ohm&quot;: 680.0,
+  &quot;valid&quot;: true,
+  &quot;total_ohm&quot;: 5500.0,
+  &quot;current_a&quot;: 0.0009090909090909091,
+  &quot;current_ma&quot;: 0.9090909090909091,
+  &quot;idle_diff_v&quot;: 0.10909090909090909,
+  &quot;bias_power_w&quot;: 0.0038842975206611566,
+  &quot;termination_power_w&quot;: 9.917355371900826e-05,
+  &quot;low_bias_power_w&quot;: 0.0005619834710743802,
+  &quot;max_bias_current_ma&quot;: 10,
+  &quot;min_idle_diff_v&quot;: 0.2,
+  &quot;rating_w&quot;: 0.125
+}</pre></details><pre>{
+  &quot;current_ma&quot;: 0.9090909090909091,
+  &quot;idle_diff_v&quot;: 0.10909090909090909,
+  &quot;bias_power_w&quot;: 0.0038842975206611566,
+  &quot;termination_power_w&quot;: 9.917355371900826e-05,
+  &quot;low_bias_power_w&quot;: 0.0005619834710743802
+}</pre></article>
+<article id="finding-2" class="finding-card" data-level="error" data-refs="J1"><h2>2. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>J1</b> <button type="button" class="copy-refs" data-refs="J1">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;J1&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-3" class="finding-card" data-level="error" data-refs="U2"><h2>3. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>U2</b> <button type="button" class="copy-refs" data-refs="U2">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;U2&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-4" class="finding-card" data-level="error" data-refs="R1"><h2>4. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>R1</b> <button type="button" class="copy-refs" data-refs="R1">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R1&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-5" class="finding-card" data-level="error" data-refs="R2"><h2>5. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>R2</b> <button type="button" class="copy-refs" data-refs="R2">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R2&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-6" class="finding-card" data-level="error" data-refs="R3"><h2>6. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>R3</b> <button type="button" class="copy-refs" data-refs="R3">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R3&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-7" class="finding-card" data-level="error" data-refs="R4"><h2>7. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>R4</b> <button type="button" class="copy-refs" data-refs="R4">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;R4&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<article id="finding-8" class="finding-card" data-level="error" data-refs="D1"><h2>8. 高危 · DFM01 · 缺失或无效的立创料号</h2><b>D1</b> <button type="button" class="copy-refs" data-refs="D1">复制位号</button><p>LCSC Part # 未填或格式不符</p><p>补齐真实 C 编号，核对采购与贴装方式。</p><pre>{
+  &quot;review&quot;: [
+    &quot;D1&quot;
+  ],
+  &quot;action&quot;: &quot;补齐真实 C 编号，核对采购与贴装方式。&quot;
+}</pre></article>
+<section id="bom-suggestions"><h2>BOM 前后对比与优化建议</h2><p class="muted">候选替换沿用离线目录边界，必须人工核对当期库别、封装、额定值、库存和工艺。</p><ul></ul></section>
+<h2>立创 SMT 换料避坑对照表</h2><p class="muted">以下内容是离线审图提示。它不会读取实时库存、价格或官方替代关系。</p><table><thead><tr><th>场景</th><th>常见坑</th><th>放行前核对</th></tr></thead><tbody><tr><td>基础库换料</td><td>值、封装、精度、耐压和温漂必须逐项相同</td><td>以当前器件手册和立创物料页复核</td></tr><tr><td>功率与脉冲</td><td>电阻功率、浪涌、脉冲负载和温升不能只看阻值</td><td>对照最坏工况和铜箔散热后再放行</td></tr><tr><td>TVS / ESD</td><td>钳位电压、工作电压、方向和寄生参数会影响接口</td><td>核对接口标准、峰值和布局回路</td></tr><tr><td>隔离与安规</td><td>隔离器、电源模块的爬电距离和认证不能由同封装替代</td><td>按最终板框、污染等级和认证要求复核</td></tr><tr><td>CPL / 贴装</td><td>换料后封装、极性、层别、角度和坐标仍要一致</td><td>重新导入 CPL 并做首件检查</td></tr></tbody></table>
+<script type="text/javascript">(function(){const buttons=[...document.querySelectorAll('.focus-button')];const cards=[...document.querySelectorAll('.finding-card')];document.querySelectorAll('.severity-filter button').forEach(b=>b.addEventListener('click',()=>{const level=b.dataset.level;buttons.forEach(x=>x.hidden=level!=='all'&&x.dataset.level!==level);cards.forEach(x=>x.hidden=level!=='all'&&x.dataset.level!==level);}));buttons.forEach(b=>b.addEventListener('click',()=>{cards.forEach(c=>c.classList.remove('focused'));const t=document.getElementById(b.dataset.target);if(t){t.classList.add('focused');t.scrollIntoView({behavior:'smooth',block:'center'});}}));const clear=document.getElementById('clear-focus');if(clear)clear.addEventListener('click',()=>cards.forEach(c=>c.classList.remove('focused')));document.querySelectorAll('.copy-refs').forEach(b=>b.addEventListener('click',async()=>{const text=b.dataset.refs||'';try{await navigator.clipboard.writeText(text);b.textContent='已复制';}catch(e){b.textContent='请手动复制';}}));})();</script></body></html>

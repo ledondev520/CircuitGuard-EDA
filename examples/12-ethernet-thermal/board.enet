@@ -1,0 +1,327 @@
+{
+  "version": "2.0.0",
+  "components": {
+    "pr3_0": {
+      "props": {
+        "Designator": "J1",
+        "Value": "DC-IN-24V",
+        "FootprintName": "TerminalBlock-2P",
+        "Supplier Part": "",
+        "Kind": "dc_input"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "+",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "-",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_1": {
+      "props": {
+        "Designator": "J2",
+        "Value": "RJ45-MAGJACK",
+        "FootprintName": "RJ45-TH",
+        "Supplier Part": "",
+        "Kind": "connector"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "TXP",
+          "net": "ETH_TXP"
+        },
+        "2": {
+          "name": "TXN",
+          "net": "ETH_TXN"
+        },
+        "3": {
+          "name": "RXP",
+          "net": "ETH_RXP"
+        },
+        "4": {
+          "name": "RXN",
+          "net": "ETH_RXN"
+        },
+        "5": {
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_2": {
+      "props": {
+        "Designator": "U1",
+        "Value": "TPS54360",
+        "FootprintName": "SOIC-8-EP",
+        "Supplier Part": "",
+        "Kind": "buck"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VIN",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "OUT",
+          "net": "5V"
+        },
+        "3": {
+          "name": "SW",
+          "net": "SW5"
+        },
+        "4": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "5": {
+          "name": "FB",
+          "net": "FB5"
+        }
+      }
+    },
+    "pr3_3": {
+      "props": {
+        "Designator": "U2",
+        "Value": "AMS1117-3.3",
+        "FootprintName": "SOT-223",
+        "Supplier Part": "C6186",
+        "Kind": "ldo"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "IN",
+          "net": "5V"
+        },
+        "2": {
+          "name": "OUT",
+          "net": "3V3"
+        },
+        "3": {
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_4": {
+      "props": {
+        "Designator": "U3",
+        "Value": "LAN8720A",
+        "FootprintName": "QFN-24",
+        "Supplier Part": "",
+        "Kind": "interface"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "VDD",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "3": {
+          "name": "TXP",
+          "net": "ETH_TXP"
+        },
+        "4": {
+          "name": "TXN",
+          "net": "ETH_TXN"
+        },
+        "5": {
+          "name": "RXP",
+          "net": "ETH_RXP"
+        },
+        "6": {
+          "name": "RXN",
+          "net": "ETH_RXN"
+        }
+      }
+    },
+    "pr3_5": {
+      "props": {
+        "Designator": "D1",
+        "Value": "SMBJ33CA",
+        "FootprintName": "SMBJ",
+        "Supplier Part": "",
+        "Kind": "tvs"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "K",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "A",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_6": {
+      "props": {
+        "Designator": "D2",
+        "Value": "ESD9M5",
+        "FootprintName": "SOT-23-6",
+        "Supplier Part": "",
+        "Kind": "tvs"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "IO1",
+          "net": "ETH_TXP"
+        },
+        "2": {
+          "name": "IO2",
+          "net": "ETH_TXN"
+        },
+        "3": {
+          "name": "IO3",
+          "net": "ETH_RXP"
+        },
+        "4": {
+          "name": "IO4",
+          "net": "ETH_RXN"
+        },
+        "5": {
+          "name": "GND",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_7": {
+      "props": {
+        "Designator": "L1",
+        "Value": "33uH",
+        "FootprintName": "IND-SMD",
+        "Supplier Part": "",
+        "Kind": "inductor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "SW5"
+        },
+        "2": {
+          "name": "2",
+          "net": "5V"
+        }
+      }
+    },
+    "pr3_8": {
+      "props": {
+        "Designator": "R1",
+        "Value": "52.3k",
+        "FootprintName": "R0603",
+        "Supplier Part": "",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "FB5"
+        },
+        "2": {
+          "name": "2",
+          "net": "5V"
+        }
+      }
+    },
+    "pr3_9": {
+      "props": {
+        "Designator": "R2",
+        "Value": "10k",
+        "FootprintName": "R0603",
+        "Supplier Part": "C25804",
+        "Kind": "resistor"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "FB5"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_10": {
+      "props": {
+        "Designator": "C1",
+        "Value": "100nF",
+        "FootprintName": "C0805",
+        "Supplier Part": "",
+        "Kind": "ceramic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "VBUS"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_11": {
+      "props": {
+        "Designator": "C2",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "ceramic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "5V"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_12": {
+      "props": {
+        "Designator": "C3",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "ceramic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    },
+    "pr3_13": {
+      "props": {
+        "Designator": "C4",
+        "Value": "100nF",
+        "FootprintName": "C0603",
+        "Supplier Part": "C14663",
+        "Kind": "ceramic"
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      }
+    }
+  }
+}

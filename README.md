@@ -2,9 +2,11 @@
 
 **#嘉立创EDA AI生态热身赛** · 工具生态 / Agent MCP & Skill · MIT · Python 3.10+
 
+PR3 在 PR2b 基础上加入 USB-C VBUS TVS 电压窗口、高速差分阻抗/回流、ESD 钳位、I²C/UART/RS485 时序和偏置、LDO/Buck 结温公式，并配有三个工业级离线夹具和可展开公式的报告页。完整中文/英文说明见 [`PR3_CHANGELOG.md`](PR3_CHANGELOG.md)。
+
 [English](#english) · [输入格式](docs/SCHEMA.md) · [器件与费用依据](docs/SOURCES.md) · [三分钟分镜](DEMO_SCRIPT.md) · [Agent Skill](skills/circuitguard-eda/SKILL.md)
 
-板子一面能取电、翻面却不行，先查两路 CC。I²C 能扫描到设备，仍要核对上拉电压。CircuitGuard 从嘉立创 EDA 专业版导出数据追到位号、引脚和网络，用同一套 31 条规则给出证据、修复建议、候选换料清单和 BOM 前后校核。Web、命令行、MCP 与 `.eext` 桥接均在本机运行，无运行时第三方依赖，无需模型、API 密钥或网络。
+板子一面能取电、翻面却不行，先查两路 CC。I²C 能扫描到设备，仍要核对上拉电压。CircuitGuard 从嘉立创 EDA 专业版导出数据追到位号、引脚和网络，用同一套 42 条规则给出证据、修复建议、候选换料清单和 BOM 前后校核。Web、命令行、MCP 与 `.eext` 桥接均在本机运行，无运行时第三方依赖，无需模型、API 密钥或网络。
 
 ## 一分钟试用
 
@@ -30,7 +32,7 @@ python3 -m circuitguard --enet examples/import/power.enet --bom examples/import/
 python3 -m circuitguard --enet examples/import/power.enet --bom examples/import/bom.csv --cpl examples/import/cpl-fixed.csv --board examples/import/fix.json
 ```
 
-### 九个可运行案例
+### 十二个可运行案例
 
 案例是包含刻意故障的原创电路子系统。真实器件、逻辑引脚与供电条件用于软件测试，未打板通电。请勿按示例直接生产。
 
@@ -45,6 +47,9 @@ python3 -m circuitguard --enet examples/import/power.enet --bom examples/import/
 | [07-buck-power](examples/07-buck-power.json) | 24V→5V/3.3V 降压、耐压与反馈网络 | ¥20 | 5 → 4 |
 | [08-rs485-modbus](examples/08-rs485-modbus/) | 隔离 RS485 Modbus、TVS、偏置与 120 Ω 终端 | ¥40 | 6 → 4 |
 | [09-esp32s3-usb-pd](examples/09-esp32s3-usb-pd/) | USB-C PD 诱骗、ESP32-S3 自动下载、RF 净空 | ¥40 | 5 → 3 |
+| [10-usbc-ethernet](examples/10-usbc-ethernet/) | USB-C VBUS TVS、USB2 ESD、90 Ω 差分与回流 | ¥0 | 9 → 9 |
+| [11-rs485-industrial](examples/11-rs485-industrial/) | RS485 偏置/终端、UART 边沿、ESD 与 120 Ω 差分 | ¥0 | 9 → 9 |
+| [12-ethernet-thermal](examples/12-ethernet-thermal/) | 以太网 ESD、100 Ω 差分、Buck/LDO 结温和 BOM | ¥20 | 13 → 12 |
 
 ```sh
 python3 -m circuitguard --example 03-rp2040 --format json
@@ -105,7 +110,7 @@ The four design tools also accept inline `board`, `enet`, `bom_csv`, `netlist_cs
 
 ## English
 
-**CircuitGuard-EDA** is an offline preflight assistant for EasyEDA Pro and JLCPCB assembly. It inspects net connectivity, supply margins, placement data and parts lists. The agent explains evidence and proposes changes. All 31 checks and fee calculations run deterministically in Python. No external packages, keys, browser extensions or cloud services are required at runtime. The workbench and finding text are in Simplified Chinese.
+**CircuitGuard-EDA** is an offline preflight assistant for EasyEDA Pro and JLCPCB assembly. It inspects net connectivity, supply margins, placement data, high-speed interface contracts and parts lists. The agent explains evidence and proposes changes. All 42 checks and fee calculations run deterministically in Python. No external packages, keys, browser extensions or cloud services are required at runtime. The workbench and finding text are in Simplified Chinese.
 
 ### Run and import
 
@@ -116,9 +121,9 @@ The four design tools also accept inline `board`, `enet`, `bom_csv`, `netlist_cs
 
 ### Reproduce the engineering checks
 
-Run `python3 -m circuitguard --example 01-esp32`. Repeat with `02-stm32` for reverse polarity, dropout, missing bypass and thermal-pad count, `03-rp2040` for I²C and crystal loading, `04-pd` for a missing PD controller connection and overvoltage, `05-rs485` for footprint and feeder optimization, `06-can-bus` for an isolated CAN node, `07-buck-power` for a 24V asynchronous buck, `08-rs485-modbus` for isolated RS485 protection and `09-esp32s3-usb-pd` for PD negotiation and RF keepout. The nine offline circuit subsets use real component families where the snapshot is documented and mark all other parts for manual lookup. They have not been fabricated or bench tested. The import kit reproduces a missing second Rd, a stale centroid list after repair and then a corrected list.
+Run `python3 -m circuitguard --example 01-esp32`. Repeat with `02-stm32` for reverse polarity, dropout, missing bypass and thermal-pad count, `03-rp2040` for I²C and crystal loading, `04-pd` for a missing PD controller connection and overvoltage, `05-rs485` for footprint and feeder optimization, `06-can-bus` for an isolated CAN node, `07-buck-power` for a 24V asynchronous buck, `08-rs485-modbus` for isolated RS485 protection, `09-esp32s3-usb-pd` for PD negotiation and RF keepout, `10-usbc-ethernet` for USB2 TVS and 90 Ω differential evidence, `11-rs485-industrial` for bias/termination and UART edge budgets, and `12-ethernet-thermal` for 100 Ω Ethernet pairs and junction temperature. The twelve offline circuit subsets use real component families where the snapshot is documented and mark all other parts for manual lookup. They have not been fabricated or bench tested. The import kit reproduces a missing second Rd, a stale centroid list after repair and then a corrected list.
 
-The nine projected savings are CNY 40, 20, 40, 0, 60, 40, 20, 40 and 40 under a historical CNY 20 per unique fully replaced extended SKU. Pass `--fee` to match a quote. One-for-one substitutions may save a setup fee without reducing SKU count. The [offline catalog](docs/SOURCES.md) permits only three passive replacement pairs. Locked, unmatched or conflicting groups stay unchanged. No claim is made about current inventory, cross-market library membership, unit prices, coupons or multiple setups. Verify each candidate before ordering.
+The twelve projected savings are CNY 40, 20, 40, 0, 60, 40, 20, 40, 40, 0, 0 and 20 under a historical CNY 20 per unique fully replaced extended SKU. Pass `--fee` to match a quote. One-for-one substitutions may save a setup fee without reducing SKU count. The [offline catalog](docs/SOURCES.md) permits only three passive replacement pairs. Locked, unmatched or conflicting groups stay unchanged. No claim is made about current inventory, cross-market library membership, unit prices, coupons or multiple setups. Verify each candidate before ordering.
 
 Missing electrical data is not a pass. Treat thresholds as review heuristics. Verify datasheets, footprints, clearances, thermal behavior and measurements before manufacturing. The local server does not store uploads. External model clients may transmit context. Keep private projects on authorized offline systems.
 
@@ -128,7 +133,7 @@ Missing electrical data is not a pass. Treat thresholds as review heuristics. Ve
 python3 -m unittest discover -s tests -v
 ```
 
-The standard library suite exercises both success and failure paths, all rules, nine split-export round trips, a real stdio process, the `.eext` bridge contract and every web endpoint. Optional development checks use Node.js with Playwright and a Chromium binary, or the MCP TypeScript SDK v1. Run the browser test while the local server is up. Set `PORT`, `NODE_PATH` or `CHROMIUM_PATH` if your development environment needs them.
+The standard library suite exercises both success and failure paths, all rules, twelve split-export round trips, a real stdio process, the `.eext` bridge contract and every web endpoint. Optional development checks use Node.js with Playwright and a Chromium binary, or the MCP TypeScript SDK v1. Run the browser test while the local server is up. Set `PORT`, `NODE_PATH` or `CHROMIUM_PATH` if your development environment needs them.
 
 ```sh
 node tests/browser.cjs reports

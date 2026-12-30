@@ -1,0 +1,11 @@
+Designator,Comment,Footprint,LCSC Part #,Quantity,Kind,Library
+J1,USB-C-16P,USB-C-16,C2765186,1,usbc,
+U1,USB2-MCU,QFN-32,,1,mcu,
+R1,5.1k,R0603,C23186,1,resistor,basic
+R2,5.1k,R0603,C23186,1,resistor,basic
+R3,22R,R0603,,1,resistor,
+R4,22R,R0603,,1,resistor,
+D1,USBLC6-2SC6,SOT-23-6,,1,tvs,
+D2,SMBJ5.0A,SMBJ,,1,tvs,
+C1,100nF,C0603,C14663,1,ceramic,basic
+C2,10uF,C0805,,1,ceramic,

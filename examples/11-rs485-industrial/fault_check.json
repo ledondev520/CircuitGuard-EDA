@@ -1,0 +1,86 @@
+{
+  "case": "11-rs485-industrial",
+  "positive": {
+    "expected_new_rules": []
+  },
+  "negative": [
+    {
+      "mutation": "RS485 上偏置误改为 4.7kΩ",
+      "findings": [
+        {
+          "id": "BUS05",
+          "refs": [
+            "R3",
+            "R1",
+            "R2"
+          ],
+          "evidence": "I=0.909 mA（上限 10），V_AB=0.109 V（下限 0.2），P_high=0.0039 W，P_term=0.0001 W，P_low=0.0006 W（额定 0.125 W）",
+          "formula": {
+            "formula": "I=V/(Rhigh+Rterm+Rlow); V_AB=I×Rterm; P=I²R",
+            "vcc_v": 5,
+            "bias_high_ohm": 4700.0,
+            "termination_ohm": 120.0,
+            "bias_low_ohm": 680.0,
+            "valid": true,
+            "total_ohm": 5500.0,
+            "current_a": 0.0009090909090909091,
+            "current_ma": 0.9090909090909091,
+            "idle_diff_v": 0.10909090909090909,
+            "bias_power_w": 0.0038842975206611566,
+            "termination_power_w": 9.917355371900826e-05,
+            "low_bias_power_w": 0.0005619834710743802,
+            "max_bias_current_ma": 10,
+            "min_idle_diff_v": 0.2,
+            "rating_w": 0.125
+          },
+          "repair": "按 I = V/(Rhigh+Rterm+Rlow)、V_AB = I×Rterm 复算，核对空闲差分电压和电阻功耗。"
+        }
+      ]
+    },
+    {
+      "mutation": "UART 串阻误改为 2kΩ",
+      "findings": [
+        {
+          "id": "BUS06",
+          "refs": [
+            "R4"
+          ],
+          "evidence": "t_r=2.2×2e+03Ω×50pF×1e−3=220.00 ns > 100 ns",
+          "formula": {
+            "formula": "t_r≈2.2×Rseries×Cline",
+            "series_ohm": 2000.0,
+            "cap_pf": 50,
+            "rise_time_ns": 220.0,
+            "max_rise_time_ns": 100
+          },
+          "repair": "按 t_r ≈ 2.2 × Rseries × Cline 复核串阻、线缆电容和波特率，必要时调整驱动。"
+        }
+      ]
+    },
+    {
+      "mutation": "RS485 差分阻抗偏离 120Ω",
+      "findings": [
+        {
+          "id": "DIFF01",
+          "refs": [
+            "J1",
+            "R3",
+            "R1",
+            "U1",
+            "D1",
+            "R2"
+          ],
+          "evidence": "RS485 A/B：Zdiff=150.0 Ω，目标 120 Ω ± 10%",
+          "formula": {
+            "formula": "|Zmeasured−Ztarget| ≤ Ztarget×tolerance",
+            "target_ohm": 120,
+            "measured_ohm": 150.0,
+            "tolerance_pct": 10
+          },
+          "repair": "按叠层、线宽、间距和连接器模型复算 90/100/差分目标阻抗，补齐实测或场求解证据。"
+        }
+      ]
+    }
+  ],
+  "note": "正例来自同目录 board.json，负例只改变一个明确字段。公式证据是静态估算，修复建议不自动改网表。"
+}

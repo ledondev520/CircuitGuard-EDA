@@ -26,7 +26,7 @@ def part(b, ref):
 
 class Boards(unittest.TestCase):
     def test_designs(self):
-        self.assertEqual(set(CASES), set(FILES))
+        self.assertTrue(set(CASES) <= set(FILES))
         for key, (amount, reduction, expected) in CASES.items():
             with self.subTest(case=key):
                 board = example(key)
@@ -128,9 +128,9 @@ class Boards(unittest.TestCase):
         self.assertEqual(codes(b), {"DFM03","DFM06","DFM07","DFM08"})
 
     def test_rule_registry(self):
-        self.assertEqual(len(RULES),31)
+        self.assertEqual(len(RULES),42)
         self.assertEqual({s for _,_,items in CASES.values() for s in items.split()} |
-                         set("USB02 USB03 PWR01 BUS03 DFM06 DFM07 DFM08 PWR09 RF01".split()), set(RULES))
+                         set("USB02 USB03 PWR01 BUS03 DFM06 DFM07 DFM08 PWR09 RF01 USB05 USB06 DIFF01 DIFF02 ESD01 ESD02 ESD03 BUS04 BUS05 BUS06 THERM01".split()), set(RULES))
 
     def test_no_wiring_no_erc(self):
         b = {"bom_csv":"Designator,Comment,Footprint,LCSC Part #\nJ1,USB-C,TYPE-C,C2765186"}

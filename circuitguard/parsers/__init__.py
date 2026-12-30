@@ -8,11 +8,20 @@ from . import exports
 NUMBERS = ("rated_v", "max_v", "recommended_max_v", "absolute_max_v", "dropout", "io_max",
            "load_pf", "stray_pf", "pad_count", "pin_count", "nominal_v", "current_a",
            "thermal_limit_w", "eta", "vref_v", "feedback_high_ohm", "feedback_low_ohm",
-           "power_rating_w", "power_loss_w",
-           "max_current_a", "rated_current_a", "stand_off_v", "clearance_mm",
-           "keepout_mm", "ground_clearance_mm", "isolation_kv")
+           "power_rating_w", "power_loss_w", "max_current_a", "rated_current_a",
+           "stand_off_v", "clearance_mm", "keepout_mm", "ground_clearance_mm", "isolation_kv",
+           # PR3 interface and thermal evidence fields
+           "vrwm_v", "vc_v", "clamp_v", "normal_v", "downstream_abs_max_v", "vcc_v",
+           "vrwm_neg_v", "vrwm_pos_v", "vc_neg_v", "vc_pos_v",
+           "ambient_c", "r_theta_ja_c_w", "tj_max_c", "bus_cap_pf", "line_cap_pf",
+           "rise_time_ns", "max_rise_time_ns", "pullup_ohm", "series_ohm",
+           "termination_ohm", "bias_high_ohm", "bias_low_ohm", "target_ohm",
+           "measured_ohm", "tolerance_pct", "distance_mm", "return_distance_mm", "max_return_distance_mm",
+           "max_distance_mm", "max_bias_current_ma", "min_idle_diff_v", "rating_w",
+           "power_rating_w", "tj_margin_c")
 FLAGS = ("dnp", "protected", "internal_rd", "locked", "internal_pullups", "internal_enable_pullup")
 KINDS = {"R": "resistor", "C": "capacitor", "Y": "crystal", "X": "crystal", "D": "diode"}
+SIGNED_NUMBERS = {"ambient_c", "vrwm_neg_v", "vc_neg_v"}
 
 
 def infer(ref, value):
@@ -139,7 +148,7 @@ def normalize(source):
         if "" in p["pins"]:
             raise ValueError("引脚名为空")
         for k in NUMBERS:
-            if k in p and number(p[k]) < 0:
+            if k in p and k not in SIGNED_NUMBERS and number(p[k]) < 0:
                 raise ValueError(f"{k} 不能为负")
         for k in FLAGS:
             if k in p and not isinstance(p[k], bool):
@@ -163,6 +172,38 @@ def normalize(source):
     if fee < 0 or round(fee, 2) != fee:
         raise ValueError("换料费需为非负元数，最多两位小数")
     orphans = list(dict.fromkeys(overlay_orphans + orphans))
+    contract_keys = ("differential_pairs", "esd_contracts", "bus_contracts", "usb_vbus_contract",
+                     "bom_contract", "engineering")
+
+    def validate_contract_numbers(value, path="contract"):
+        """Reject non-finite or invalid numeric evidence at every contract depth."""
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            number(value)
+            return
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in NUMBERS:
+                    number(child)
+                    if key not in SIGNED_NUMBERS and child < 0:
+                        raise ValueError(f"{path}.{key} 不能为负")
+                validate_contract_numbers(child, f"{path}.{key}")
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                validate_contract_numbers(child, f"{path}[{index}]")
+
+    contracts = {}
+    for key in contract_keys:
+        if key not in board:
+            continue
+        value = board[key]
+        if key.endswith("contracts") or key == "differential_pairs":
+            if not isinstance(value, list):
+                raise ValueError(f"{key} 需要数组")
+        elif not isinstance(value, dict):
+            raise ValueError(f"{key} 需要对象")
+        validate_contract_numbers(value, key)
+        contracts[key] = deepcopy(value)
     return {"title": string(board.get("title", "导入工程")), "components": list(parts.values()),
             "rails": {string(k): number(v) for k, v in rails.items()}, "fee": fee,
-            "has_cpl": bool(board.get("has_cpl", False) or "cpl_csv" in src), "orphans": orphans}
+            "has_cpl": bool(board.get("has_cpl", False) or "cpl_csv" in src), "orphans": orphans,
+            **contracts}
