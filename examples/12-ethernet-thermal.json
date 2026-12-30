@@ -1,0 +1,328 @@
+{
+  "title": "12 工业以太网 PHY 与 24V 降压热功耗",
+  "rails": {
+    "GND": 0,
+    "VBUS": 24,
+    "5V": 5,
+    "3V3": 3.3
+  },
+  "differential_pairs": [
+    {
+      "name": "ETH TX",
+      "kind": "ethernet",
+      "p_net": "ETH_TXP",
+      "n_net": "ETH_TXN",
+      "target_ohm": 100,
+      "tolerance_pct": 10,
+      "measured_ohm": 98,
+      "return_path": "GND",
+      "return_distance_mm": 1.0,
+      "max_return_distance_mm": 2.0
+    },
+    {
+      "name": "ETH RX",
+      "kind": "ethernet",
+      "p_net": "ETH_RXP",
+      "n_net": "ETH_RXN",
+      "target_ohm": 100,
+      "tolerance_pct": 10,
+      "measured_ohm": 102,
+      "return_path": "GND",
+      "return_distance_mm": 1.1,
+      "max_return_distance_mm": 2.0
+    }
+  ],
+  "esd_contracts": [
+    {
+      "name": "Ethernet",
+      "connector_ref": "J2",
+      "protector_ref": "D2",
+      "protected_nets": [
+        "ETH_TXP",
+        "ETH_TXN",
+        "ETH_RXP",
+        "ETH_RXN"
+      ],
+      "normal_v": 2.5,
+      "downstream_abs_max_v": 10.0,
+      "distance_mm": 4.0,
+      "max_distance_mm": 10
+    }
+  ],
+  "engineering": {
+    "surge_contract": {
+      "net": "VBUS",
+      "tvs_ref": "D1",
+      "downstream_refs": [
+        "U1",
+        "C1"
+      ],
+      "normal_v": 24.0,
+      "downstream_abs_max_v": 60.0
+    }
+  },
+  "bom_contract": {
+    "fee_basis": "single-side SMT setup snapshot",
+    "catalog": "offline_verified_rows"
+  },
+  "components": [
+    {
+      "ref": "J1",
+      "value": "DC-IN-24V",
+      "footprint": "TerminalBlock-2P",
+      "lcsc": "",
+      "pins": {
+        "+": "VBUS",
+        "-": "GND"
+      },
+      "kind": "dc_input",
+      "position": {
+        "x": 4,
+        "y": 18
+      },
+      "protected": true
+    },
+    {
+      "ref": "J2",
+      "value": "RJ45-MAGJACK",
+      "footprint": "RJ45-TH",
+      "lcsc": "",
+      "pins": {
+        "TXP": "ETH_TXP",
+        "TXN": "ETH_TXN",
+        "RXP": "ETH_RXP",
+        "RXN": "ETH_RXN",
+        "GND": "GND"
+      },
+      "kind": "connector",
+      "position": {
+        "x": 78,
+        "y": 18
+      },
+      "notes": "RJ45 MagJack 的 PHY 侧经过磁性器件连接到 PHY，网线侧接触点面向线缆；两侧不能当作同一铜网。"
+    },
+    {
+      "ref": "U1",
+      "value": "TPS54360",
+      "footprint": "SOIC-8-EP",
+      "lcsc": "",
+      "pins": {
+        "VIN": "VBUS",
+        "OUT": "5V",
+        "SW": "SW5",
+        "GND": "GND",
+        "FB": "FB5"
+      },
+      "kind": "buck",
+      "position": {
+        "x": 24,
+        "y": 18
+      },
+      "nominal_v": 5,
+      "max_v": 60,
+      "eta": 0.88,
+      "vref_v": 0.8,
+      "feedback_high_ohm": 52300,
+      "feedback_low_ohm": 10000,
+      "current_a": 0.8,
+      "thermal_limit_w": 1.0,
+      "ambient_c": 55,
+      "r_theta_ja_c_w": 35,
+      "tj_max_c": 125,
+      "internal_enable_pullup": true
+    },
+    {
+      "ref": "U2",
+      "value": "AMS1117-3.3",
+      "footprint": "SOT-223",
+      "lcsc": "C6186",
+      "pins": {
+        "IN": "5V",
+        "OUT": "3V3",
+        "GND": "GND"
+      },
+      "kind": "ldo",
+      "position": {
+        "x": 30,
+        "y": 18
+      },
+      "max_v": 15,
+      "dropout": 1.1,
+      "current_a": 0.2,
+      "thermal_limit_w": 0.8,
+      "ambient_c": 55,
+      "r_theta_ja_c_w": 90,
+      "tj_max_c": 125,
+      "thermal_basis": "90 °C/W assumes a moderate SOT-223 copper area; verify copper area and stackup."
+    },
+    {
+      "ref": "U3",
+      "value": "LAN8720A",
+      "footprint": "QFN-24",
+      "lcsc": "",
+      "pins": {
+        "VDD": "3V3",
+        "GND": "GND",
+        "TXP": "ETH_TXP",
+        "TXN": "ETH_TXN",
+        "RXP": "ETH_RXP",
+        "RXN": "ETH_RXN"
+      },
+      "kind": "interface",
+      "position": {
+        "x": 62,
+        "y": 18
+      }
+    },
+    {
+      "ref": "D1",
+      "value": "SMBJ33CA",
+      "footprint": "SMBJ",
+      "lcsc": "",
+      "pins": {
+        "K": "VBUS",
+        "A": "GND"
+      },
+      "kind": "tvs",
+      "position": {
+        "x": 10,
+        "y": 28
+      },
+      "vrwm_v": 33,
+      "vc_v": 53
+    },
+    {
+      "ref": "D2",
+      "value": "ESD9M5",
+      "footprint": "SOT-23-6",
+      "lcsc": "",
+      "pins": {
+        "IO1": "ETH_TXP",
+        "IO2": "ETH_TXN",
+        "IO3": "ETH_RXP",
+        "IO4": "ETH_RXN",
+        "GND": "GND"
+      },
+      "kind": "tvs",
+      "position": {
+        "x": 74,
+        "y": 18
+      },
+      "vrwm_v": 5,
+      "vc_v": 8
+    },
+    {
+      "ref": "L1",
+      "value": "33uH",
+      "footprint": "IND-SMD",
+      "lcsc": "",
+      "pins": {
+        "1": "SW5",
+        "2": "5V"
+      },
+      "kind": "inductor",
+      "position": {
+        "x": 33,
+        "y": 10
+      }
+    },
+    {
+      "ref": "R1",
+      "value": "52.3k",
+      "footprint": "R0603",
+      "lcsc": "",
+      "pins": {
+        "1": "FB5",
+        "2": "5V"
+      },
+      "kind": "resistor",
+      "position": {
+        "x": 17,
+        "y": 28
+      }
+    },
+    {
+      "ref": "R2",
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": "C25804",
+      "pins": {
+        "1": "FB5",
+        "2": "GND"
+      },
+      "kind": "resistor",
+      "position": {
+        "x": 23,
+        "y": 28
+      },
+      "library": "basic"
+    },
+    {
+      "ref": "C1",
+      "value": "100nF",
+      "footprint": "C0805",
+      "lcsc": "",
+      "pins": {
+        "1": "VBUS",
+        "2": "GND"
+      },
+      "kind": "ceramic",
+      "position": {
+        "x": 19,
+        "y": 18
+      },
+      "library": "manual_review",
+      "rated_v": 63
+    },
+    {
+      "ref": "C2",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "5V",
+        "2": "GND"
+      },
+      "kind": "ceramic",
+      "position": {
+        "x": 27,
+        "y": 18
+      },
+      "library": "basic",
+      "rated_v": 16
+    },
+    {
+      "ref": "C3",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "ceramic",
+      "position": {
+        "x": 33,
+        "y": 18
+      },
+      "library": "basic",
+      "rated_v": 16
+    },
+    {
+      "ref": "C4",
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": "C14663",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      },
+      "kind": "ceramic",
+      "position": {
+        "x": 60,
+        "y": 18
+      },
+      "rated_v": 16
+    }
+  ]
+}

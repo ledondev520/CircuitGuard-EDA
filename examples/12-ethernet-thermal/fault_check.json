@@ -1,0 +1,89 @@
+{
+  "case": "12-ethernet-thermal",
+  "positive": {
+    "expected_new_rules": []
+  },
+  "negative": [
+    {
+      "mutation": "Buck RθJA 最坏结温超限",
+      "findings": [
+        {
+          "id": "THERM01",
+          "refs": [
+            "U1"
+          ],
+          "evidence": "P_loss=Pout×(1/η−1)=0.545 W；Tj=55+0.545×150=136.82 °C > 125 °C",
+          "formula": {
+            "formula": "P_loss=Pout×(1/η−1); Tj=Ta+P_loss×RθJA",
+            "vout_v": 5,
+            "current_a": 0.8,
+            "efficiency": 0.88,
+            "loss_w": 0.5454545454545459,
+            "ambient_c": 55,
+            "r_theta_ja_c_w": 150.0,
+            "tj_c": 136.81818181818187,
+            "tj_max_c": 125
+          },
+          "repair": "按 Tj = Ta + P_loss × RθJA 计算最坏结温，改善铜箔/散热或降低负载并复核额定值。"
+        }
+      ]
+    },
+    {
+      "mutation": "Ethernet ESD 阵列离连接器过远",
+      "findings": [
+        {
+          "id": "ESD03",
+          "refs": [
+            "D2",
+            "J2"
+          ],
+          "evidence": "D2 到连接器 J2：有效距离 12.0 mm，允许≤10 mm；CPL 实距 4.000 mm；手填 12.000 mm 与 CPL 实距矛盾",
+          "formula": null,
+          "repair": "把 ESD 阵列移到连接器入口，避免保护电流先流过高速信号走线。"
+        }
+      ]
+    },
+    {
+      "mutation": "Ethernet TX 差分阻抗偏离 100Ω",
+      "findings": [
+        {
+          "id": "DIFF01",
+          "refs": [
+            "J2",
+            "D2",
+            "U3"
+          ],
+          "evidence": "ETH TX：Zdiff=130.0 Ω，目标 100 Ω ± 10%",
+          "formula": {
+            "formula": "|Zmeasured−Ztarget| ≤ Ztarget×tolerance",
+            "target_ohm": 100,
+            "measured_ohm": 130.0,
+            "tolerance_pct": 10
+          },
+          "repair": "按叠层、线宽、间距和连接器模型复算 90/100/差分目标阻抗，补齐实测或场求解证据。"
+        }
+      ]
+    },
+    {
+      "mutation": "24V TVS 钳位超过下游耐压",
+      "findings": [
+        {
+          "id": "PWR04",
+          "refs": [
+            "D1",
+            "U1",
+            "C1"
+          ],
+          "evidence": "浪涌契约：V_C=65.0 V，下游绝对最大=60.0 V",
+          "formula": {
+            "formula": "V_C ≤ downstream_abs_max_v",
+            "vc_v": 65.0,
+            "downstream_abs_max_v": 60.0
+          },
+          "repair": "复核峰值和绝对最大额定值，换高耐压器件或增加前级。"
+        }
+      ]
+    }
+  ],
+  "note": "正例来自同目录 board.json，负例只改变一个明确字段。公式证据是静态估算，修复建议不自动改网表。"
+}

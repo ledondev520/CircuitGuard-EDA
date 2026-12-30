@@ -40,8 +40,8 @@ header { border-bottom:1px solid var(--edge); background:#111b20 }
 .eyebrow { color:var(--muted); font-size:12px; margin-bottom:6px; gap:12px; flex-wrap:wrap }
 .eyebrow b { color:var(--mint); letter-spacing:.5px; font-weight:500 }
 .eyebrow b:after { content:""; display:inline-block; vertical-align:-1px; margin-left:12px; height:11px; border-left:1px solid #47595d }
-#examples { padding:4px; background:#101b21; border-radius:9px; border:1px solid var(--edge); flex-shrink:0; gap:3px }
-#examples button { border-radius:6px; padding:7px 14px; color:#a6b9c0; font:550 13px/1.4 var(--mono) }
+#examples { max-width:100%; padding:4px; background:#101b21; border-radius:9px; border:1px solid var(--edge); flex:0 0 auto; gap:3px; overflow-x:auto; scrollbar-width:thin }
+#examples button { flex:0 0 auto; border-radius:6px; padding:7px 14px; color:#a6b9c0; font:550 13px/1.4 var(--mono); white-space:nowrap }
 #examples button:hover,#examples .selected { background:#203c38; color:#89edc6 }
 #examples .selected { box-shadow:inset 0 0 0 1px #345f52 }
 #stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px }
@@ -97,6 +97,9 @@ header { border-bottom:1px solid var(--edge); background:#111b20 }
 .snippet { border-radius:8px; background:#0c161b; min-width:0; border:1px solid #293d44; overflow:hidden }
 .snippet>div { padding:7px 13px; display:flex; justify-content:space-between; gap:10px; font-size:12px; color:#adc2cb; border-bottom:1px solid #243138 }
 .snippetActions { display:flex; align-items:center; gap:10px }
+.calculation { margin-top:12px; border:1px solid #2f4b4f; border-radius:8px; background:#0e191e; padding:8px 12px }
+.calculation summary { cursor:pointer; color:var(--mint); font-size:13px }
+.calculation pre { margin-top:7px; max-height:260px }
 .copy { gap:5px; font-size:12px; color:#b5cace }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.55 var(--mono); word-break:break-word; padding:10px 14px; margin:0; color:#e3bd88; max-height:120px; overflow:auto }
 pre.expanded { max-height:min(52vh,520px) }
@@ -149,8 +152,8 @@ form button { width:100% }
   #openImport,.export { order:2 }
   .top:before { content:""; flex-basis:100%; order:1; height:0; margin:-6px 0 }
   .project { padding:16px 0 12px }
-  #examples { width:100%; gap:1px; padding:3px }
-  #examples button { padding:7px 0; flex:1; font-size:12px }
+  #examples { width:100%; min-width:0; gap:1px; padding:3px; overflow-x:auto; overflow-y:hidden; flex:0 0 auto }
+  #examples button { min-width:72px; padding:7px 10px; flex:0 0 auto; font-size:12px; white-space:nowrap }
   .eyebrow { font-size:11px; gap:7px }
   #stats { gap:6px; margin-bottom:12px }
   .stat { display:block; text-align:center; padding:10px 1px; border-radius:8px }

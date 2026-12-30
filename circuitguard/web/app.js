@@ -22,7 +22,8 @@ document.querySelectorAll("[data-icon]").forEach(el => el.innerHTML=icon(el.data
 let source, result, examples, selected, filter="all", zoom=1, sequence=0, timer;
 const labels = {error:"高危",warning:"提醒",saving:"降本",info:"归并"};
 const colors = {error:"#ff867e",warning:"#ffc376",saving:"#60e1b1",info:"#85badc"};
-const names = ["ESP32-S3","STM32","RP2040","PD 诱骗","RS485","CAN 隔离","Buck 电源"];
+const names = ["ESP32-S3","STM32","RP2040","PD 诱骗","RS485","CAN 隔离","Buck 电源",
+  "RS485 Modbus","USB-C PD","USB2 差分","RS485 工业","以太网热"];
 
 function toast(text) {
   $("#toast").textContent=text;
@@ -45,7 +46,7 @@ async function load(data) {
   result=next;
   const {board,counts,cost,findings,wired,nets}=next;
   const index=examples.findIndex(e=>e.id===data.example);
-  $("#examples").innerHTML=examples.map((ex,i)=>`<button data-case="${i}" class="${index===i?"selected":""}" aria-pressed="${index===i}" title="${esc(ex.title)}">${names[i]}</button>`).join("");
+  $("#examples").innerHTML=examples.map((ex,i)=>`<button data-case="${i}" class="${index===i?"selected":""}" aria-pressed="${index===i}" title="${esc(ex.title)}">${esc(names[i] || ex.title.slice(0,8))}</button>`).join("");
   $("#title").textContent=board.title || "本地工程";
   $("#meta").innerHTML=`<b>${index<0?"本地工程":"示例工程 0"+(index+1)+" / "+String(examples.length).padStart(2,"0")}</b>${board.components.length} 个器件 <span>·</span> ${nets} 个网络 <span>·</span> ${!wired?"未提供引脚表":wired+" 件有引脚表"}`;
   const stats=[
@@ -85,9 +86,10 @@ function select(i,scroll=false) {
     return;
   }
   const patch=esc(JSON.stringify(f.patch,null,2)).replace(/^(\s*&quot;.*?&quot;):/gm,"<span>$1</span>:");
+  const calculation=f.calculation ? `<details class="calculation"><summary>展开电气计算公式</summary><pre>${esc(JSON.stringify(f.calculation,null,2))}</pre></details>` : "";
   $("#detail").innerHTML=`<div class="${f.level}">
     <div class="tag"><span class="badge">${labels[f.level]}</span>${f.code} <span>·</span> ${esc(f.refs.join(", "))}</div>
-    <h3>${esc(f.title)}</h3><p>${esc(f.evidence)}</p><p><strong>修复建议</strong>${esc(f.fix)}</p>
+    <h3>${esc(f.title)}</h3><p>${esc(f.evidence)}</p><p><strong>修复建议</strong>${esc(f.fix)}</p>${calculation}
     </div><div class="snippet"><div>建议变更 · JSON<span class="snippetActions"><button class="copy" id="expandPatch" aria-expanded="false">展开</button><button class="copy" id="copy"><span class="copyIcon">${icon("copy",14)}</span><span class="copyLabel">复制</span></button></span></div><pre id="patch" tabindex="0">${patch}</pre></div>`;
   $("#expandPatch").onclick=()=>{
     const pre=$("#patch"), expanded=pre.classList.toggle("expanded");

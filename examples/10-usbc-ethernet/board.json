@@ -1,0 +1,110 @@
+{
+  "title": "10 USB-C 高速差分与 VBUS 浪涌保护",
+  "rails": {
+    "GND": 0,
+    "VBUS": 5,
+    "3V3": 3.3
+  },
+  "usb_vbus_contract": {
+    "connector_ref": "J1",
+    "tvs_ref": "D2",
+    "net": "VBUS",
+    "normal_v": 5.0,
+    "downstream_abs_max_v": 24.0
+  },
+  "differential_pairs": [
+    {
+      "name": "USB2 D+/D-",
+      "kind": "usb2",
+      "p_net": "USB_DP_MCU",
+      "n_net": "USB_DM_MCU",
+      "target_ohm": 90,
+      "tolerance_pct": 10,
+      "measured_ohm": 87,
+      "return_path": "GND",
+      "return_distance_mm": 0.8,
+      "max_return_distance_mm": 1.5,
+      "series_refs": [
+        "R3",
+        "R4"
+      ],
+      "series_ohm": 22,
+      "series_tolerance_ohm": 5
+    }
+  ],
+  "esd_contracts": [
+    {
+      "name": "USB2",
+      "connector_ref": "J1",
+      "protector_ref": "D1",
+      "protected_nets": [
+        "USB_DP_CONN",
+        "USB_DM_CONN"
+      ],
+      "normal_v": 3.3,
+      "downstream_abs_max_v": 12.0,
+      "distance_mm": 5.0,
+      "max_distance_mm": 10
+    }
+  ],
+  "bom_contract": {
+    "fee_basis": "single-side SMT setup snapshot",
+    "catalog": "offline_verified_rows"
+  },
+  "components": [
+    {
+      "ref": "J1",
+      "kind": "usbc",
+      "role": "sink",
+      "surge_required": true
+    },
+    {
+      "ref": "U1",
+      "kind": "mcu",
+      "io_max": 3.6
+    },
+    {
+      "ref": "R1",
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "R2",
+      "kind": "resistor",
+      "library": "basic"
+    },
+    {
+      "ref": "R3",
+      "kind": "resistor"
+    },
+    {
+      "ref": "R4",
+      "kind": "resistor"
+    },
+    {
+      "ref": "D1",
+      "kind": "tvs",
+      "vrwm_v": 5.25,
+      "vc_v": 12.0,
+      "clamp_v": 12.0,
+      "datasheet_note": "ST USBLC6-2SC6: V_RM 5.25 V; V_CL approximately 12 V at 1 A and 17 V at 5 A, IEC 8/20 us"
+    },
+    {
+      "ref": "D2",
+      "kind": "tvs",
+      "vrwm_v": 5.0,
+      "vc_v": 9.2
+    },
+    {
+      "ref": "C1",
+      "kind": "ceramic",
+      "library": "basic",
+      "rated_v": 16
+    },
+    {
+      "ref": "C2",
+      "kind": "ceramic",
+      "rated_v": 10
+    }
+  ]
+}

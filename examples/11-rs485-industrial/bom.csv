@@ -1,0 +1,11 @@
+Designator,Comment,Footprint,LCSC Part #,Quantity,Kind,Library
+J1,RS485-TERM-3P,TerminalBlock-3P,,1,connector,
+U1,MAX3485ESA,SOIC-8,C7603385,1,interface,
+U2,MCU-RS485,QFN-32,,1,mcu,
+R1,680R,R0603,,1,resistor,
+R2,680R,R0603,,1,resistor,
+R3,120R,R1206,,1,resistor,
+R4,33R,R0603,,1,resistor,
+D1,SM712,SOT-23-3,,1,tvs,
+C1,100nF,C0603,C14663,1,ceramic,basic
+C2,100nF,C0603,C14663,1,ceramic,basic

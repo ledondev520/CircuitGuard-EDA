@@ -31,13 +31,13 @@ if (!rejected) process.exit(5);
 if (b.positionOf({x:'',y:''})!==null) process.exit(6);
 const pos=b.positionOf({'Mid X':'1.5','Mid Y':'2.5',Layer:'Bottom',Rotation:'90'});
 if (!pos || pos.side!=='Bottom' || pos.rotation!==90) process.exit(7);
-const d={title:'contract',rails:{GND:0, VDD:3.3},schematic:[
- {ref:'U1',value:'MAX3485ESA',footprint:'SOIC-8',lcsc:'C7603385',pins:{VCC:'VDD',GND:'GND',A:'A',B:'B'},x:1,y:2},
+const d={title:'contract',rails:{GND:0, VDD:3.3},engineering:{surge_contract:{distance_mm:4,normal_v:24,downstream_abs_max_v:60}},differential_pairs:[{name:'USB2',p_net:'DP',n_net:'DM',target_ohm:90}],schematic:[
+ {ref:'U1',value:'MAX3485ESA',footprint:'SOIC-8',lcsc:'C7603385',pins:{VCC:'VDD',GND:'GND',A:'A',B:'B'},x:1,y:2,distance_mm:4,normal_v:3.3,downstream_abs_max_v:12},
  {ref:'R1',value:'10k',footprint:'R0603',lcsc:'C98220',pins:{1:'A',2:'GND'}}
 ],bom:[{ref:'U1',value:'',footprint:'',lcsc:'',pins:{}}],cpl:[{Designator:'U1','Mid X':'3','Mid Y':'4',Layer:'Bottom',Rotation:'90'}]};
 const p=b.serializeDocument(d);
 const u1=p.board.components.find(x=>x.ref==='U1');
-if (!p.board || p.board.components.length!==2 || u1.pins.VCC!=='VDD' || u1.lcsc!=='C7603385' || u1.position.side!=='Bottom' || u1.position.rotation!==90 || p.board.has_cpl!==true) process.exit(2);
+if (!p.board || p.board.components.length!==2 || u1.pins.VCC!=='VDD' || u1.lcsc!=='C7603385' || u1.position.side!=='Bottom' || u1.position.rotation!==90 || u1.distance_mm!==4 || u1.normal_v!==3.3 || u1.downstream_abs_max_v!==12 || p.board.has_cpl!==true || p.board.engineering.surge_contract.downstream_abs_max_v!==60 || p.board.differential_pairs[0].target_ohm!==90) process.exit(2);
 let highlighted;
 b.highlight({highlightDesignators: async refs => highlighted=refs}, ['U1','R1']).then(()=>{
  if (highlighted.join(',')!=='U1,R1') process.exit(3);

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CircuitGuard-EDA">
+  <rect width="64" height="64" rx="12" fill="#123b35"/>
+  <path d="M18 18h28v28H18z" fill="none" stroke="#60e1b1" stroke-width="4"/>
+  <path d="M12 25h6m28 0h6M12 39h6m28 0h6M25 12v6m14-6v6M25 46v6m14-6v6" stroke="#efb56e" stroke-width="4" stroke-linecap="round"/>
+  <path d="m25 32 5 5 10-12" fill="none" stroke="#eef5f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

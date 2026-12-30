@@ -39,6 +39,13 @@ The schema describes an original JSON design or a metadata overlay. A standalone
 | `load_pf`, `stray_pf` | 晶振标称负载与估计杂散电容，pF。Use two signal nets and shunt capacitors. |
 | `pin_count`, `pad_count`, `expected_pad`, `pad` | 前两项为用相同计数约定核出的引脚数和焊盘数，后两项为期望与实际焊盘模式标识。Compare declared metadata only. Include exposed pads consistently. |
 | `vref_v`, `feedback_high_ohm`, `feedback_low_ohm` | Buck 反馈基准和上、下分压电阻，按手册计算目标输出。 |
+| `vrwm_v`, `vc_v`, `clamp_v` | TVS / ESD 的反向工作电压与钳位电压，V。`V_RWM` 必须覆盖正常信号，`V_C` 必须低于下游绝对最大值。 |
+| `ambient_c`, `r_theta_ja_c_w`, `tj_max_c` | 稳压器最坏环境温度、封装结到环境热阻和最大结温。引擎按 `Tj = Ta + P_loss × RθJA` 计算，数值缺失不会被当成通过。 |
+| `differential_pairs` | 高速差分对契约数组。每项用 `p_net`、`n_net`、`target_ohm`、`tolerance_pct` 和导出或场求解得到的 `measured_ohm`，并声明 `return_path`、回流距离。它是阻抗/回流证据，不是 PCB 几何求解器。 |
+| `esd_contracts` | 接口保护契约。用 `connector_ref`、`protector_ref`、`protected_nets`、`normal_v`、`downstream_abs_max_v`、`distance_mm` 和 `max_distance_mm` 检查器件覆盖、有效参考地、钳位窗口与入口位置。连接器和保护器件都有有效 CPL 坐标时会复算欧氏距离并核对手填距离。 |
+| `bus_contracts` | I²C、UART、RS485 的最坏工况契约。I²C 使用 `cap_pf` 与 `max_rise_time_ns`，UART 使用 `series_ref`/`series_ohm`、`cap_pf`，RS485 使用偏置/终端引用、电源、空闲差分下限和电阻功率额定值。 |
+| `usb_vbus_contract` | USB-C VBUS 浪涌契约。用 `connector_ref`、`tvs_ref`、`normal_v` 和 `downstream_abs_max_v` 指定窗口，器件本身提供 `vrwm_v`、`vc_v`。 |
+| `engineering.surge_contract` | 直流输入 TVS 与下游器件的显式耐压契约。`vc_v` 必须不超过 `downstream_abs_max_v`，否则触发 `PWR04`。 |
 | `has_cpl`, `cpl_refs`, `cpl_orphans` | 桥接或 board overlay 透传 CPL 位号时使用。`cpl_refs` 是坐标表中的全部位号，`cpl_orphans` 是其中工程不存在的位号。它们用于分别触发 DFM06 与 DFM07。 |
 | `dnp`, `locked` | 布尔值，均默认 false。DNP removes the part from fitted circuitry, pricing and CSV. Locked prevents SKU replacement across the entire group. |
 
@@ -53,7 +60,7 @@ The schema describes an original JSON design or a metadata overlay. A standalone
 
 ## 规则边界 / Coverage limits
 
-USB01–04 检查受电母座外部 Rd、两路隔离与控制器接线，标称 5.1 kΩ 的 ±20% 为初筛带。BUS01–03 检查上拉和已知耐压，等效阻值 1–10 kΩ 外提示实测。PWR01–09 检查直连、反接、压差、输入上限及 80% 余量线、100 nF 旁路、5 mm 中心距离与耗散预算。PIN01 查控制脚。CAP01–03 查极性、1.5 倍裕度与超额定。DFM01–08 查料号、封装、小阻容、焊盘、负载偏差大于 1 pF、CPL 双向差集与目录冲突。BOM01–02 分别给换料和归并建议。
+USB01–06 检查受电母座外部 Rd、两路隔离、控制器接线以及 VBUS 的 TVS `V_RWM`/`V_C` 窗口。`0.8473` 是 NXP UM10204 的 I²C 30%–70% 阈值系数，10%–90% 一阶估算使用 `2.2`。BUS01–06 检查上拉和已知耐压、RS485 `I = V/(Rhigh+Rterm+Rlow)` 与 `V_AB = I×Rterm`、三只电阻的 `I²R` 功耗、UART `t_r ≈ 2.2×Rseries×Cline`。RS485 双端 120 Ω 终端并联成 60 Ω，契约应传入等效终端值。DIFF01–02 检查差分目标阻抗窗口和连续回流证据。ESD01–03 检查接口覆盖、有效参考地、钳位电压和 CPL 实距。THERM01 按 `Tj = Ta + P_loss×RθJA` 复核稳压器结温，关键参数缺失会明确报错。PWR01–09 检查直连、反接、压差、输入上限及 80% 余量线、100 nF 旁路、5 mm 中心距离、耗散预算和显式浪涌钳位耐压契约。PIN01 查控制脚。CAP01–03 查极性、1.5 倍裕度与超额定。DFM01–08 查料号、封装、小阻容、焊盘、负载偏差大于 1 pF、CPL 双向差集与目录冲突。BOM01–02 分别给换料和归并建议。
 
 The heuristics are adjustable engineering review assumptions. The engine cannot infer MCU pin multiplexing, voltage tolerance, all external bias paths, acceptable reverse current, internal package connections, transient peaks or actual layout geometry. No findings does not certify a circuit. For large designs the map shows at most 18 parts, selected references first. Centers are projected and separated for readability. The finding list and reports use the full input.
 
@@ -61,4 +68,4 @@ The heuristics are adjustable engineering review assumptions. The engine cannot 
 
 GET `/api/examples`, `/api/rules`. POST JSON to `/api/audit` or `/api/export/md`, `/api/export/html`, `/api/export/csv`. Use `{"example":"01-esp32"}` or a combination of `board`, `enet` objects and `bom_csv`, `netlist_csv`, `cpl_csv` strings. An optional top-level `fee` overrides either mode. No paths or URLs.
 
-审查返回规范化 board、网络数 nets、提供引脚表件数 wired、分类计数 counts、findings 与 cost。每项发现提供 code、level、title、refs、net、evidence、fix 和 patch。patch 是供 Agent 解释的 JSON 建议或人工复核事项，不是可直接写进 EDA 的指令。费用结果包括 catalog_matches、swaps、merge、fee、saved、before、after、reduction_pct。Invalid inputs return an error. The server does not persist an upload.
+审查返回规范化 board、网络数 nets、提供引脚表件数 wired、分类计数 counts、findings 与 cost。每项发现提供 code、level、title、refs、net、evidence、fix 和 patch，涉及定量规则时还提供 `calculation` 公式和输入值。patch 是供 Agent 解释的 JSON 建议或人工复核事项，不是可直接写进 EDA 的指令。费用结果包括 catalog_matches、swaps、merge、fee、saved、before、after、reduction_pct。Invalid inputs return an error. The server does not persist an upload.

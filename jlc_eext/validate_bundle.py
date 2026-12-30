@@ -8,10 +8,11 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path, PurePosixPath
+import re
 import sys
 import zipfile
 
-REQUIRED = ("extension.json", "package.json", "bridge.js", "bridge.d.ts", "README.md")
+REQUIRED = ("extension.json", "package.json", "bridge.js", "bridge.d.ts", "README.md", "icon.svg")
 MAX_FILE_BYTES = 512 * 1024
 
 
@@ -34,6 +35,11 @@ def validate_root(root: Path) -> dict:
         raise ValueError("extension.json 或 package.json 无效") from exc
     if manifest.get("entry") != "./bridge.js":
         raise ValueError("entry 必须指向 ./bridge.js")
+    if manifest.get("icon") != "./icon.svg":
+        raise ValueError("icon 必须指向 ./icon.svg")
+    uuid = manifest.get("uuid", "")
+    if not isinstance(uuid, str) or not re.fullmatch(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}", uuid):
+        raise ValueError("uuid 必须是有效 UUID")
     if not isinstance(manifest.get("engines", {}).get("eda"), str):
         raise ValueError("缺少 engines.eda")
     if not manifest.get("headerMenus", {}).get("sch"):
@@ -50,7 +56,11 @@ def validate_root(root: Path) -> dict:
             raise ValueError(f"扩展文件过大: {path.name}")
         files.append(path.name)
     bridge = (root / "bridge.js").read_text(encoding="utf-8")
-    if "assertLoopbackEndpoint" not in bridge or "https://" in bridge:
+    icon = (root / "icon.svg").read_text(encoding="utf-8")
+    if ("<svg" not in icon or "<script" in icon.lower() or "<image" in icon.lower() or
+            "<foreignobject" in icon.lower() or "href=\"http" in icon.lower()):
+        raise ValueError("icon.svg 必须是无外链静态 SVG")
+    if "assertLoopbackEndpoint" not in bridge or "https://" in bridge or "child_process" in bridge:
         raise ValueError("bridge.js 未保持回环-only 离线边界")
     return {"root": str(root), "required": list(REQUIRED), "files": sorted(files),
             "entry": manifest["entry"], "desktop_import_tested": False}

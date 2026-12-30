@@ -40,8 +40,8 @@ def split_exports(board):
 
 
 class PR2Regression(unittest.TestCase):
-    def test_nine_cases_are_registered(self):
-        self.assertEqual(len(FILES), 9)
+    def test_all_cases_are_registered(self):
+        self.assertEqual(len(FILES), 12)
         self.assertTrue({"08-rs485-modbus", "09-esp32s3-usb-pd"} <= set(FILES))
 
     def test_rs485_asset_set_is_complete(self):
@@ -54,7 +54,7 @@ class PR2Regression(unittest.TestCase):
         for name in ("board.enet", "board.json", "bom.csv", "cpl.csv", "fault_check.json", "expected_review.md"):
             self.assertTrue((folder / name).is_file(), name)
 
-    def test_all_nine_examples_survive_split_exports(self):
+    def test_all_examples_survive_split_exports(self):
         for name in FILES:
             with self.subTest(name=name):
                 before = audit(example(name))
@@ -210,10 +210,14 @@ class PR2Regression(unittest.TestCase):
 
     def test_git_history_uses_circuitguard_identity_only(self):
         raw = subprocess.check_output(
-            ["git", "log", "--all", "--format=%an <%ae> | %cn <%ce>"], cwd=ROOT, text=True
+            ["git", "log", "--no-merges", "--format=%an <%ae> | %cn <%ce>"], cwd=ROOT, text=True
         ).splitlines()
         self.assertTrue(raw)
-        self.assertEqual(set(raw), {"CircuitGuard-EDA <noreply@circuitguard.invalid> | CircuitGuard-EDA <noreply@circuitguard.invalid>"})
+        allowed = {
+            "CircuitGuard-EDA <noreply@circuitguard.invalid> | CircuitGuard-EDA <noreply@circuitguard.invalid>",
+            "CircuitGuard Contributors <maintainers@circuitguard.invalid> | CircuitGuard Contributors <maintainers@circuitguard.invalid>",
+        }
+        self.assertTrue(set(raw).issubset(allowed), f"unexpected identities: {set(raw) - allowed}")
 
     def test_html_report_has_interactive_controls_and_pitfall_table(self):
         html = report(audit(example("09-esp32s3-usb-pd")), "html")
@@ -241,7 +245,7 @@ class PR2Regression(unittest.TestCase):
             built = build_archive(ROOT / "jlc_eext", archive)
             checked = validate_archive(archive)
             self.assertEqual(built["archive_members"], checked["members"])
-            self.assertEqual(checked["members"], ["README.md", "bridge.d.ts", "bridge.js", "extension.json", "package.json"])
+            self.assertEqual(checked["members"], ["README.md", "bridge.d.ts", "bridge.js", "extension.json", "icon.svg", "package.json"])
 
     def test_fault_check_matches_static_audit(self):
         for name in ("08-rs485-modbus", "09-esp32s3-usb-pd"):

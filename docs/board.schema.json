@@ -33,11 +33,48 @@
     },
     "cpl_refs": {
       "type": "array",
-      "items": {"$ref": "#/$defs/text"}
+      "items": {
+        "$ref": "#/$defs/text"
+      }
     },
     "cpl_orphans": {
       "type": "array",
-      "items": {"$ref": "#/$defs/text"}
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "differential_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "esd_contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "bus_contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "usb_vbus_contract": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "bom_contract": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "engineering": {
+      "type": "object",
+      "additionalProperties": true
     }
   },
   "$defs": {
@@ -269,6 +306,146 @@
           "maximum": 100000000.0
         },
         "isolation_kv": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "vrwm_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "vc_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "clamp_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "normal_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "downstream_abs_max_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "distance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "vcc_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "ambient_c": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 150
+        },
+        "r_theta_ja_c_w": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "tj_max_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "bus_cap_pf": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "line_cap_pf": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "rise_time_ns": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "max_rise_time_ns": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "pullup_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "series_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "termination_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "bias_high_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "bias_low_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "target_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "measured_ohm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "tolerance_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "return_distance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "max_return_distance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "max_distance_mm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "max_bias_current_ma": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "min_idle_diff_v": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000.0
+        },
+        "tj_margin_c": {
           "type": "number",
           "minimum": 0,
           "maximum": 100000000.0
