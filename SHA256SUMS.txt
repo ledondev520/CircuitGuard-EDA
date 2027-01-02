@@ -4,9 +4,10 @@ fe2df9e3b724cea09577ca6e363f1a4fd9fb33b2960916e67c7ef457befd4dfc  ./LICENSE
 76116764ef9eacafbeca53f39ed135dd253a522c5db7997e397435e1744eab7f  ./PR1_CHANGELOG.md
 5c667676c8355d7f68fdda933e9623838752229e42525556051e526ae5530677  ./PR2_CHANGELOG.md
 efbcdc39ea685b6f04dc961208f9fb235b8b85a84e85b5ce4928b3ac2440101f  ./PR3_CHANGELOG.md
+fb12fee6f32c5c2c85feb6fdadd9f5a5d916c4114aa3068cce0da677a23117e0  ./PR4_CHANGELOG.md
 e1421e32e15d2b384bf3cd6965331199caf534ea901e504f4065212b06ad0567  ./README.md
 353692e9f029b36c67150dd20b919302247660bac9eb9ab786b3fae1541830c3  ./VALIDATION.md
-b24cedd51cf8ced09cd95c95eca9110ae6e4a894704fa244700df703f445191e  ./artifacts/circuitguard-eda-pr3.eext
+15e640b5fd1212e88b7aa13fdc7dbafba1510588365afb0ffed9b4d0e6ec20a7  ./artifacts/circuitguard-eda-pr3.eext
 7660f9e519868a9728810b486c86aa548689f5e2cdec8587e409482138e99f50  ./artifacts/pr3-fault-preview.html
 4a74adcea8b808401a312d82c975f0c829f7ff7ccecf4b34aa70d6f15a18290e  ./artifacts/pr3-fault-preview.png
 ac89fbd90a027ff290fa00bdd8cae3ccd52387c3fefb76efdf6eaa2b70754834  ./circuitguard/__init__.py
@@ -15,7 +16,7 @@ ac89fbd90a027ff290fa00bdd8cae3ccd52387c3fefb76efdf6eaa2b70754834  ./circuitguard
 21dfddfbecdc51fbd635c16abfec252f70464a16e95d8bc03e5b1fae60f7bc29  ./circuitguard/catalog.py
 7e24ada55ff70b9403192400e5afea80d37d213db6952c9a7b7736e9980fde98  ./circuitguard/electrical.py
 0454bcde8a652cf39f8033e3486aacf6ec80d49d7fa71bb1aac5df74246a37c6  ./circuitguard/examples.py
-975e6b5c8a828c0a4bfbf5f4924e4f82ea7498eeef1b22272aea817f4f03fa60  ./circuitguard/parsers/__init__.py
+fd9b2d73dff800f3814a6b2ba7a6a2f0fea2d26e966599be63c18a77f4c548f3  ./circuitguard/parsers/__init__.py
 b9e0f6136067d892550ef1e937674cafb58f7abcb57cf1832c8923c84b405077  ./circuitguard/parsers/exports.py
 cb265af09d0e26b5c7cec6af284cdfd89edbc8efd7962bbdb0b25d50e8ee724d  ./circuitguard/reports.py
 f757cd26fec344574c04ab18e236409a5c4802de96f8e236a35474f067673a50  ./circuitguard/rules/__init__.py
@@ -25,7 +26,7 @@ f4cfde7c8c38f589d68d58f568669496e9058a8a6213f9201fc0dcde9982c40b  ./circuitguard
 18b1c62edbf5416178d2175566e6da31d3a154e14714daafcecd8d9db119d8e3  ./circuitguard/web/index.html
 164bf3a691af5643b6c67384e7594cf8e0beb6f7436d35f2d9fc0dff3b09374d  ./circuitguard/web/style.css
 3115f5f194e7e17291c8eccacedf56f2cb79aab83e8877e4f2dbf076fae881ce  ./docs/SCHEMA.md
-1546097ea1b067d1c181fb3a1196c291373f76e1b63e04dfb718305e3026dfeb  ./docs/SOURCES.md
+9342d85a7a55d79c1831e210b4e985f7b9563577fb5b24e258312c66c46e3535  ./docs/SOURCES.md
 64e4b66308665d73e7874152952fb9b6d8b60f92c747b9085560b90198db440d  ./docs/board.schema.json
 061d97067d74a355bf71706925c22074fbf9fc3673cd952a60b9abe43beee6d0  ./examples/01-esp32.json
 f4dc2b2b63a33042792b9372f88f961097bfd592a67ab7a13146c80addd9ee8f  ./examples/02-stm32.json
@@ -82,14 +83,14 @@ e4227ae99c3054cf1ae22e79728e3a74b1654044eb5af42d0b1c364692c4c336  ./examples/11-
 de9ba1216fa8766d044b39716ad2ee1407ccaac528ccc7ec41558cc2d22eb2db  ./examples/11-rs485-industrial/fault_check.json
 1d907257e29b82008dfaf8842b16d408559709770fdb15dc935b483fc940a721  ./examples/11-rs485-industrial/netlist.enet
 45db4f09e0fcb128205689374a160af6cfbf6ad77346b65aa148c951b4d65a3c  ./examples/11-rs485-industrial/report.html
-2fe9c9f7ed4ba6f8311be6d593d6791df14e22affe611175bb2aad9cc0182e88  ./examples/12-ethernet-thermal.json
-44d3799792e6e08fba0d8c9539ced7a90fa585afacc19110ad7eb9e8af84a327  ./examples/12-ethernet-thermal/board.enet
-76183f744f2f36c2bde79403e7f3b683b8fabe174b8e8eef9b16e38e934792f3  ./examples/12-ethernet-thermal/board.json
-2a6ef37c2bd7e9b7833919f928340c8573bfefe154d6f89160bd4d94744d5eea  ./examples/12-ethernet-thermal/bom.csv
+b6f3752dbd495180a8405babe8d35499716935e706f06a407c3a951553c4f54d  ./examples/12-ethernet-thermal.json
+630456ec472ee2c4ecc4f133bc2a495c853eb05367698381b6e154b22d368d9b  ./examples/12-ethernet-thermal/board.enet
+0dd0a760e5d85be64eb6824ac7af92111b262b04f7a30475fd46e6bba36917fe  ./examples/12-ethernet-thermal/board.json
+ae55f290b2f52da2aea244ddc1e8eba45efc6d6c70b3e4c69a5a5e125bf47d9b  ./examples/12-ethernet-thermal/bom.csv
 0fef4eda0c00991682d96b5ba40d725353c9d724565220ea96f72d2f36708b65  ./examples/12-ethernet-thermal/cpl.csv
 958ed076d5bf8789de9f5c84f9dd04ad76c2e43ee836075dff2037adbee326db  ./examples/12-ethernet-thermal/expected_review.md
 abf4699a2a23305d974b0e6bb0b240f59075de0d18936fc255cfc7a28eebce71  ./examples/12-ethernet-thermal/fault_check.json
-44d3799792e6e08fba0d8c9539ced7a90fa585afacc19110ad7eb9e8af84a327  ./examples/12-ethernet-thermal/netlist.enet
+630456ec472ee2c4ecc4f133bc2a495c853eb05367698381b6e154b22d368d9b  ./examples/12-ethernet-thermal/netlist.enet
 21648b086de6be732d4e5e2733e316a0cf67d260dded71a93c207927c91a122e  ./examples/12-ethernet-thermal/report.html
 2174dc058428e26215a6035e7e48a7e5247c2ba8b3f7d11008272a03f01f3004  ./examples/import/bom.csv
 fd248c7e6afedcf2247ea571dbe13b05c64febb7a3a918db9a5c2300d01652ab  ./examples/import/cpl-fixed.csv
@@ -99,7 +100,7 @@ fd248c7e6afedcf2247ea571dbe13b05c64febb7a3a918db9a5c2300d01652ab  ./examples/imp
 1223f62b3c60d4a16bf2d9d4acbdd9a1429648fa0e375ec012a74ffbd41749fc  ./examples/import/power.enet
 7d774c606729f450f5336d59197852fc5bd041f29103614b139cae957a6ba124  ./jlc_eext/README.md
 a94d2c3a662e4139ad5cb818e49a6da9bd4e781c02c8f3866853e7a12c691e7a  ./jlc_eext/bridge.d.ts
-b2aa2cd17983c5a6de6ec05159833adbf938e1a2d683bb2a46a11751e650c1c4  ./jlc_eext/bridge.js
+c4b15dc2cffcbc0abde1d9e2b9f886511f6d62ff73ed1a7d6036e2762397da76  ./jlc_eext/bridge.js
 3b034e18a3f07f53b690b9bef4d5c8bdf7d8861bc0539951120e82f7a28527be  ./jlc_eext/extension.json
 f30bfd9881a74af7974b95af80f3c1f7721343628486608da698a7f1daf0abb2  ./jlc_eext/icon.svg
 2fde8f3c5f6830be3c8527aba70bc409f5680c0411a406c5cdecb38d7e3db419  ./jlc_eext/package.json
@@ -111,7 +112,7 @@ c7521f6d27401b471decdb56e36c42fabae0db5d7fe623b98f52ab9f21f44ef7  ./tests/browse
 4ac185ed6cb03d1e583dcc9485ebc880b51f53df592dc27590095d7a87ddfb47  ./tests/mcp-client.cjs
 f4a25dc339073a33177d7c4a2ca64ec0e8194043abdc46bbd0a230aaa64fe084  ./tests/test_bom.py
 9c73776117d066f844c16a48586c9ac26556d48eae169a5ca0b27bb509413f23  ./tests/test_catalog.py
-a89b0bae96320c7438a71879d0055e43c350d7f72749e1ec1d5bd16ce5db2eb3  ./tests/test_eext.py
+dae9b92a82dfa52cfb0d67c47ece7304323a5e5c2b14932eb6889180f8620305  ./tests/test_eext.py
 2929c70d3b0a62070ef4aba5bc6ceca270a9d5ad468f2acbf66ce3610ec10bfc  ./tests/test_examples.py
 1da85a6e662a16c0d5737394dc94057f84b9841b3839ce9e73edf528348e8fd5  ./tests/test_mcp.py
 2328f386505e04e67d69e34aee8e72a6fa69ca80ad378b7e9cceddf6faf02787  ./tests/test_parsers.py
@@ -120,4 +121,4 @@ a89b0bae96320c7438a71879d0055e43c350d7f72749e1ec1d5bd16ce5db2eb3  ./tests/test_e
 b7933d8d53325d443c8c5df892a86d48145de58c3ba61e919dae53d5ee043802  ./tests/test_rules.py
 e879b483fef1561cd8a18cdb603f6bb902d61960017ea5f1ec144cece2e957e1  ./tests/test_server.py
 96e7acbe6029423ec467a73711629a9e54349554ef6f531820a4ab0b676799b2  ./tests/test_ui_contract.py
-54dba86594e5d71d931c1a274f85a7e8d1881bc46f7d8fcf79a7ea4d5e4e88b4  ./work/build_pr3_assets.py
+6fea76446545702634faa1ab1a61211a9a056e8c9be1a14b74d6a0a7a57df1c4  ./work/build_pr3_assets.py

@@ -81,7 +81,10 @@ function partFrom(row) {
   for (const field of ["vrwm_v", "vc_v", "clamp_v", "distance_mm", "normal_v", "downstream_abs_max_v",
     "ambient_c", "r_theta_ja_c_w", "tj_max_c", "current_a", "eta", "max_v", "dropout",
     "rated_v", "io_max", "series_ohm", "bus_cap_pf"]) {
-    if (row && row[field] !== undefined && Number.isFinite(Number(row[field]))) part[field] = Number(row[field]);
+    const raw = row && row[field];
+    if (raw !== undefined && raw !== null && String(raw).trim() !== "" && Number.isFinite(Number(raw))) {
+      part[field] = Number(raw);
+    }
   }
   const position = positionOf(row);
   if (position) part.position = position;
