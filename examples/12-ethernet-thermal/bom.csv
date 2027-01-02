@@ -5,7 +5,7 @@ U1,TPS54360,SOIC-8-EP,,1,buck,
 U2,AMS1117-3.3,SOT-223,C6186,1,ldo,
 U3,LAN8720A,QFN-24,,1,interface,
 D1,SMBJ33CA,SMBJ,,1,tvs,
-D2,ESD9M5,SOT-23-6,,1,tvs,
+D2,USBLC6-4SC6,SOT-23-6,,1,tvs,
 L1,33uH,IND-SMD,,1,inductor,
 R1,52.3k,R0603,,1,resistor,
 R2,10k,R0603,C25804,1,resistor,basic

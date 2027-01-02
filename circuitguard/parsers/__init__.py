@@ -18,7 +18,7 @@ NUMBERS = ("rated_v", "max_v", "recommended_max_v", "absolute_max_v", "dropout",
            "termination_ohm", "bias_high_ohm", "bias_low_ohm", "target_ohm",
            "measured_ohm", "tolerance_pct", "distance_mm", "return_distance_mm", "max_return_distance_mm",
            "max_distance_mm", "max_bias_current_ma", "min_idle_diff_v", "rating_w",
-           "power_rating_w", "tj_margin_c")
+           "tj_margin_c")
 FLAGS = ("dnp", "protected", "internal_rd", "locked", "internal_pullups", "internal_enable_pullup")
 KINDS = {"R": "resistor", "C": "capacitor", "Y": "crystal", "X": "crystal", "D": "diode"}
 SIGNED_NUMBERS = {"ambient_c", "vrwm_neg_v", "vc_neg_v"}

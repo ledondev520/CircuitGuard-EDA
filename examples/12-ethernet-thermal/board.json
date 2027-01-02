@@ -118,7 +118,8 @@
       "ref": "D2",
       "kind": "tvs",
       "vrwm_v": 5,
-      "vc_v": 8
+      "vc_v": 8,
+      "datasheet_note": "ST USBLC6-4SC6: four-line low-capacitance ESD array in SOT-23-6; verify the final pin map and clamp conditions against the selected datasheet before production."
     },
     {
       "ref": "L1",

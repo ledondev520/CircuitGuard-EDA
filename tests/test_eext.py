@@ -87,3 +87,18 @@ const p=b.serializeDocument(d); console.log(JSON.stringify(p)); })();
         result = audit(payload)
         self.assertTrue(any(f["code"] == "DFM06" and "U1" in f["refs"] for f in result["findings"]))
         self.assertTrue(any(f["code"] == "DFM07" and "ORPHAN99" in f["refs"] for f in result["findings"]))
+
+    def test_bridge_does_not_coerce_blank_numeric_fields_to_zero(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js 不在当前验证环境")
+        script = r'''
+(async()=>{ const b=await import('./jlc_eext/bridge.js');
+const p=b.serializeDocument({title:'blank-numeric',rails:{GND:0},schematic:[
+ {ref:'U1',value:'MCU',footprint:'QFN',lcsc:'',pins:{VDD:'GND'},current_a:'',eta:'   ',ambient_c:null,x:1,y:2}
+]});
+const u1=p.board.components.find(x=>x.ref==='U1');
+if (Object.prototype.hasOwnProperty.call(u1,'current_a') || Object.prototype.hasOwnProperty.call(u1,'eta') || Object.prototype.hasOwnProperty.call(u1,'ambient_c')) process.exit(8);
+})();
+'''
+        subprocess.run([node, "-e", script], cwd=ROOT, check=True, timeout=5)
